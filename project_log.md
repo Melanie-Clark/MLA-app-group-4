@@ -1,6 +1,6 @@
 # 🚀 Group Project Activity Log
 
-**Project Group (Name/Number):** [Insert Group Here]
+**Project Group (Name/Number):** Group 4
 
 > **Instructions:** This log is used to track individual contributions across the three project sprints. Updated logs will be reviewed by instructors at designated checkpoints (week 3, at the end of each sprint, and with final project submission). 
 > 
@@ -21,9 +21,9 @@
 | | | | | | |
 | | | | | | |
 
-### 👤 Individual 2: [Name]
+### 👤 Individual 2: Ana
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| 15/09/2026 | Group kick off meeting to discuss POA. Task - write up feature ideas as epics and any bug/error tickets. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice | Y |
 | | | | | | |
 
 ### 👤 Individual 3: [Name]
