@@ -20,7 +20,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 02/09/26 | Forked repo for the team and installed all requirements for microservices to run locally | Much longer than should have | Alice | Y | Had a frustrating time installing microservices on my Windows machine. I should have set up a VM and run on Linux. Tried using codespaces as well. |
 
-| 15/09/26 |Set up Kanban board |1hr |Alice | Y | Set up trello kanban board in a fitness theme. Added EPIC tickets to be fleshed out as a team and added a suggested template for tickets. Added logging and bug tickets for Sprint 2. Also set up own copy kanban for submission |
+| 15/09/26 | Set up Kanban board | 1hr | Alice | Y | Set up trello kanban board in a fitness theme. Added EPIC tickets to be fleshed out as a team and added a suggested template for tickets. Added logging and bug tickets for Sprint 2. Also set up own copy kanban for submission |
 
 | 15/09/26 | Group kick off meeting to discuss POA | 30m | Ana, Mary-Ann, Mel, Roksana, Alice | Y | Task - write up feature ideas as epics and any bug/error tickets. Recorded https://drive.google.com/drive/u/1/folders/1J2rpZrscZxr0r7p3qoQq_khAQmX12C6W |
 
