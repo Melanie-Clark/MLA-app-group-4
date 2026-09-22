@@ -26,8 +26,10 @@
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| --- | --- | --- | --- | --- | --- |
+| 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
+| 22/09/26 | Run app and add ideas to trello board | 30mins |Roksana | N | |
+
 
 ### 👤 Individual 3: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
