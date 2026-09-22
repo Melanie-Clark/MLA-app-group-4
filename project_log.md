@@ -26,9 +26,8 @@
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| --- | --- | --- | --- | --- | --- |
-| 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
-| 22/09/26 | Run app and add ideas to trello board | 30mins |Roksana | N | |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | | | | | |
 
 
 ### 👤 Individual 3: [Name]
@@ -53,6 +52,16 @@
 |15/09/26 |Kick off meeting |30 |Alice, Ana, Mary-Ann, Mel, Roksana |Y | Add feature requests and bugs to Trello|
 |16/09/26 |App review & adding ideas to Trello board / Agenda suggestions |75 |- |Ongoing | -|
 |17/09/26 |Slack comms/organisation and document upload |10 |- |Y | -|
+
+
+### 👤 Individual 7: [Roksana]
+| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
+| --- | --- | --- | --- | --- | --- |
+| 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
+| 22/09/26 | Run app and add ideas to trello board | 5mins |Roksana | Y | |
+| 22/09/26 | Team meeting to discuss future actions and sprint 1 demo | 30mins |Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y | |
+| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | ? | Roksana | N | |
+
 ---
 
 ## 🏃‍♂️ Sprint 2: Expansion of functionality with emphasis on CI/CD pipelines, security, and error handling.
