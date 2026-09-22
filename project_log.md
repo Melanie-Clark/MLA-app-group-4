@@ -46,11 +46,13 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 6: [Name]
+### 👤 Individual 6: [Melanie Clark]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
-
+|15/09/26 |Team planning - meeting dates, google drive set-up, Tech stack doc |45 |- |Y | -|
+|15/09/26 |Kick off meeting |30 |Alice, Ana, Mary-Ann, Mel, Roksana |Y | Add feature requests and bugs to Trello|
+|16/09/26 |App review & adding ideas to Trello board / Agenda suggestions |75 |- |Ongoing | -|
+|17/09/26 |Slack comms/organisation and document upload |10 |- |Y | -|
 ---
 
 ## 🏃‍♂️ Sprint 2: Expansion of functionality with emphasis on CI/CD pipelines, security, and error handling.
