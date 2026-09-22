@@ -1,6 +1,6 @@
 # 🚀 Group Project Activity Log
 
-**Project Group (Name/Number):** [Insert Group Here]
+**Project Group (Name/Number):** Group 4
 
 > **Instructions:** This log is used to track individual contributions across the three project sprints. Updated logs will be reviewed by instructors at designated checkpoints (week 3, at the end of each sprint, and with final project submission). 
 > 
@@ -15,11 +15,14 @@
 * **Scrum Master:** [Name]
 * **Developers:** [Name], [Name], [Name], [Name]
   
-### 👤 Individual 1: [Name]
+### 👤 Individual 1: [Alice Frost]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
-| | | | | | |
+| 02/09/26 | Forked repo for the team and installed all requirements for microservices to run locally | Much longer than should have | Alice | Y | Had a frustrating time installing microservices on my Windows machine. I should have set up a VM and run on Linux. Tried using Codespaces as well. |
+| 15/09/26 | Set up Kanban board | 1hr | Alice | Y | Set up Trello Kanban board in a fitness theme. Added EPIC tickets to be fleshed out as a team and added a suggested template for tickets. Added logging and bug tickets for Sprint 2. Also set up own copy Kanban for submission. |
+| 15/09/26 | Group kick-off meeting to discuss POA | 30m | Ana, Mary-Ann, Mel, Roksana, Alice | Y | Task: write up feature ideas as epics and any bug/error tickets. Recorded: https://drive.google.com/drive/u/1/folders/1J2rpZrscZxr0r7p3qoQq_khAQmX12C6W |
+
+
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
