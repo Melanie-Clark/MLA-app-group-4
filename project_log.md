@@ -24,11 +24,11 @@
 
 
 
-### 👤 Individual 2: [Name]
+### 👤 Individual 2: Ana
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
-
+| 15/09/2026 | Group kick off meeting to discuss POA. Task - write up feature ideas as epics and any bug/error tickets. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice | Y |
+| 15/09/2026 | Reviewed the app and added new ideas to the Trello board| 1h | Ana | Y |
+| 22/09/2026 | Group meeting to discuss our contributions, go through the ticket format, and check if any additional tickets are needed. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y
 
 ### 👤 Individual 3: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
