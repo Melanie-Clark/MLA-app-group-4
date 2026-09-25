@@ -30,9 +30,12 @@
 | 15/09/2026 | Reviewed the app and added new ideas to the Trello board| 1h | Ana | Y |
 | 22/09/2026 | Group meeting to discuss our contributions, go through the ticket format, and check if any additional tickets are needed. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y
 
-### 👤 Individual 3: [Name]
+### 👤 Individual 3: [Mary-Ann Okereke]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 15/09/26 | Team meet up on Zoom discussing the project | 30m | Ana, Alice, Mel, Roksana| Y |  |
+| 15/09/26 | Running the project app locally and adding to the Trello board | 1h | - | Ongoing | More fleshing out of ideas/tickets needed |
+| 22/09/26 | Team meeting to catchup on upcoming sprints, tickets and clarification on what we will work on until our next meet | 30m |Ana, Mel, Roksana, Alice, Aysha | Y | Push individual log, approve a PR of someone in the team and add more tickets to Trello/ start picking up tickets, decide on role for the upcoming sprints |
 | | | | | | |
 
 ### 👤 Individual 4: [Name]
