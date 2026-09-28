@@ -59,6 +59,7 @@ const TrackExercise = ({ currentUser }) => {
             selected={state.date}
             onChange={(date) => setState({ ...state, date })}
             dateFormat="dd/MM/yyyy"
+            maxDate={new Date()}
             showIcon
             icon={
             <CalendarTodayTwoToneIcon
