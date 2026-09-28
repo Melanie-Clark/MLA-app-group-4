@@ -55,7 +55,7 @@ const TrackExercise = ({ currentUser }) => {
 
         <Form.Group controlId="formDate" className="form-margin">
           <Form.Label>Date:</Form.Label>
-          <DatePicker
+          <DatePicker className="date-input"
             selected={state.date}
             onChange={(date) => setState({ ...state, date })}
             dateFormat="dd/MM/yyyy"

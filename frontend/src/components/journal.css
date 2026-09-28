@@ -12,6 +12,11 @@
     padding-top: 20px;
 }
 
+.date-input {
+  width: 130px;
+  padding-left: 10px !important;
+}
+
 .date-range {
     display: flex;
     justify-content: center;
