@@ -10,6 +10,7 @@ import FitnessCenterIcon from '@material-ui/icons/FitnessCenter';
 import OtherIcon from '@material-ui/icons/HelpOutline';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import CalendarTodayTwoToneIcon from '@material-ui/icons/CalendarTodayTwoTone';
 
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
@@ -58,6 +59,16 @@ const TrackExercise = ({ currentUser }) => {
             selected={state.date}
             onChange={(date) => setState({ ...state, date })}
             dateFormat="dd/MM/yyyy"
+            showIcon
+            icon={
+            <CalendarTodayTwoToneIcon
+              style={{
+                position: 'absolute',
+                right: '0',
+              }}
+            />}
+            toggleCalendarOnIconClick
+
           />
         </Form.Group>
         <div style={{ marginBottom: '20px' }}>
