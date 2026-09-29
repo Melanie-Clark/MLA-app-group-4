@@ -24,17 +24,19 @@
 
 
 
-### 👤 Individual 2: Ana
+### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| 15/09/2026 | Group kick off meeting to discuss POA. Task - write up feature ideas as epics and any bug/error tickets. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice | Y |
-| 15/09/2026 | Reviewed the app and added new ideas to the Trello board| 1h | Ana | Y |
-| 22/09/2026 | Group meeting to discuss our contributions, go through the ticket format, and check if any additional tickets are needed. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y
+| --- | --- | --- | --- | --- | --- |
+| 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
+| 22/09/26 | Run app and add ideas to trello board | 30mins |Roksana | N | |
+
 
 ### 👤 Individual 3: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | 22/09/2026 | Set up group app locally, team meeting to discuss next steps & roles, reviewed dev work tickets on trello | 1 hour | Team call post class | Y | N |
-
 | 24/09/2026 | Assigned myself a Software dev role, updated activity log to do first PR, assigned myself dev work ticket from trello | 45 mins | Myself | Y | N | 
+| 29/09/2026 | Recreated first PR to correct forked repo rather than main MLA app | 15 mins | Myself | Y | N |
+| 29/09/2026 | Added 'do you want to leave' confirmation pop up when user selects log out. Created PR for this for review | 30 mins | Myself | N | Awaiting review |
 | | | | | | |
 
 ### 👤 Individual 4: [Name]
@@ -47,22 +49,10 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 6: [Melanie Clark]
+### 👤 Individual 6: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-|15/09/26 |Team planning - meeting dates, google drive set-up, Tech stack doc |45 |- |Y | -|
-|15/09/26 |Kick off meeting |30 |Alice, Ana, Mary-Ann, Mel, Roksana |Y | Add feature requests and bugs to Trello|
-|16/09/26 |App review & adding ideas to Trello board / Agenda suggestions |75 |- |Ongoing | -|
-|17/09/26 |Slack comms/organisation and document upload |10 |- |Y | -|
-|22/09/26 |Team meeting |45 |Alice, Ana, Aysha, Mary-Ann, Mel, Roksana |Y | Complete and approve a PR. Assign myself a Trello task|
-
-### 👤 Individual 7: [Roksana]
-| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| --- | --- | --- | --- | --- | --- |
-| 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
-| 22/09/26 | Run app and add ideas to trello board | 5mins |Roksana | Y | |
-| 22/09/26 | Team meeting to discuss future actions and sprint 1 demo | 30mins |Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y | |
-| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | ? | Roksana | N | |
+| | | | | | |
 
 ---
 
