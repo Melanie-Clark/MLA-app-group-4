@@ -13,7 +13,7 @@
 ### 📋 Roles
 * **Product Manager:** [Name]
 * **Scrum Master:** [Name]
-* **Developers:** [Aysha Longdon], [Name], [Name], [Name]
+* **Developers:** [Aysha Longdon], [Roksana Nikoopour], [Name], [Name]
   
 ### 👤 Individual 1: [Alice Frost]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -63,6 +63,8 @@
 | 22/09/26 | Run app and add ideas to trello board | 5mins |Roksana | Y | |
 | 22/09/26 | Team meeting to discuss future actions and sprint 1 demo | 30mins |Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y | |
 | 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | ? | Roksana | N | |
+| 29/09/26 | Team meeting to discuss this week's actions and how and what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Lolu | Y | RN to continue with CI/CD implementation and review some other devs PRs|
+
 
 ---
 
