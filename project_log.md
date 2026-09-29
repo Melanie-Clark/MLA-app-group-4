@@ -13,7 +13,7 @@
 ### 📋 Roles
 * **Product Manager:** [Name]
 * **Scrum Master:** [Name]
-* **Developers:** [Name], [Name], [Name], [Name]
+* **Developers:** [Aysha Longdon], [Name], [Name], [Name]
   
 ### 👤 Individual 1: [Alice Frost]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -30,9 +30,11 @@
 | 15/09/2026 | Reviewed the app and added new ideas to the Trello board| 1h | Ana | Y |
 | 22/09/2026 | Group meeting to discuss our contributions, go through the ticket format, and check if any additional tickets are needed. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y
 
-### 👤 Individual 3: [Name]
+### 👤 Individual 3: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| 22/09/2026 | Set up group app locally, team meeting to discuss next steps & roles, reviewed dev work tickets on trello | 1 hour | Team call post class | Y | N |
+
+| 24/09/2026 | Assigned myself a Software dev role, updated activity log to do first PR, assigned myself dev work ticket from trello | 45 mins | Myself | Y | N | 
 | | | | | | |
 
 ### 👤 Individual 4: [Name]
