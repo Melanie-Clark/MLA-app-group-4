@@ -1,4 +1,4 @@
-name: Deploy to AWS ECR
+name: Build app
 
 on:
   push:
@@ -14,6 +14,16 @@ jobs:
           echo Pipeline is running for branch ${{ github.ref_name }}!
       - name: Checkout code
         uses: actions/checkout@v7
+
+
+  build-analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build analytics app docker image
+        run: docker build --tag analytics:${{ github.sha }} ./analytics
+
+
 
       # - name: Configure AWS credentials
       #   uses: aws-actions/configure-aws-credentials@v1
