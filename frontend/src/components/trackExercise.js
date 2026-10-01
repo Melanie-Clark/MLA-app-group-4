@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, forwardRef } from 'react';
 import { Button, Form } from 'react-bootstrap';
 import { trackExercise } from '../api';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -10,6 +10,20 @@ import FitnessCenterIcon from '@material-ui/icons/FitnessCenter';
 import OtherIcon from '@material-ui/icons/HelpOutline';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import CalendarTodayTwoToneIcon from '@material-ui/icons/CalendarTodayTwoTone';
+
+// Custom datepicker input component to prevent manual typing,
+// which can cause an invalid date to be replaced with a valid date
+const DatePickerReadOnlyInput = forwardRef((props, ref) => (
+  <Form.Control 
+    ref={ref} 
+    {...props} 
+    style={{ 
+      width: "130px", 
+      paddingLeft: "10px" 
+    }}
+    readOnly />
+));
 
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
@@ -57,8 +71,20 @@ const TrackExercise = ({ currentUser }) => {
           <DatePicker
             selected={state.date}
             onChange={(date) => setState({ ...state, date })}
-            dateFormat="yyyy/MM/dd"
+            dateFormat="dd/MM/yyyy"
+            maxDate={new Date()}
+            customInput={<DatePickerReadOnlyInput />}
+            showIcon
+            icon={
+            <CalendarTodayTwoToneIcon
+              style={{
+                position: 'absolute',
+                right: '0',
+              }}
+            />}
+            toggleCalendarOnIconClick
           />
+
         </Form.Group>
         <div style={{ marginBottom: '20px' }}>
           <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
