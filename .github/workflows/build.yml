@@ -24,6 +24,19 @@ jobs:
         run: docker build --tag analytics:${{ github.sha }} ./analytics
 
 
+  test-analytics:
+    runs-on: ubuntu-latest
+    needs: build-analytics
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run analytics app tests (outside docker)
+        run: |
+          cd analytics
+          pip install pytest
+          echo "Running python tests for analytics app..."
+          pytest tests/ 
+
+
 
       # - name: Configure AWS credentials
       #   uses: aws-actions/configure-aws-credentials@v1
