@@ -1,4 +1,4 @@
-name: Build app
+name: Build MLA Fitness app
 
 on:
   push:
@@ -36,8 +36,6 @@ jobs:
           pip install pytest
           echo "Running python tests for analytics app..."
           PYTHONPATH=. pytest tests/
-    # pytest tests/ 
-
 
 
       # - name: Configure AWS credentials
