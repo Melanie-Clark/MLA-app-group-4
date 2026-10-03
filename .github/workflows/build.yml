@@ -35,8 +35,8 @@ jobs:
           pip install -r requirements.txt
           pip install pytest
           echo "Running python tests for analytics app..."
+          PYTHONPATH=. pytest tests/
           pytest tests/ 
-      # PYTHONPATH=. pytest tests/
 
 
 
