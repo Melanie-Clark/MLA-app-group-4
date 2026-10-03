@@ -46,7 +46,21 @@ jobs:
         run: docker build --tag frontend:${{ github.sha }} ./frontend
 
 
-  
+  build-activity-tracking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build activity tracking app docker image  
+        run: docker build --tag activity-tracking:${{ github.sha }} ./activity-tracking
+
+  build-authservice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build authservice app docker image  
+        run: docker build --tag authservice:${{ github.sha }} ./authservice 
+
+      
       #   uses: aws-actions/configure-aws-credentials@v1
       #   with:
       #     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
