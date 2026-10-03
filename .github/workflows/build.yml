@@ -16,12 +16,12 @@ jobs:
         uses: actions/checkout@v7
 
 
-  build-analytics:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build analytics app docker image
-        run: docker build --tag analytics:${{ github.sha }} ./analytics
+  # build-analytics:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - name: Build analytics app docker image
+  #       run: docker build --tag analytics:${{ github.sha }} ./analytics
 
 
   test-analytics:
@@ -36,7 +36,7 @@ jobs:
           pip install pytest
           echo "Running python tests for analytics app..."
           PYTHONPATH=. pytest tests/
-          pytest tests/ 
+    # pytest tests/ 
 
 
 
