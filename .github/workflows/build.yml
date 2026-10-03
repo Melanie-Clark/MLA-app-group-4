@@ -32,9 +32,11 @@ jobs:
       - name: Run analytics app tests (outside docker)
         run: |
           cd analytics
+          pip install -r requirements.txt
           pip install pytest
           echo "Running python tests for analytics app..."
           pytest tests/ 
+      # PYTHONPATH=. pytest tests/
 
 
 
