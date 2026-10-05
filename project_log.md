@@ -62,9 +62,10 @@
 | 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
 | 22/09/26 | Run app and add ideas to trello board | 5mins |Roksana | Y | |
 | 22/09/26 | Team meeting to discuss future actions and sprint 1 demo | 30mins |Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y | |
-| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | ? | Roksana | N | |
+| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | 30mins | Roksana | N | |
 | 29/09/26 | Team meeting to discuss this week's actions and how and what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Lolu | Y | RN to continue with CI/CD implementation and review some other devs PRs|
-
+| 04/10/26 | Completed initial CI/CD build stages for all microservices| 45mins | Roksana | Y | |
+| 05/10/26 | Team meeting to discuss what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Alice, MaryAnn | Y | RN to continue with CI/CD implementation of test stages, build stages complete|
 
 ---
 
