@@ -53,6 +53,7 @@ jobs:
       - name: Build activity tracking app docker image  
         run: docker build --tag activity-tracking:${{ github.sha }} ./activity-tracking
 
+
   build-authservice:
     runs-on: ubuntu-latest
     steps:
