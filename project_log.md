@@ -37,6 +37,7 @@
 | 24/09/2026 | Assigned myself a Software dev role, updated activity log to do first PR, assigned myself dev work ticket from trello | 45 mins | Myself | Y | N | 
 | 29/09/2026 | Recreated first PR to correct forked repo rather than main MLA app | 15 mins | Myself | Y | N |
 | 29/09/2026 | Added 'do you want to leave' confirmation pop up when user selects log out. Created PR for this for review | 30 mins | Myself | N | Awaiting review |
+| 6/10/2026 | Updated sprint 1 retro report and re-addressing log out pop up PR to resolve merge conflicts | 45 mins | Myself | Y | N | 
 | | | | | | |
 
 ### 👤 Individual 4: [Name]
