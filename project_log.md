@@ -30,9 +30,11 @@
 
 ### 👤 Individual 3: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 | 22/09/2026 | Set up group app locally, team meeting to discuss next steps & roles, reviewed dev work tickets on trello | 1 hour | Team call post class | Y | N |
-
-| 24/09/2026 | Assigned myself a Software dev role, updated activity log to do first PR, assigned myself dev work ticket from trello | 45 mins | Myself | Y | N | 
+| 24/09/2026 | Assigned myself a Software dev role, updated activity log to do first PR, assigned myself dev work ticket from trello | 45 mins | Myself | Y | N |
+| 29/09/2026 | Added 'do you want to leave' confirmation pop up when user selects log out. Created PR for this for review | 30 mins | Myself | N | Awaiting review |
+| 6/10/2026 | Updated sprint 1 retro report and re-addressing log out pop up PR to resolve merge conflicts | 45 mins | Myself | Y | N | 
 
 ### 👤 Individual 4: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
