@@ -48,7 +48,7 @@ const NavbarComponent = ({ onLogout }) => {
         <Modal.Header closeButton>
           <Modal.Title>Log out?</Modal.Title>
         </Modal.Header>
-        <Modal.Body>Do you want to leave? You'll need to log in again to continue.</Modal.Body>
+        <Modal.Body>Are you sure you want to log out?</Modal.Body>
         <Modal.Footer>
           <Button variant="secondary" onClick={handleCancelLogout}>Cancel</Button>
           <Button variant="danger" onClick={handleConfirmLogout}>Logout</Button>
