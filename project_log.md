@@ -13,7 +13,7 @@
 ### 📋 Roles
 * **Product Manager:** [Name]
 * **Scrum Master:** [Name]
-* **Developers:** [Aysha Longdon], [Name], [Name], [Name]
+* **Developers:** [Aysha Longdon], [Roksana Nikoopour], [Name], [Name]
   
 ### 👤 Individual 1: [Alice Frost]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -21,8 +21,6 @@
 | 02/09/26 | Forked repo for the team and installed all requirements for microservices to run locally | Much longer than should have | Alice | Y | Had a frustrating time installing microservices on my Windows machine. I should have set up a VM and run on Linux. Tried using Codespaces as well. |
 | 15/09/26 | Set up Kanban board | 1hr | Alice | Y | Set up Trello Kanban board in a fitness theme. Added EPIC tickets to be fleshed out as a team and added a suggested template for tickets. Added logging and bug tickets for Sprint 2. Also set up own copy Kanban for submission. |
 | 15/09/26 | Group kick-off meeting to discuss POA | 30m | Ana, Mary-Ann, Mel, Roksana, Alice | Y | Task: write up feature ideas as epics and any bug/error tickets. Recorded: https://drive.google.com/drive/u/1/folders/1J2rpZrscZxr0r7p3qoQq_khAQmX12C6W |
-
-
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -45,15 +43,32 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 5: [Name]
+### 👤 Individual 5: [Mary-Ann Okereke]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 15/09/26 | Team meet up on Zoom discussing the project | 30m | Ana, Alice, Mel, Roksana| Y |  |
+| 15/09/26 | Running the project app locally and adding to the Trello board | 1h | - | Ongoing | More fleshing out of ideas/tickets needed |
+| 22/09/26 | Team meeting to catchup on upcoming sprints, tickets and clarification on what we will work on until our next meet | 30m |Ana, Mel, Roksana, Alice, Aysha | Y | Push individual log, approve a PR of someone in the team and add more tickets to Trello/ start picking up tickets, decide on role for the upcoming sprints |
+
 
 ### 👤 Individual 6: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+|15/09/26 |Team planning - meeting dates, google drive set-up, Tech stack doc |45 |- |Y | -|
+|15/09/26 |Kick off meeting |30 |Alice, Ana, Mary-Ann, Mel, Roksana |Y | Add feature requests and bugs to Trello|
+|16/09/26 |App review & adding ideas to Trello board / Agenda suggestions |75 |- |Ongoing | -|
+|17/09/26 |Slack comms/organisation and document upload |10 |- |Y | -|
+|22/09/26 |Team meeting |45 |Alice, Ana, Aysha, Mary-Ann, Mel, Roksana |Y | Complete and approve a PR. Assign myself a Trello task|
+
+### 👤 Individual 7: [Roksana]
+| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
+| --- | --- | --- | --- | --- | --- |
+| 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
+| 22/09/26 | Run app and add ideas to trello board | 5mins |Roksana | Y | |
+| 22/09/26 | Team meeting to discuss future actions and sprint 1 demo | 30mins |Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y | |
+| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | ? | Roksana | N | |
+| 29/09/26 | Team meeting to discuss this week's actions and how and what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Lolu | Y | RN to continue with CI/CD implementation and review some other devs PRs|
+
 
 ---
 
