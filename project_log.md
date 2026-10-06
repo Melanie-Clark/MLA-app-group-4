@@ -61,7 +61,7 @@
 |28/09/26 |DatePicker formatting & Restrictions |90 |Mel |Y | Fix invalid dates defaulting to valid dates|
 |29/09/26 |DatePicker dev and Slack comms |60 | Mel |Y | -|
 |29/09/26 |Team meeting for Sprint 1 demo prep & Minutes | 40mins | Ana,  Mel, Roksana, Lolu | Y | Write up meeting minutes & actions|
-|30/09/26 |PR auto-logout code review |20 |Aysha, Mel | | |
+|30/09/26 |PR auto-logout code review |20 |Aysha, Mel |Y | |
 |05/10/26 |Team meeting for Sprint 1 demo prep & presentation formatting |75 |Alice, Ana, Mary-Ann, Mel, Roksana | Y |Format presentation & QA |
 
 
