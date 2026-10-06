@@ -22,21 +22,17 @@
 | 15/09/26 | Set up Kanban board | 1hr | Alice | Y | Set up Trello Kanban board in a fitness theme. Added EPIC tickets to be fleshed out as a team and added a suggested template for tickets. Added logging and bug tickets for Sprint 2. Also set up own copy Kanban for submission. |
 | 15/09/26 | Group kick-off meeting to discuss POA | 30m | Ana, Mary-Ann, Mel, Roksana, Alice | Y | Task: write up feature ideas as epics and any bug/error tickets. Recorded: https://drive.google.com/drive/u/1/folders/1J2rpZrscZxr0r7p3qoQq_khAQmX12C6W |
 
-### 👤 Individual 2: [Name]
+### 👤 Individual 2: Ana
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| --- | --- | --- | --- | --- | --- |
-| 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
-| 22/09/26 | Run app and add ideas to trello board | 30mins |Roksana | N | |
-
+| 15/09/2026 | Group kick off meeting to discuss POA. Task - write up feature ideas as epics and any bug/error tickets. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice | Y |
+| 15/09/2026 | Reviewed the app and added new ideas to the Trello board| 1h | Ana | Y |
+| 22/09/2026 | Group meeting to discuss our contributions, go through the ticket format, and check if any additional tickets are needed. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y
 
 ### 👤 Individual 3: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | 22/09/2026 | Set up group app locally, team meeting to discuss next steps & roles, reviewed dev work tickets on trello | 1 hour | Team call post class | Y | N |
+
 | 24/09/2026 | Assigned myself a Software dev role, updated activity log to do first PR, assigned myself dev work ticket from trello | 45 mins | Myself | Y | N | 
-| 29/09/2026 | Recreated first PR to correct forked repo rather than main MLA app | 15 mins | Myself | Y | N |
-| 29/09/2026 | Added 'do you want to leave' confirmation pop up when user selects log out. Created PR for this for review | 30 mins | Myself | N | Awaiting review |
-| 6/10/2026 | Updated sprint 1 retro report and re-addressing log out pop up PR to resolve merge conflicts | 45 mins | Myself | Y | N | 
-| | | | | | |
 
 ### 👤 Individual 4: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -51,7 +47,7 @@
 | 22/09/26 | Team meeting to catchup on upcoming sprints, tickets and clarification on what we will work on until our next meet | 30m |Ana, Mel, Roksana, Alice, Aysha | Y | Push individual log, approve a PR of someone in the team and add more tickets to Trello/ start picking up tickets, decide on role for the upcoming sprints |
 
 
-### 👤 Individual 6: [Name]
+### 👤 Individual 6: [Melanie Clark]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 |15/09/26 |Team planning - meeting dates, google drive set-up, Tech stack doc |45 |- |Y | -|
@@ -66,9 +62,10 @@
 | 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
 | 22/09/26 | Run app and add ideas to trello board | 5mins |Roksana | Y | |
 | 22/09/26 | Team meeting to discuss future actions and sprint 1 demo | 30mins |Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y | |
-| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | ? | Roksana | N | |
+| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | 30mins | Roksana | N | |
 | 29/09/26 | Team meeting to discuss this week's actions and how and what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Lolu | Y | RN to continue with CI/CD implementation and review some other devs PRs|
-
+| 04/10/26 | Completed initial CI/CD build stages for all microservices| 45mins | Roksana | Y | |
+| 05/10/26 | Team meeting to discuss what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Alice, MaryAnn | Y | RN to continue with CI/CD implementation of test stages, build stages complete|
 
 ---
 
