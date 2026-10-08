@@ -1,0 +1,107 @@
+name: Build MLA Fitness app
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  build-analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build analytics app docker image
+        run: docker build --tag analytics:${{ github.sha }} ./analytics
+
+
+  test-analytics:
+    runs-on: ubuntu-latest
+    needs: build-analytics
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run analytics app tests (outside docker)
+        run: |
+          cd analytics
+          pip install -r requirements.txt
+          pip install pytest
+          echo "Running python tests for analytics app..."
+          PYTHONPATH=. pytest tests/
+
+
+  build-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build frontend app docker image
+        run: docker build --tag frontend:${{ github.sha }} ./frontend
+
+
+  build-activity-tracking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build activity tracking app docker image  
+        run: docker build --tag activity-tracking:${{ github.sha }} ./activity-tracking
+
+
+  build-authservice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build authservice app docker image  
+        run: docker build --tag authservice:${{ github.sha }} ./authservice 
+
+      
+      #   uses: aws-actions/configure-aws-credentials@v1
+      #   with:
+      #     aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      #     aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      #     aws-region: eu-west-2
+
+      # - name: Login to Amazon ECR
+      #   id: login-ecr
+      #   uses: aws-actions/amazon-ecr-login@v1
+
+      # - name: Build, tag, and push image to Amazon ECR (Frontend)
+      #   env:
+      #     ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      #     ECR_REPOSITORY: mla-fitnessapp-fe
+      #     IMAGE_TAG: latest
+      #   run: |
+      #     cd frontend
+      #     docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f Dockerfile .
+      #     docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+      # - name: Build, tag, and push image to Amazon ECR (Activity Tracking)
+      #   env:
+      #     ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      #     ECR_REPOSITORY: mla-fitnessapp-activity
+      #     IMAGE_TAG: latest
+      #   run: |
+      #     cd activity-tracking
+      #     docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f Dockerfile .
+      #     docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+      # - name: Build, tag, and push image to Amazon ECR (AuthService)
+      #   env:
+      #     ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      #     ECR_REPOSITORY: mla-fitnessapp-authservice
+      #     IMAGE_TAG: latest
+      #   run: |
+      #     cd authservice
+      #     docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f Dockerfile .
+      #     docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+      # - name: Build, tag, and push image to Amazon ECR (Analytics)
+      #   env:
+      #     ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+      #     ECR_REPOSITORY: mla-fitnessapp-analytics
+      #     IMAGE_TAG: latest
+      #   run: |
+      #     cd analytics
+      #     docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG -f Dockerfile .
+      #     docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
