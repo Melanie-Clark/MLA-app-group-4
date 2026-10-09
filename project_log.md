@@ -75,6 +75,8 @@
 | 29/09/26 | Team meeting to discuss this week's actions and how and what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Lolu | Y | RN to continue with CI/CD implementation and review some other devs PRs|
 | 04/10/26 | Completed initial CI/CD build stages for all microservices| 45mins | Roksana | Y | |
 | 05/10/26 | Team meeting to discuss what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Alice, MaryAnn | Y | RN to continue with CI/CD implementation of test stages, build stages complete|
+| 06/10/26 |  Sprint 1 demo | 90mins | Ana,  Mel, Roksana, Alice, MaryAnn, Aysha | Y | |
+| 08/10/26 | Team retro, contributed to the retro board | 75mins | Mel, Roksana, Alice, MaryAnn, Aysha | Y | RN to complete CI/CD and individual contribution to sprint 1 report|
 
 ---
 
