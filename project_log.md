@@ -13,7 +13,7 @@
 ### 📋 Roles
 * **Product Manager:** [Ana Serwinowska]
 * **Scrum Master:** [Name]
-* **Developers:** [Aysha Longdon], [Roksana Nikoopour], [Melanie Clark], [Name]
+* **Developers:** [Aysha Longdon], [Roksana Nikoopour], [Melanie Clark], [Mary-Ann Okereke]
   
 ### 👤 Individual 1: [Alice Frost]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -87,14 +87,14 @@
 ## 🏃‍♂️ Sprint 2: Expansion of functionality with emphasis on CI/CD pipelines, security, and error handling.
 
 ### 📋 Roles
-* **Product Manager:** [Name]
-* **Scrum Master:** [Name]
-* **Developers:** [Name], [Name], [Name], [Name]
+* **Product Manager:** [Aysha Longdon]
+* **Scrum Master:** [Roksana Nikoopour]
+* **Developers:** [Alice Frost], [Anna Serwinowska], [Melanie Clark], [Mary-Ann Okereke]
   
-### 👤 Individual 1: [Name]
+### 👤 Individual 1: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| --- | --- | --- | --- | --- | --- |
+| 14/10/26 | Team planning session, went over tickets and epics on our trello board | 30mins | Mel, Roksana, Alice, Anna | Y | RN to split out CI/CD and testing tickets and work on adding tests |
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
