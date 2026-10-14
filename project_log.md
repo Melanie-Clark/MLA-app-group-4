@@ -89,7 +89,7 @@
 ### 📋 Roles
 * **Product Manager:** [Aysha Longdon]
 * **Scrum Master:** [Roksana Nikoopour]
-* **Developers:** [Alice Frost], [Anna Serwinowska], [Melanie Clark], [Mary-Ann Okereke]
+* **Developers:** [Alice Frost], [Ana Serwinowska], [Melanie Clark], [Mary-Ann Okereke]
   
 ### 👤 Individual 1: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
