@@ -13,17 +13,26 @@ import Journal from './components/journal';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [currentUser, setCurrentUser] = useState('');
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    sessionStorage.getItem('isLoggedIn') === 'true' || false
+  );
+  
+  const [currentUser, setCurrentUser] = useState(
+    sessionStorage.getItem('currentUser') || ''
+  );
 
   const handleLogout = () => {
     setIsLoggedIn(false);
     setCurrentUser('');
+    sessionStorage.removeItem('isLoggedIn');
+    sessionStorage.removeItem('currentUser');
   };
 
   const handleLogin = (username) => {
     setIsLoggedIn(true);
     setCurrentUser(username);
+    sessionStorage.setItem('isLoggedIn', 'true');
+    sessionStorage.setItem('currentUser', username);
   };
 
   return (
@@ -39,10 +48,7 @@ function App() {
         <div className="componentContainer">
           <Routes>
             <Route path="/login" element={isLoggedIn ? <Navigate to="/" /> : <Login onLogin={handleLogin} />} />
-            <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={(username) => {
-              setIsLoggedIn(true);
-              setCurrentUser(username);
-            }} />} />
+            <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={handleLogin} />} />
             <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
