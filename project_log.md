@@ -91,10 +91,11 @@
 * **Scrum Master:** [Roksana Nikoopour]
 * **Developers:** [Alice Frost], [Ana Serwinowska], [Melanie Clark], [Mary-Ann Okereke]
   
-### 👤 Individual 1: [Roksana]
+### 👤 Individual 1: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| --- | --- | --- | --- | --- | --- |
-| 14/10/26 | Team planning session, went over tickets and epics on our trello board | 30mins | Mel, Roksana, Alice, Anna | Y | RN to split out CI/CD and testing tickets and work on adding tests |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| | | | | | |
+
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -120,6 +121,12 @@
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
+
+### 👤 Individual 7: [Roksana]
+| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
+| --- | --- | --- | --- | --- | --- |
+| 14/10/26 | Team planning session, went over tickets and epics on our trello board | 30mins | Mel, Roksana, Alice, Anna | Y | RN to split out CI/CD and testing tickets and work on adding tests |
+| 20/10/26 | Getting the full app running again (with Mel's help!) to pull latest changes and review a PR | 30mins |  Roksana| Y | RN to continue on Sprint 2 tasks |
 
 ---
 
