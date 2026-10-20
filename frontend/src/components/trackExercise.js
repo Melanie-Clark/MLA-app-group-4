@@ -130,7 +130,7 @@ const TrackExercise = ({ currentUser }) => {
             padding: '15px',
           }}
         >
-          <Form.Label>Duration (in minutes):</Form.Label>
+          <Form.Label>Duration:</Form.Label>
 
           <div
             style={{
