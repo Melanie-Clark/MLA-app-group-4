@@ -29,7 +29,6 @@ const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
-    duration: 0,
     date: new Date(),
   });
 
@@ -55,7 +54,6 @@ const TrackExercise = ({ currentUser }) => {
       setState({
         exerciseType: '',
         description: '',
-        duration: 0,
         date: new Date(),
       });
       setHours(0);
