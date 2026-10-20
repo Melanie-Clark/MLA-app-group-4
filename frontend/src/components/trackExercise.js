@@ -15,12 +15,12 @@ import CalendarTodayTwoToneIcon from '@material-ui/icons/CalendarTodayTwoTone';
 // Custom datepicker input component to prevent manual typing,
 // which can cause an invalid date to be replaced with a valid date
 const DatePickerReadOnlyInput = forwardRef((props, ref) => (
-  <Form.Control 
-    ref={ref} 
-    {...props} 
-    style={{ 
-      width: "130px", 
-      paddingLeft: "10px" 
+  <Form.Control
+    ref={ref}
+    {...props}
+    style={{
+      width: "130px",
+      paddingLeft: "10px"
     }}
     readOnly />
 ));
@@ -32,7 +32,12 @@ const TrackExercise = ({ currentUser }) => {
     duration: 0,
     date: new Date(),
   });
+
   const [message, setMessage] = useState('');
+
+  const [hours, setHours] = useState(0);
+  const [minutes, setMinutes] = useState(0);
+  const totalDuration = (hours * 60) + minutes;
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -40,6 +45,7 @@ const TrackExercise = ({ currentUser }) => {
     const dataToSubmit = {
       username: currentUser,
       ...state,
+      duration: totalDuration,
     };
 
     try {
@@ -52,6 +58,8 @@ const TrackExercise = ({ currentUser }) => {
         duration: 0,
         date: new Date(),
       });
+      setHours(0);
+      setMinutes(0);
 
       setMessage('Activity logged successfully! Well done!');
       setTimeout(() => setMessage(''), 2000);
@@ -76,16 +84,16 @@ const TrackExercise = ({ currentUser }) => {
             customInput={<DatePickerReadOnlyInput />}
             showIcon
             icon={
-            <CalendarTodayTwoToneIcon
-              style={{
-                position: 'absolute',
-                right: '0',
-              }}
-            />}
+              <CalendarTodayTwoToneIcon
+                style={{
+                  position: 'absolute',
+                  right: '0',
+                }}
+              />}
             toggleCalendarOnIconClick
           />
-
         </Form.Group>
+
         <div style={{ marginBottom: '20px' }}>
           <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
             <DirectionsRunIcon fontSize="large" />
@@ -103,6 +111,7 @@ const TrackExercise = ({ currentUser }) => {
             <OtherIcon fontSize="large" />
           </IconButton>
         </div>
+
         <Form.Group controlId="description" style={{ marginBottom: '20px' }}>
           <Form.Label>Description:</Form.Label>
           <Form.Control
@@ -113,15 +122,65 @@ const TrackExercise = ({ currentUser }) => {
             onChange={(e) => setState({ ...state, description: e.target.value })}
           />
         </Form.Group>
-        <Form.Group controlId="duration" style={{ marginBottom: '40px' }}>
+
+        {/* Duration group */}
+        <div className="duration-section"
+          style={{
+            marginBottom: '40px',
+            border: '1px solid #dee2e6',
+            borderRadius: '6px',
+            padding: '15px',
+          }}
+        >
           <Form.Label>Duration (in minutes):</Form.Label>
-          <Form.Control
-            type="number"
-            required
-            value={state.duration}
-            onChange={(e) => setState({ ...state, duration: e.target.value })}
-          />
-        </Form.Group>
+
+          <div
+            style={{
+              display: 'flex',
+              gap: '15px',
+              justifyContent: 'center',
+            }}
+          >
+            <Form.Group controlId="hours">
+              <Form.Label>Hours:</Form.Label>
+
+              <Form.Select
+                value={hours}
+                style={{ width: '100px' }}
+                onChange={(e) =>
+                  setHours(Number(e.target.value))
+                }
+              >
+                {Array.from({ length: 24 }, (_, i) => i).map((hour) => (
+                  <option key={hour} value={hour}>
+                    {hour}
+                  </option>
+                ))}
+              </Form.Select>
+            </Form.Group>
+
+            <Form.Group controlId="minutes">
+              <Form.Label>
+                Minutes:
+              </Form.Label>
+
+              <Form.Select
+                value={minutes}
+                style={{ width: '100px' }}
+                onChange={(e) =>
+                  setMinutes(Number(e.target.value))
+                }
+              >
+                {Array.from({ length: 60 }, (_, i) => i).map((minute) => (
+                  <option key={minute} value={minute}>
+                    {minute}
+                  </option>
+                ))}
+              </Form.Select>
+            </Form.Group>
+          </div>
+        </div>
+
         <Button variant="success" type="submit">
           Save activity
         </Button>
