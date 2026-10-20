@@ -12,6 +12,9 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import CalendarTodayTwoToneIcon from '@material-ui/icons/CalendarTodayTwoTone';
 
+const HOURS = Array.from({ length: 24 }, (_, i) => i);
+const MINUTES = Array.from({ length: 60 }, (_, i) => i);
+
 // Custom datepicker input component to prevent manual typing,
 // which can cause an invalid date to be replaced with a valid date
 const DatePickerReadOnlyInput = forwardRef((props, ref) => (
@@ -149,7 +152,7 @@ const TrackExercise = ({ currentUser }) => {
                   setHours(Number(e.target.value))
                 }
               >
-                {Array.from({ length: 24 }, (_, i) => i).map((hour) => (
+                {HOURS.map((hour) => (
                   <option key={hour} value={hour}>
                     {hour}
                   </option>
@@ -169,7 +172,7 @@ const TrackExercise = ({ currentUser }) => {
                   setMinutes(Number(e.target.value))
                 }
               >
-                {Array.from({ length: 60 }, (_, i) => i).map((minute) => (
+                {MINUTES.map((minute) => (
                   <option key={minute} value={minute}>
                     {minute}
                   </option>
