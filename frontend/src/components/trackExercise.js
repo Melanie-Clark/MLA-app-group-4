@@ -28,6 +28,23 @@ const DatePickerReadOnlyInput = forwardRef((props, ref) => (
     readOnly />
 ));
 
+const DurationSelect = ({ id, label, value, options, onChange }) => (
+  <Form.Group controlId={id}>
+    <Form.Label>{label}:</Form.Label>
+    <Form.Select
+      value={value}
+      style={{ width: '100px' }}
+      onChange={(e) => onChange(Number(e.target.value))}
+    >
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </Form.Select>
+  </Form.Group>
+);
+
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
@@ -142,43 +159,21 @@ const TrackExercise = ({ currentUser }) => {
               justifyContent: 'center',
             }}
           >
-            <Form.Group controlId="hours">
-              <Form.Label>Hours:</Form.Label>
+            <DurationSelect
+              id="hours"
+              label="Hours"
+              value={hours}
+              options={HOURS}
+              onChange={setHours}
+            />
 
-              <Form.Select
-                value={hours}
-                style={{ width: '100px' }}
-                onChange={(e) =>
-                  setHours(Number(e.target.value))
-                }
-              >
-                {HOURS.map((hour) => (
-                  <option key={hour} value={hour}>
-                    {hour}
-                  </option>
-                ))}
-              </Form.Select>
-            </Form.Group>
-
-            <Form.Group controlId="minutes">
-              <Form.Label>
-                Minutes:
-              </Form.Label>
-
-              <Form.Select
-                value={minutes}
-                style={{ width: '100px' }}
-                onChange={(e) =>
-                  setMinutes(Number(e.target.value))
-                }
-              >
-                {MINUTES.map((minute) => (
-                  <option key={minute} value={minute}>
-                    {minute}
-                  </option>
-                ))}
-              </Form.Select>
-            </Form.Group>
+            <DurationSelect
+              id="minutes"
+              label="Minutes"
+              value={minutes}
+              options={MINUTES}
+              onChange={setMinutes}
+            />
           </div>
         </div>
 
