@@ -135,7 +135,6 @@ const TrackExercise = ({ currentUser }) => {
           <Form.Control
             as="textarea"
             rows={3}
-            required
             value={state.description}
             onChange={(e) => setState({ ...state, description: e.target.value })}
           />
