@@ -61,6 +61,12 @@ const TrackExercise = ({ currentUser }) => {
   // Calculate total duration in minutes
   const totalDuration = (hours * 60) + minutes;
 
+  // Clear any existing error message and update the selected exercise type
+  const selectExerciseType = (type) => {
+    setState({ ...state, exerciseType: type });
+    setErrorMessage('');
+  };
+
   const onSubmit = async (e) => {
     e.preventDefault();
 
@@ -143,19 +149,19 @@ const TrackExercise = ({ currentUser }) => {
         </Form.Group>
 
         <div style={{ marginBottom: '20px' }}>
-          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
+          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => selectExerciseType('Running')}>
             <DirectionsRunIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cycling' })}>
+          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => selectExerciseType('Cycling')}>
             <BikeIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Swimming' })}>
+          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => selectExerciseType('Swimming')}>
             <PoolIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Gym' })}>
+          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => selectExerciseType('Gym')}>
             <FitnessCenterIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Other' })}>
+          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => selectExerciseType('Other')}>
             <OtherIcon fontSize="large" />
           </IconButton>
         </div>
@@ -196,7 +202,7 @@ const TrackExercise = ({ currentUser }) => {
               label="Hours"
               value={hours}
               options={HOURS}
-              onChange={setHours}
+              onChange={(value) => { setHours(value); setErrorMessage(''); }}
             />
 
             <DurationSelect
@@ -204,7 +210,7 @@ const TrackExercise = ({ currentUser }) => {
               label="Minutes"
               value={minutes}
               options={MINUTES}
-              onChange={setMinutes}
+              onChange={(value) => { setMinutes(value); setErrorMessage(''); }}
             />
           </div>
         </div>
