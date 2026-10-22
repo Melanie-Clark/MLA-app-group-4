@@ -53,6 +53,8 @@ const TrackExercise = ({ currentUser }) => {
   });
 
   const [message, setMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
@@ -60,6 +62,26 @@ const TrackExercise = ({ currentUser }) => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+
+    // Prevent duplicate submissions
+    if (isSubmitting) return;
+
+    // Validate required fields before submitting
+    if (!state.exerciseType) {
+      setErrorMessage('Please select an exercise type');
+      setMessage('');
+      return;
+    }
+
+    if (totalDuration <= 0) {
+      setErrorMessage('Please enter a duration greater than zero');
+      setMessage('');
+      return;
+    }
+
+    setErrorMessage('');
+    setMessage('');
+    setIsSubmitting(true);
 
     const dataToSubmit = {
       username: currentUser,
@@ -84,6 +106,13 @@ const TrackExercise = ({ currentUser }) => {
 
     } catch (error) {
       console.error('There was an error logging your activity!', error);
+      setErrorMessage(
+        error.response?.data?.message ||
+        'Unable to save your activity. Please try again.'
+      );
+    } finally {
+      // Reset submit button state
+      setIsSubmitting(false);
     }
   };
 
@@ -179,11 +208,12 @@ const TrackExercise = ({ currentUser }) => {
           </div>
         </div>
 
-        <Button variant="success" type="submit">
-          Save activity
+        <Button variant="success" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Saving...' : 'Save activity'}
         </Button>
       </Form>
       {message && <p style={{ color: 'green' }}>{message}</p>}
+      {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
     </div>
   );
 };
