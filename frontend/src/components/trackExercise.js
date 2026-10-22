@@ -135,6 +135,7 @@ const TrackExercise = ({ currentUser }) => {
           <Form.Control
             as="textarea"
             rows={3}
+            maxLength={200}
             value={state.description}
             onChange={(e) => setState({ ...state, description: e.target.value })}
           />
@@ -149,7 +150,9 @@ const TrackExercise = ({ currentUser }) => {
             padding: '15px',
           }}
         >
-          <Form.Label>Duration:</Form.Label>
+          <Form.Label>
+            Duration:<span style={{ color: 'red' }}>*</span>
+          </Form.Label>
 
           <div
             style={{
