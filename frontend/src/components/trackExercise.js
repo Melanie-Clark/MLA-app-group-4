@@ -15,8 +15,7 @@ import CalendarTodayTwoToneIcon from '@material-ui/icons/CalendarTodayTwoTone';
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 const MINUTES = Array.from({ length: 60 }, (_, i) => i);
 
-// Custom datepicker input component to prevent manual typing,
-// which can cause an invalid date to be replaced with a valid date
+// Prevent manual input from introducing invalid dates
 const DatePickerReadOnlyInput = forwardRef((props, ref) => (
   <Form.Control
     ref={ref}
@@ -58,6 +57,8 @@ const TrackExercise = ({ currentUser }) => {
 
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
+
+  // Calculate total duration in minutes
   const totalDuration = (hours * 60) + minutes;
 
   const onSubmit = async (e) => {
