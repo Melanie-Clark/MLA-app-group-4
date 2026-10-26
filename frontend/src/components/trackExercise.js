@@ -175,6 +175,28 @@ const TrackExercise = ({ currentUser }) => {
             value={state.description}
             onChange={(e) => setState({ ...state, description: e.target.value })}
           />
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              marginTop: '5px',
+              fontSize: '0.875rem',
+            }}
+          >
+            {state.description.length >= 200 && (
+              <span style={{ color: 'red' }}>
+                Character limit reached!
+              </span>
+            )}
+
+            <span
+              style={{
+                color: state.description.length >= 200 ? 'red' : 'gray', marginLeft: 'auto',
+              }}
+            >
+              {state.description.length}/200 characters
+            </span>
+          </div>
         </Form.Group>
 
         {/* Duration group */}
