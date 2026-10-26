@@ -15,8 +15,7 @@ import CalendarTodayTwoToneIcon from '@material-ui/icons/CalendarTodayTwoTone';
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
 const MINUTES = Array.from({ length: 60 }, (_, i) => i);
 
-// Custom datepicker input component to prevent manual typing,
-// which can cause an invalid date to be replaced with a valid date
+// Prevent manual input from introducing invalid dates
 const DatePickerReadOnlyInput = forwardRef((props, ref) => (
   <Form.Control
     ref={ref}
@@ -53,13 +52,43 @@ const TrackExercise = ({ currentUser }) => {
   });
 
   const [message, setMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
+
+  // Calculate total duration in minutes
   const totalDuration = (hours * 60) + minutes;
+
+  // Clear any existing error message and update the selected exercise type
+  const selectExerciseType = (type) => {
+    setState({ ...state, exerciseType: type });
+    setErrorMessage('');
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
+
+    // Prevent duplicate submissions
+    if (isSubmitting) return;
+
+    // Validate required fields before submitting
+    if (!state.exerciseType) {
+      setErrorMessage('Please select an exercise type');
+      setMessage('');
+      return;
+    }
+
+    if (totalDuration <= 0) {
+      setErrorMessage('Please enter a duration greater than zero');
+      setMessage('');
+      return;
+    }
+
+    setErrorMessage('');
+    setMessage('');
+    setIsSubmitting(true);
 
     const dataToSubmit = {
       username: currentUser,
@@ -84,6 +113,13 @@ const TrackExercise = ({ currentUser }) => {
 
     } catch (error) {
       console.error('There was an error logging your activity!', error);
+      setErrorMessage(
+        error.response?.data?.message ||
+        'Unable to save your activity. Please try again.'
+      );
+    } finally {
+      // Reset submit button state
+      setIsSubmitting(false);
     }
   };
 
@@ -113,19 +149,19 @@ const TrackExercise = ({ currentUser }) => {
         </Form.Group>
 
         <div style={{ marginBottom: '20px' }}>
-          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
+          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => selectExerciseType('Running')}>
             <DirectionsRunIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Cycling' })}>
+          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => selectExerciseType('Cycling')}>
             <BikeIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Swimming' })}>
+          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => selectExerciseType('Swimming')}>
             <PoolIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Gym' })}>
+          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => selectExerciseType('Gym')}>
             <FitnessCenterIcon fontSize="large" />
           </IconButton>
-          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Other' })}>
+          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => selectExerciseType('Other')}>
             <OtherIcon fontSize="large" />
           </IconButton>
         </div>
@@ -135,10 +171,32 @@ const TrackExercise = ({ currentUser }) => {
           <Form.Control
             as="textarea"
             rows={3}
-            required
+            maxLength={200}
             value={state.description}
             onChange={(e) => setState({ ...state, description: e.target.value })}
           />
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              marginTop: '5px',
+              fontSize: '0.875rem',
+            }}
+          >
+            {state.description.length >= 200 && (
+              <span style={{ color: 'red' }}>
+                Character limit reached!
+              </span>
+            )}
+
+            <span
+              style={{
+                color: state.description.length >= 200 ? 'red' : 'gray', marginLeft: 'auto',
+              }}
+            >
+              {state.description.length}/200 characters
+            </span>
+          </div>
         </Form.Group>
 
         {/* Duration group */}
@@ -150,7 +208,9 @@ const TrackExercise = ({ currentUser }) => {
             padding: '15px',
           }}
         >
-          <Form.Label>Duration:</Form.Label>
+          <Form.Label>
+            Duration:<span style={{ color: 'red' }}>*</span>
+          </Form.Label>
 
           <div
             style={{
@@ -164,7 +224,7 @@ const TrackExercise = ({ currentUser }) => {
               label="Hours"
               value={hours}
               options={HOURS}
-              onChange={setHours}
+              onChange={(value) => { setHours(value); setErrorMessage(''); }}
             />
 
             <DurationSelect
@@ -172,16 +232,17 @@ const TrackExercise = ({ currentUser }) => {
               label="Minutes"
               value={minutes}
               options={MINUTES}
-              onChange={setMinutes}
+              onChange={(value) => { setMinutes(value); setErrorMessage(''); }}
             />
           </div>
         </div>
 
-        <Button variant="success" type="submit">
-          Save activity
+        <Button variant="success" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Saving...' : 'Save activity'}
         </Button>
       </Form>
       {message && <p style={{ color: 'green' }}>{message}</p>}
+      {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
     </div>
   );
 };
