@@ -12,27 +12,51 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import CalendarTodayTwoToneIcon from '@material-ui/icons/CalendarTodayTwoTone';
 
+const HOURS = Array.from({ length: 24 }, (_, i) => i);
+const MINUTES = Array.from({ length: 60 }, (_, i) => i);
+
 // Custom datepicker input component to prevent manual typing,
 // which can cause an invalid date to be replaced with a valid date
 const DatePickerReadOnlyInput = forwardRef((props, ref) => (
-  <Form.Control 
-    ref={ref} 
-    {...props} 
-    style={{ 
-      width: "130px", 
-      paddingLeft: "10px" 
+  <Form.Control
+    ref={ref}
+    {...props}
+    style={{
+      width: "130px",
+      paddingLeft: "10px"
     }}
     readOnly />
 ));
+
+const DurationSelect = ({ id, label, value, options, onChange }) => (
+  <Form.Group controlId={id}>
+    <Form.Label>{label}:</Form.Label>
+    <Form.Select
+      value={value}
+      style={{ width: '100px' }}
+      onChange={(e) => onChange(Number(e.target.value))}
+    >
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </Form.Select>
+  </Form.Group>
+);
 
 const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
-    duration: 0,
     date: new Date(),
   });
+
   const [message, setMessage] = useState('');
+
+  const [hours, setHours] = useState(0);
+  const [minutes, setMinutes] = useState(0);
+  const totalDuration = (hours * 60) + minutes;
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -40,6 +64,7 @@ const TrackExercise = ({ currentUser }) => {
     const dataToSubmit = {
       username: currentUser,
       ...state,
+      duration: totalDuration,
     };
 
     try {
@@ -49,9 +74,10 @@ const TrackExercise = ({ currentUser }) => {
       setState({
         exerciseType: '',
         description: '',
-        duration: 0,
         date: new Date(),
       });
+      setHours(0);
+      setMinutes(0);
 
       setMessage('Activity logged successfully! Well done!');
       setTimeout(() => setMessage(''), 2000);
@@ -76,16 +102,16 @@ const TrackExercise = ({ currentUser }) => {
             customInput={<DatePickerReadOnlyInput />}
             showIcon
             icon={
-            <CalendarTodayTwoToneIcon
-              style={{
-                position: 'absolute',
-                right: '0',
-              }}
-            />}
+              <CalendarTodayTwoToneIcon
+                style={{
+                  position: 'absolute',
+                  right: '0',
+                }}
+              />}
             toggleCalendarOnIconClick
           />
-
         </Form.Group>
+
         <div style={{ marginBottom: '20px' }}>
           <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => setState({ ...state, exerciseType: 'Running' })}>
             <DirectionsRunIcon fontSize="large" />
@@ -103,6 +129,7 @@ const TrackExercise = ({ currentUser }) => {
             <OtherIcon fontSize="large" />
           </IconButton>
         </div>
+
         <Form.Group controlId="description" style={{ marginBottom: '20px' }}>
           <Form.Label>Description:</Form.Label>
           <Form.Control
@@ -113,15 +140,43 @@ const TrackExercise = ({ currentUser }) => {
             onChange={(e) => setState({ ...state, description: e.target.value })}
           />
         </Form.Group>
-        <Form.Group controlId="duration" style={{ marginBottom: '40px' }}>
-          <Form.Label>Duration (in minutes):</Form.Label>
-          <Form.Control
-            type="number"
-            required
-            value={state.duration}
-            onChange={(e) => setState({ ...state, duration: e.target.value })}
-          />
-        </Form.Group>
+
+        {/* Duration group */}
+        <div className="duration-section"
+          style={{
+            marginBottom: '40px',
+            border: '1px solid #dee2e6',
+            borderRadius: '6px',
+            padding: '15px',
+          }}
+        >
+          <Form.Label>Duration:</Form.Label>
+
+          <div
+            style={{
+              display: 'flex',
+              gap: '15px',
+              justifyContent: 'center',
+            }}
+          >
+            <DurationSelect
+              id="hours"
+              label="Hours"
+              value={hours}
+              options={HOURS}
+              onChange={setHours}
+            />
+
+            <DurationSelect
+              id="minutes"
+              label="Minutes"
+              value={minutes}
+              options={MINUTES}
+              onChange={setMinutes}
+            />
+          </div>
+        </div>
+
         <Button variant="success" type="submit">
           Save activity
         </Button>
