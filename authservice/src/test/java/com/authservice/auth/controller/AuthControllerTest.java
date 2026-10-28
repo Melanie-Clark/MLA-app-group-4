@@ -1,0 +1,52 @@
+package com.authservice.auth.controller;
+
+import com.authservice.auth.model.User;
+import com.authservice.auth.repository.UserRepository;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
+
+@ExtendWith(MockitoExtension.class)
+class AuthControllerTest {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
+    @InjectMocks
+    private AuthController authController;
+
+    @Test
+    @DisplayName("login returns 401 when password is incorrect")
+    void loginFailsWithWrongPassword() {
+        // Arrange
+        User storedUser = new User();
+        storedUser.setUsername("testuser");
+        storedUser.setPassword("hashed-password");
+
+        User loginAttempt = new User();
+        loginAttempt.setUsername("testuser");
+        loginAttempt.setPassword("wrong-password");
+
+        when(userRepository.findByUsername("testuser")).thenReturn(storedUser);
+        when(passwordEncoder.matches("wrong-password", "hashed-password")).thenReturn(false);
+
+        // Act
+        ResponseEntity<?> response = authController.authenticateUser(loginAttempt);
+
+        // Assert
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals("Invalid credentials", response.getBody());
+    }
+}
