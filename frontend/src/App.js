@@ -8,6 +8,8 @@ import Statistics from './components/statistics';
 import Footer from './components/footer';
 import Login from './components/login';
 import Signup from './components/signup';
+import ForgotPassword from './components/forgotPassword';
+import ResetPassword from './components/resetPassword';
 import Journal from './components/journal';
 import logo from './img/CFG_logo.png'; // Update the path to your logo file
 
@@ -48,6 +50,8 @@ function App() {
           <Routes>
             <Route path="/login" element={isLoggedIn ? <Navigate to="/" /> : <Login onLogin={handleLogin} />} />
             <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={handleLogin} />} />
+            <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
+            <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <ResetPassword />} />
             <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
