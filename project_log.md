@@ -93,6 +93,7 @@
   
 ### 👤 Individual 1: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 | 26/10/2026 | Researched component UI package to import into project and use for our rebranding/UI updates. Began designing a rough idea for the UI changes. Decided to proceed with MaterialUI and confirmed this with group via slack | 1 hour | Myself | Y | N | 
 | 29/10/2026 | Built full wireframes for desktop pages of app on Figma - interactive and state managed designs including modals & success pages. Confirmed pages with team throughout via slack | 3 hours | Myself | Y | N | 
 
