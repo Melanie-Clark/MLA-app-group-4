@@ -65,9 +65,10 @@ const TrackExercise = ({ currentUser }) => {
   // Calculate total duration in minutes
   const totalDuration = (hours * 60) + minutes;
 
-  // Clear any existing error message and update the selected exercise type
+  // Clear existing message and update the selected exercise type
   const selectExerciseType = (type) => {
     setState({ ...state, exerciseType: type });
+    setMessage('');
     setErrorMessage('');
   };
 
@@ -113,7 +114,6 @@ const TrackExercise = ({ currentUser }) => {
       setMinutes(0);
 
       setMessage('Activity logged successfully! Well done!');
-      setTimeout(() => setMessage(''), 2000);
 
     } catch (error) {
       console.error(
@@ -242,12 +242,14 @@ const TrackExercise = ({ currentUser }) => {
             fullWidth
             placeholder="Enter your activity description"
             value={state.description}
-            onChange={(e) =>
+            onChange={(e) =>{
               setState({
                 ...state,
                 description: e.target.value,
-              })
-            }
+              });
+              setErrorMessage('');
+              setMessage('');
+            }}
             slotProps={{
               htmlInput: {
                 maxLength: 200,
@@ -315,6 +317,7 @@ const TrackExercise = ({ currentUser }) => {
               onChange={(value) => {
                 setHours(value);
                 setErrorMessage('');
+                setMessage('');
               }}
             />
 
@@ -326,6 +329,7 @@ const TrackExercise = ({ currentUser }) => {
               onChange={(value) => {
                 setMinutes(value);
                 setErrorMessage('');
+                setMessage('');
               }}
             />
           </div>
