@@ -22,7 +22,7 @@ import {
 import logo from '../img/CFG_logo.png';
 import Signup from './signup';
 
-export default function SignInSide({ onLogin }) {
+export default function Login({ onLogin }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
