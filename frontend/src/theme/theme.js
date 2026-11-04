@@ -5,7 +5,7 @@ const colors = {
   primary: '#DA5597',
   primaryLight: '#FCEDF6',
   loginBackground: '#FAE1EE',
-  dashboardBackground: '#F5F5F6',
+  dashboardBackground: '#FCEDF6',
   white: '#FFFFFF',
   textPrimary: '#1F1F1F',
   textSecondary: '#666666',
