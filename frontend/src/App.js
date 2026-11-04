@@ -14,7 +14,7 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(
     sessionStorage.getItem('isLoggedIn') === 'true' || false
   );
-  
+
   const [currentUser, setCurrentUser] = useState(
     sessionStorage.getItem('currentUser') || ''
   );
