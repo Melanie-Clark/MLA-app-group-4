@@ -49,4 +49,27 @@ class AuthControllerTest {
         assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
         assertEquals("Invalid credentials", response.getBody());
     }
+
+    @Test
+    @DisplayName("login returns 200 when credentials are correct")
+    void loginSucceedsWithCorrectCredentials(){
+        //Arrange
+        User storedUser = new User();
+        storedUser.setUsername("testuser");
+        storedUser.setPassword("hashed-password");
+
+        User loginAttempt = new User();
+        loginAttempt.setUsername("testuser");
+        loginAttempt.setPassword("correct-password");
+
+        when(userRepository.findByUsername("testuser")).thenReturn(storedUser);
+        when(passwordEncoder.matches("correct-password", "hashed-password")).thenReturn(true);
+
+        // Act
+        ResponseEntity<?> response = authController.authenticateUser(loginAttempt);
+
+        // Assert
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("User authenticated", response.getBody());
+    }
 }
