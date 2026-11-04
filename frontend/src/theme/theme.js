@@ -36,16 +36,18 @@ const theme = createTheme({
   },
 
   typography: {
-    fontFamily: 'Arial, Helvetica, sans-serif',
+    fontFamily: 'Inter, Barlow, sans-serif',
 
     h1: {
-      fontSize: '2rem',
+      fontSize: '28px',
       fontWeight: 700,
+      textAlign: 'center',
     },
 
     h2: {
-      fontSize: '1.5rem',
-      fontWeight: 700,
+      fontSize: '15px',
+      fontWeight: 400,
+      textAlign: 'center',
     },
 
     h3: {

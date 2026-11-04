@@ -5,7 +5,7 @@ body, html, div, h1, h2, h3, p, button {
   padding: 0;
   border: 0;
   font-size: 100%;
-  font-family: 'Barlow', sans-serif;
+  font-family: 'Inter', 'Barlow', sans-serif;
   vertical-align: baseline;
 }
 
@@ -20,16 +20,12 @@ body {
 }
 
 .App {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  max-width: none;
   text-align: center;
-  max-width: 650px;
-  margin: auto;
-  padding: 20px;
-}
-
-.appTitle h1 {
-  color: #F54996ff;
-  font-size: 36px;
-  margin: 40px 0 40px 0;
 }
 
 .appTitle {
@@ -37,10 +33,12 @@ body {
   text-align: center;
 }
 
+.login-container {
+  background-color: white;
+}
 form {
   margin-bottom: 20px;
 }
-
 
 button.navigationButton {
   background-color: #F54996ff; 
@@ -64,9 +62,11 @@ p.successMessage {
 }
 
 .componentContainer {
-  padding: 30px;
-  background-color: #f0f0f0; 
-  border-radius: 5px; 
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  border-radius: 0; 
 }
 
 .btn-primary {
@@ -101,7 +101,8 @@ input#duration {
 
 .footer {
   text-align: center;
-  padding: 10px;
+  padding-top: 0;
+  padding-bottom: 10px;
   font-size: 12px;
   color: lightgrey;
   position: relative;
