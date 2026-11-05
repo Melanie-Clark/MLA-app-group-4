@@ -11,6 +11,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import static org.mockito.Mockito.verify;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
@@ -108,5 +109,27 @@ class AuthControllerTest {
         // Assert
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         assertEquals("User already exists - please log in", response.getBody());
+    }
+
+    @Test
+    @DisplayName("signup with new username encodes password, saves user and returns 200")
+    void signupSucceedsWithNewUsername(){
+        // Arrange
+        User signupRequest = new User();
+
+        signupRequest.setUsername("newuser");
+        signupRequest.setPassword("new-password");
+
+        when(userRepository.existsByUsername("newuser")).thenReturn(false);
+        when(passwordEncoder.encode("new-password")).thenReturn("hashed-password");
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("User registered successfully!", response.getBody());
+        assertEquals("hashed-password", signupRequest.getPassword());
+        verify(userRepository).save(signupRequest);
     }
 }
