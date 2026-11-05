@@ -90,4 +90,23 @@ class AuthControllerTest {
         assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
         assertEquals("Invalid credentials", response.getBody());
     }
+
+    @Test
+    @DisplayName("signup returns 400 and does not save when username already exists")
+    void signupFailsWithExistingUsername(){
+        // Arrange
+        User signupRequest = new User();
+
+        signupRequest.setUsername("existinguser");
+        signupRequest.setPassword("any-password");
+
+        when(userRepository.existsByUsername("existinguser")).thenReturn(true);
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals("User already exists - please log in", response.getBody());
+    }
 }
