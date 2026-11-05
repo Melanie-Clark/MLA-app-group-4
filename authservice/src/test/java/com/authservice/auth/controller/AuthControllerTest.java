@@ -72,4 +72,22 @@ class AuthControllerTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals("User authenticated", response.getBody());
     }
+
+    @Test
+    @DisplayName("login returns 401 with an unknown username")
+    void loginFailsWithUnknownUsername(){
+        // Arrange
+        User loginAttempt = new User();
+        loginAttempt.setUsername("unknownuser");
+        loginAttempt.setPassword("any-password");
+
+        when(userRepository.findByUsername("unknownuser")).thenReturn(null);
+
+        // Act
+        ResponseEntity<?> response = authController.authenticateUser(loginAttempt);
+
+        // Assert
+        assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+        assertEquals("Invalid credentials", response.getBody());
+    }
 }
