@@ -11,9 +11,9 @@
 ## 🏃‍♂️ Sprint 1: Focus on core functionality, setting up the initial microservices, and TDD practices.
 
 ### 📋 Roles
-* **Product Manager:** [Name]
+* **Product Manager:** [Ana Serwinowska]
 * **Scrum Master:** [Name]
-* **Developers:** [Name], [Name], [Name], [Name]
+* **Developers:** [Aysha Longdon], [Roksana Nikoopour], [Melanie Clark], [Mary-Ann Okereke]
   
 ### 👤 Individual 1: [Alice Frost]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -22,28 +22,36 @@
 | 15/09/26 | Set up Kanban board | 1hr | Alice | Y | Set up Trello Kanban board in a fitness theme. Added EPIC tickets to be fleshed out as a team and added a suggested template for tickets. Added logging and bug tickets for Sprint 2. Also set up own copy Kanban for submission. |
 | 15/09/26 | Group kick-off meeting to discuss POA | 30m | Ana, Mary-Ann, Mel, Roksana, Alice | Y | Task: write up feature ideas as epics and any bug/error tickets. Recorded: https://drive.google.com/drive/u/1/folders/1J2rpZrscZxr0r7p3qoQq_khAQmX12C6W |
 
-
-
 ### 👤 Individual 2: Ana
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | 15/09/2026 | Group kick off meeting to discuss POA. Task - write up feature ideas as epics and any bug/error tickets. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice | Y |
 | 15/09/2026 | Reviewed the app and added new ideas to the Trello board| 1h | Ana | Y |
 | 22/09/2026 | Group meeting to discuss our contributions, go through the ticket format, and check if any additional tickets are needed. | 30min | Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y
+| 29/09/26 | Team meeting for Sprint 1 demo | 40 mins | Ana, Mel, Roksana, Lolu | Y | Project plan and actions |
+| 31/09/26 | Writing product backlog and prioritising tasks | 1h | Ana | Y | Created and prioritised the project backlog |
+| 30/09/26 | Writing acceptance criteria for project tickets | 1h | Ana | Y | Added acceptance criteria to all tickets |
+| 05/10/26 | Team meeting for Sprint 1 demo preparation and presentation formatting | 75 mins | Alice, Ana, Mary-Ann, Mel, Roksana | Y | Work done slide presentation |
 
-### 👤 Individual 3: [Name]
+### 👤 Individual 3: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 22/09/2026 | Set up group app locally, team meeting to discuss next steps & roles, reviewed dev work tickets on trello | 1 hour | Team call post class | Y | N |
+| 24/09/2026 | Assigned myself a Software dev role, updated activity log to do first PR, assigned myself dev work ticket from trello | 45 mins | Myself | Y | N |
+| 29/09/2026 | Added 'do you want to leave' confirmation pop up when user selects log out. Created PR for this for review | 30 mins | Myself | N | Awaiting review |
+| 6/10/2026 | Updated sprint 1 retro report and re-addressing log out pop up PR to resolve merge conflicts | 45 mins | Myself | Y | N | 
 
 ### 👤 Individual 4: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 5: [Name]
+### 👤 Individual 5: [Mary-Ann Okereke]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 15/09/26 | Team meet up on Zoom discussing the project | 30m | Ana, Alice, Mel, Roksana| Y |  |
+| 15/09/26 | Running the project app locally and adding to the Trello board | 1h | - | Ongoing | More fleshing out of ideas/tickets needed |
+| 22/09/26 | Team meeting to catchup on upcoming sprints, tickets and clarification on what we will work on until our next meet | 30m |Ana, Mel, Roksana, Alice, Aysha | Y | Push individual log, approve a PR of someone in the team and add more tickets to Trello/ start picking up tickets, decide on role for the upcoming sprints |
+
 
 ### 👤 Individual 6: [Melanie Clark]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -52,8 +60,18 @@
 |15/09/26 |Kick off meeting |30 |Alice, Ana, Mary-Ann, Mel, Roksana |Y | Add feature requests and bugs to Trello|
 |16/09/26 |App review & adding ideas to Trello board / Agenda suggestions |75 |- |Ongoing | -|
 |17/09/26 |Slack comms/organisation and document upload |10 |- |Y | -|
+<<<<<<< HEAD
 |22/09/26 |Repo write access |40 |Alice, Mel |Y | -|
+=======
+|22/09/26 |PR set-up |20 |Alice, Mel |Y | -|
+>>>>>>> main
 |22/09/26 |Team meeting |45 |Alice, Ana, Aysha, Mary-Ann, Mel, Roksana |Y | Complete and approve a PR. Assign myself a Trello task|
+|28/09/26 |DatePicker formatting & Restrictions |90 |Mel |Y | Fix invalid dates defaulting to valid dates|
+|29/09/26 |DatePicker dev and Slack comms |60 | Mel |Y | -|
+|29/09/26 |Team meeting for Sprint 1 demo prep & Minutes | 40mins | Ana,  Mel, Roksana, Lolu | Y | Write up meeting minutes & actions|
+|30/09/26 |PR auto-logout code review |20 |Aysha, Mel |Y | |
+|05/10/26 |Team meeting for Sprint 1 demo prep & presentation formatting |75 |Alice, Ana, Mary-Ann, Mel, Roksana | Y |Format presentation & QA |
+
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -61,21 +79,28 @@
 | 15/09/26 | Team meeting to discuss where we brain dump epics for the app - trello board | 30mins | Ana, Mary-Ann, Mel, Roksana, Alice | Y | |
 | 22/09/26 | Run app and add ideas to trello board | 5mins |Roksana | Y | |
 | 22/09/26 | Team meeting to discuss future actions and sprint 1 demo | 30mins |Ana, Mary-Ann, Mel, Roksana, Alice, Aysha | Y | |
-| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | ? | Roksana | N | |
+| 22/09/26 | Have a go at setting up initial CI/CD for python analytics app | 30mins | Roksana | N | |
+| 29/09/26 | Team meeting to discuss this week's actions and how and what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Lolu | Y | RN to continue with CI/CD implementation and review some other devs PRs|
+| 04/10/26 | Completed initial CI/CD build stages for all microservices| 45mins | Roksana | Y | |
+| 05/10/26 | Team meeting to discuss what we present for the Sprint 1 demo | 15mins | Ana,  Mel, Roksana, Alice, MaryAnn | Y | RN to continue with CI/CD implementation of test stages, build stages complete|
+| 06/10/26 |  Sprint 1 demo | 90mins | Ana,  Mel, Roksana, Alice, MaryAnn, Aysha | Y | |
+| 08/10/26 | Team retro, contributed to the retro board | 75mins | Mel, Roksana, Alice, MaryAnn, Aysha | Y | RN to complete CI/CD and individual contribution to sprint 1 report|
 
 ---
 
 ## 🏃‍♂️ Sprint 2: Expansion of functionality with emphasis on CI/CD pipelines, security, and error handling.
 
 ### 📋 Roles
-* **Product Manager:** [Name]
-* **Scrum Master:** [Name]
-* **Developers:** [Name], [Name], [Name], [Name]
+* **Product Manager:** [Aysha Longdon]
+* **Scrum Master:** [Roksana Nikoopour]
+* **Developers:** [Alice Frost], [Ana Serwinowska], [Melanie Clark], [Mary-Ann Okereke]
   
-### 👤 Individual 1: [Name]
+### 👤 Individual 1: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 26/10/2026 | Researched component UI package to import into project and use for our rebranding/UI updates. Began designing a rough idea for the UI changes. Decided to proceed with MaterialUI and confirmed this with group via slack | 1 hour | Myself | Y | N | 
+| 29/10/2026 | Built full wireframes for desktop pages of app on Figma - interactive and state managed designs including modals & success pages. Confirmed pages with team throughout via slack | 3 hours | Myself | Y | N |
+| 29/10/2026 | Spent time reviewing the existing codebase and creating detailed Trello tickets for the UI redesign, authentication and analytics services. Included implementation guidance, documentation references, acceptance criteria and Figma designs to support development. | 1 hour | Myself | Y | N |
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -101,6 +126,14 @@
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
+
+### 👤 Individual 7: [Roksana]
+| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
+| --- | --- | --- | --- | --- | --- |
+| 14/10/26 | Team planning session, went over tickets and epics on our trello board | 30mins | Mel, Roksana, Alice, Anna | Y | RN to split out CI/CD and testing tickets and work on adding tests |
+| 20/10/26 | Getting the full app running again (with Mel's help!) to pull latest changes and review a PR | 30mins |  Roksana| Y | RN to continue on Sprint 2 tasks |
+| 2/11/26 | Worked on adding the frontend and activity-tracking test stage to the CICD pipeine | 30mins |  Roksana| Y | RN to attempt 1 of the frontend wireframed designs |
+| 3/11/26 | Team meeting| 30mins |  Roksana, Mel, Lolu| Y | Discussed remaining sprint 2 tasks, backend work delegation and upcoming meetings before sprint 2 demo |
 
 ---
 
