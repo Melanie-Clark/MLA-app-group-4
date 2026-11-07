@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-
-// validation constants
-export const USERNAME_MIN_LENGTH = 3;
-export const USERNAME_MAX_LENGTH = 30;
-export const PASSWORD_MIN_LENGTH = 16;
-export const PASSWORD_MAX_LENGTH = 64;
-
+import { 
+  USERNAME_MIN_LENGTH, 
+  USERNAME_MAX_LENGTH, 
+  PASSWORD_MIN_LENGTH, 
+  PASSWORD_MAX_LENGTH } from '../constants/validations';
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ username: '', email: '', password: '' });
