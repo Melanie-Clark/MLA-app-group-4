@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+
+// validation constants
+export const USERNAME_MIN_LENGTH = 3;
+export const USERNAME_MAX_LENGTH = 30;
+export const PASSWORD_MIN_LENGTH = 16;
+export const PASSWORD_MAX_LENGTH = 64;
+
 
 const Signup = ({ onSignup }) => {
   const [formData, setFormData] = useState({ username: '', email: '', password: '' });
@@ -19,7 +26,7 @@ const Signup = ({ onSignup }) => {
 
     try {
         const response = await axios.post('http://localhost:8080/api/auth/signup', formData);
-
+        
         if (response.data === 'User registered successfully!') {
             console.log('User registered successfully');
             onSignup(formData.username); 
@@ -45,6 +52,8 @@ const Signup = ({ onSignup }) => {
             placeholder="Enter username"
             name="username"
             value={formData.username}
+            minLength={USERNAME_MIN_LENGTH}
+            maxLength={USERNAME_MAX_LENGTH}
             onChange={handleInputChange}
             required
           />
@@ -69,6 +78,8 @@ const Signup = ({ onSignup }) => {
             placeholder="Password"
             name="password"
             value={formData.password}
+            minLength={PASSWORD_MIN_LENGTH}
+            maxLength={PASSWORD_MAX_LENGTH}
             onChange={handleInputChange}
             required
           />
