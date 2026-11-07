@@ -130,6 +130,8 @@
 | 28/10/26 | Code review & Backend validation | 45 | - | Y | - |
 | 29/10/26 | Code review & Backend validation | 45 | - | Y | - |
 | 03/11/26 | Team meeting| 30mins | Roksana, Mel, Lolu| Y | Agree validations with Mary-Ann/Lolu/Ana so frontend is aligned with backend |
+| 07/11/26 | Tested Forgot Password function & finalised validations | 45 | - | Y | - |
+
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
