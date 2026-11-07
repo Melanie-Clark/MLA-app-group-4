@@ -8,6 +8,7 @@ import Statistics from './components/statistics';
 import Footer from './components/footer';
 import Login from './components/login';
 import Journal from './components/journal';
+import Dashboard from './components/dashboard';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(
@@ -42,10 +43,11 @@ function App() {
           <Routes>
             <Route path="/login" element={isLoggedIn ? <Navigate to="/" /> : <Login onLogin={handleLogin} />} />
             <Route path="/signup" element={<Navigate to="/login" replace />} />
+            <Route path="/dashboard" element={isLoggedIn ? <Dashboard currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
             <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
-            <Route path="/" element={isLoggedIn ? <Navigate to="/trackExercise" /> : <Navigate to="/login" />} />
+            <Route path="/" element={isLoggedIn ? <Dashboard currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
           </Routes>
         </div>
         <Footer />

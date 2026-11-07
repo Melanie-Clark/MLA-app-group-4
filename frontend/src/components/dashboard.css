@@ -1,0 +1,139 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #f4f4f5;
+  color: #242424;
+  text-align: left;
+}
+
+.dashboard-sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 14px;
+  background: #fff;
+}
+
+.dashboard-logo {
+  display: block;
+  width: 42px;
+  height: 54px;
+  object-fit: contain;
+  margin: 0 auto 2px;
+}
+
+.dashboard-nav-link,
+.dashboard-logout {
+  justify-content: flex-start !important;
+  min-height: 40px;
+  color: #555 !important;
+  font-size: 0.875rem !important;
+  font-weight: 400 !important;
+  padding: 8px 10px !important;
+}
+
+.dashboard-nav-link.active {
+  color: #d94391 !important;
+  background: #f9e8f1 !important;
+}
+
+.dashboard-nav-link .MuiButton-startIcon,
+.dashboard-logout .MuiButton-startIcon {
+  margin-right: 8px;
+}
+
+.dashboard-logout {
+  margin-top: auto !important;
+}
+
+.dashboard-main {
+  min-width: 0;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 8px 24px;
+  background: #fff;
+}
+
+.dashboard-avatar {
+  width: 26px !important;
+  height: 26px !important;
+  background: #da5597 !important;
+  font-size: 0.8rem !important;
+}
+
+.dashboard-content {
+  padding: 24px;
+}
+
+.dashboard-welcome {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashboard-date {
+  min-width: 132px;
+  padding: 10px 12px;
+}
+
+.dashboard-date .MuiTypography-root {
+  display: block;
+}
+
+.dashboard-empty-state {
+  margin-top: 24px;
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .dashboard-logo {
+    width: 32px;
+    height: 40px;
+    margin-bottom: 0;
+  }
+
+  .dashboard-sidebar nav {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+
+  .dashboard-nav-link,
+  .dashboard-logout {
+    min-width: 0 !important;
+    padding: 6px !important;
+  }
+
+  .dashboard-nav-link .MuiButton-startIcon,
+  .dashboard-logout .MuiButton-startIcon {
+    margin: 0;
+  }
+
+  .dashboard-nav-link .MuiButton-startIcon + span {
+    display: none;
+  }
+
+  .dashboard-logout {
+    justify-content: center !important;
+  }
+
+  .dashboard-welcome {
+    flex-direction: column;
+  }
+}
