@@ -53,6 +53,10 @@ const Login = ({ onLogin }) => {
           />
         </Form.Group>
 
+        <p className="mt-2">
+          <Link to="/forgot-password">Forgot password?</Link>
+        </p>
+
         <Button variant="primary" type="submit" style={{ marginTop: '20px' }}>
           Login
         </Button>
