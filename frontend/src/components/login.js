@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
@@ -48,7 +48,7 @@ const Login = ({ onLogin }) => {
           <Form.Control 
             type="password" 
             placeholder="Password" 
-            value={password} 
+            value={password}
             onChange={(e) => setPassword(e.target.value)} 
           />
         </Form.Group>
