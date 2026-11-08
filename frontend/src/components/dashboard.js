@@ -2,6 +2,8 @@ import {
   Avatar,
   Box,
   Button,
+  Menu,
+  MenuItem,
   Dialog,
   DialogActions,
   DialogContent,
@@ -14,6 +16,7 @@ import {
   BarChartOutlined,
   DashboardOutlined,
   DirectionsRun,
+  ExpandMore,
   Logout,
   MenuBookOutlined,
 } from '@mui/icons-material';
@@ -37,7 +40,9 @@ const getGreeting = () => {
 };
 
 const Dashboard = ({ currentUser, onLogout }) => {
+  const [accountMenuAnchor, setAccountMenuAnchor] = useState(null);
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
+  const accountMenuOpen = Boolean(accountMenuAnchor);
   const today = new Intl.DateTimeFormat('en-GB', {
     weekday: 'short',
     day: '2-digit',
@@ -63,24 +68,43 @@ const Dashboard = ({ currentUser, onLogout }) => {
             </Button>
           ))}
         </Stack>
-        <Button
-          className="dashboard-logout"
-          startIcon={<Logout />}
-          onClick={() => setLogoutDialogOpen(true)}
-        >
-          Logout
-        </Button>
       </Box>
 
       <Box component="main" className="dashboard-main">
         <Box component="header" className="dashboard-header">
           <Box />
-          <Stack direction="row" spacing={1} alignItems="center">
+          <Button
+            className="dashboard-account-button"
+            aria-label={`${currentUser} account menu`}
+            aria-controls={accountMenuOpen ? 'dashboard-account-menu' : undefined}
+            aria-haspopup="true"
+            aria-expanded={accountMenuOpen ? 'true' : undefined}
+            onClick={(event) => setAccountMenuAnchor(event.currentTarget)}
+            endIcon={<ExpandMore />}
+          >
             <Avatar className="dashboard-avatar">
               {currentUser?.charAt(0).toUpperCase()}
             </Avatar>
             <Typography variant="body2">{currentUser}</Typography>
-          </Stack>
+          </Button>
+          <Menu
+            id="dashboard-account-menu"
+            anchorEl={accountMenuAnchor}
+            open={accountMenuOpen}
+            onClose={() => setAccountMenuAnchor(null)}
+            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+          >
+            <MenuItem
+              onClick={() => {
+                setAccountMenuAnchor(null);
+                setLogoutDialogOpen(true);
+              }}
+            >
+              <Logout fontSize="small" sx={{ mr: 1 }} />
+              Logout
+            </MenuItem>
+          </Menu>
         </Box>
 
         <Box className="dashboard-content">
@@ -90,7 +114,7 @@ const Dashboard = ({ currentUser, onLogout }) => {
                 {getGreeting()}, {currentUser}
               </Typography>
               <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-                Here&apos;s your activity overview.
+                Here&apos;s your activity overview:
               </Typography>
             </Box>
             <Paper className="dashboard-date" elevation={0}>
@@ -121,7 +145,10 @@ const Dashboard = ({ currentUser, onLogout }) => {
         <DialogActions>
           <Button onClick={() => setLogoutDialogOpen(false)}>Cancel</Button>
           <Button
-            onClick={onLogout}
+            onClick={() => {
+              setLogoutDialogOpen(false);
+              onLogout();
+            }}
             color="error"
             variant="contained"
           >
