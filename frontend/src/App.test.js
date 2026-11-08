@@ -1,7 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import axios from 'axios';
 import App from './App';
 
-afterEach(() => sessionStorage.clear());
+afterEach(() => {
+  sessionStorage.clear();
+  jest.clearAllMocks();
+  window.history.replaceState(null, '', '/');
+});
 
 // Mock Axios to prevent Jest from loading its ES module
 jest.mock('axios', () => ({
@@ -45,4 +50,24 @@ test('opens logout confirmation from the username dropdown', () => {
 
   expect(screen.getByRole('heading', { name: 'Log out?' })).toBeInTheDocument();
   expect(screen.getByText('Are you sure you want to log out?')).toBeInTheDocument();
+});
+
+test('navigates to the dashboard after a successful login', async () => {
+  window.history.replaceState(null, '', '/login');
+  axios.post.mockResolvedValue({ status: 200 });
+
+  render(<App />);
+
+  fireEvent.change(screen.getByLabelText('Username'), {
+    target: { value: 'tester' },
+  });
+  fireEvent.change(screen.getByLabelText('Password'), {
+    target: { value: 'password' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+
+  expect(
+    await screen.findByRole('heading', { name: /tester/ })
+  ).toBeInTheDocument();
+  expect(window.location.pathname).toBe('/dashboard');
 });
