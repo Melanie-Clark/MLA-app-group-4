@@ -110,7 +110,7 @@ const TrackExercise = ({ currentUser, onLogout }) => {
     <Dashboard currentUser={currentUser} onLogout={onLogout}>
       <Box className="track-exercise-page">
         <Box className="track-exercise-heading">
-          <Typography component="h1" variant="h4" fontWeight={700}>
+          <Typography component="h1" variant="h3" fontWeight={600}>
             Track Exercise
           </Typography>
           <Typography color="text.secondary">
