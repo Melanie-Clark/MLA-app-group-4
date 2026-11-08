@@ -6,6 +6,19 @@ import reportWebVitals from './reportWebVitals';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from './theme/theme';
 
+//Ignore the ResizeObserver benign loop error in development mode
+if (process.env.NODE_ENV === 'development') {
+  window.addEventListener(
+    'error',
+    (event) => {
+      if (event.message === 'ResizeObserver loop completed with undelivered notifications.') {
+        event.stopImmediatePropagation();
+      }
+    },
+    true
+  );
+}
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>

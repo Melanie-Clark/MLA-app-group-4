@@ -160,7 +160,7 @@ export default function Login({ onLogin }) {
                   color: '#000000',
                 }}
               >
-                Welcome backkk
+                Welcome back
               </Typography>
 
               <Typography

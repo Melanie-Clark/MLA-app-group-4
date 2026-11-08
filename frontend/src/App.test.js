@@ -30,6 +30,7 @@ test('shows the signed-in user and dashboard navigation', () => {
   expect(screen.getByRole('heading', { name: /Ada/ })).toBeInTheDocument();
   expect(screen.getByText('Today')).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/dashboard');
   expect(screen.getByRole('link', { name: 'Track', exact: true })).toHaveAttribute('href', '/trackExercise');
 });
 

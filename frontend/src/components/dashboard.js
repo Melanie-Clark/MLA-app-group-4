@@ -26,7 +26,7 @@ import logo from '../img/CFG_logo.png';
 import './dashboard.css';
 
 const navigationItems = [
-  { label: 'Home', path: '/', Icon: DashboardOutlined },
+  { label: 'Home', path: '/dashboard', Icon: DashboardOutlined },
   { label: 'Track', path: '/trackExercise', Icon: DirectionsRun },
   { label: 'Statistics', path: '/statistics', Icon: BarChartOutlined },
   { label: 'Journal', path: '/journal', Icon: MenuBookOutlined },
@@ -60,7 +60,7 @@ const Dashboard = ({ currentUser, onLogout }) => {
               key={label}
               component={NavLink}
               to={path}
-              end={path === '/'}
+              end={path === '/dashboard'}
               className="dashboard-nav-link"
               startIcon={<Icon />}
             >
