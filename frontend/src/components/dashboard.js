@@ -39,7 +39,7 @@ const getGreeting = () => {
   return 'Good evening';
 };
 
-const Dashboard = ({ currentUser, onLogout }) => {
+const Dashboard = ({ currentUser, onLogout, children }) => {
   const [accountMenuAnchor, setAccountMenuAnchor] = useState(null);
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const accountMenuOpen = Boolean(accountMenuAnchor);
@@ -108,30 +108,34 @@ const Dashboard = ({ currentUser, onLogout }) => {
         </Box>
 
         <Box className="dashboard-content">
-          <Box className="dashboard-welcome">
-            <Box>
-              <Typography component="h1" variant="h3">
-                {getGreeting()}, {currentUser}
-              </Typography>
-              <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-                Here&apos;s your activity overview:
-              </Typography>
-            </Box>
-            <Paper className="dashboard-date" elevation={0}>
-              <Typography variant="caption" color="text.secondary">Today</Typography>
-              <Typography variant="body2" fontWeight={600}>{today}</Typography>
-            </Paper>
-          </Box>
+          {children || (
+            <>
+              <Box className="dashboard-welcome">
+                <Box>
+                  <Typography component="h1" variant="h3">
+                    {getGreeting()}, {currentUser}
+                  </Typography>
+                  <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                    Here&apos;s your activity overview:
+                  </Typography>
+                </Box>
+                <Paper className="dashboard-date" elevation={0}>
+                  <Typography variant="caption" color="text.secondary">Today</Typography>
+                  <Typography variant="body2" fontWeight={600}>{today}</Typography>
+                </Paper>
+              </Box>
 
-          <Paper className="dashboard-empty-state" elevation={0}>
-            <Typography variant="h6">Ready to get moving?</Typography>
-            <Typography color="text.secondary">
-              Track your first activity to start building your overview.
-            </Typography>
-            <Button component={NavLink} to="/trackExercise" variant="contained" sx={{ mt: 2 }}>
-              Track an activity
-            </Button>
-          </Paper>
+              <Paper className="dashboard-empty-state" elevation={0}>
+                <Typography variant="h6">Ready to get moving?</Typography>
+                <Typography color="text.secondary">
+                  Track your first activity to start building your overview.
+                </Typography>
+                <Button component={NavLink} to="/trackExercise" variant="contained" sx={{ mt: 2 }}>
+                  Track an activity
+                </Button>
+              </Paper>
+            </>
+          )}
         </Box>
       </Box>
 

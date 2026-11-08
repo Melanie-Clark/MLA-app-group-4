@@ -7,7 +7,7 @@ const NavbarComponent = ({ onLogout }) => {
   const { pathname } = useLocation();
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
-  if (pathname === '/' || pathname === '/dashboard') {
+  if (pathname === '/' || pathname === '/dashboard' || pathname === '/trackExercise') {
     return null;
   }
 
