@@ -6,12 +6,19 @@ import reportWebVitals from './reportWebVitals';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from './theme/theme';
 
-//Ignore the ResizeObserver benign loop error in development mode
+//This is meant to prevent the "ResizeObserver loop completed with undelivered notifications" error from appearing in the console during development.
+//BUT NOT QUITE WORKING YET!
 if (process.env.NODE_ENV === 'development') {
   window.addEventListener(
     'error',
     (event) => {
-      if (event.message === 'ResizeObserver loop completed with undelivered notifications.') {
+      const errorMessage = event.message || event.error?.message;
+      if (
+        errorMessage?.startsWith(
+          'ResizeObserver loop completed with undelivered notifications'
+        )
+      ) {
+        event.preventDefault();
         event.stopImmediatePropagation();
       }
     },
