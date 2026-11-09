@@ -83,6 +83,31 @@ jobs:
       - name: Build authservice app docker image  
         run: docker build --tag authservice:${{ github.sha }} ./authservice 
 
+
+  test-authservice:
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7.0.12
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Run authservice tests
+        working-directory: authservice
+        run: ./gradlew test --no-daemon
+
+      
       
       #   uses: aws-actions/configure-aws-credentials@v1
       #   with:
