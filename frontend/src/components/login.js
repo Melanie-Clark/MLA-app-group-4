@@ -44,7 +44,11 @@ export default function Login({ onLogin }) {
         setError('Invalid credentials');
       }
     } catch (err) {
-      setError('Failed to login');
+      setError(
+        typeof err.response?.data === 'string'
+          ? err.response.data
+          : 'Unable to reach the login service.'
+      );
     }
   };
 
