@@ -128,6 +128,8 @@
 | --- | --- | --- | --- | --- | --- |
 | 14/10/26 | Team planning session, went over tickets and epics on our trello board | 30mins | Mel, Roksana, Alice, Anna | Y | RN to split out CI/CD and testing tickets and work on adding tests |
 | 20/10/26 | Getting the full app running again (with Mel's help!) to pull latest changes and review a PR | 30mins |  Roksana| Y | RN to continue on Sprint 2 tasks |
+| 2/11/26 | Worked on adding the frontend and activity-tracking test stage to the CICD pipeine | 30mins |  Roksana| Y | RN to attempt 1 of the frontend wireframed designs |
+| 3/11/26 | Team meeting| 30mins |  Roksana, Mel, Lolu| Y | Discussed remaining sprint 2 tasks, backend work delegation and upcoming meetings before sprint 2 demo |
 
 ---
 
