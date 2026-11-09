@@ -1,88 +1,190 @@
-import React, { useState } from 'react';
-import { Button, Form, Alert } from 'react-bootstrap';
+import { useState } from 'react';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import {
+  Alert,
+  Box,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 
-const Signup = ({ onSignup }) => {
-  const [formData, setFormData] = useState({ username: '', email: '', password: '' });
+export default function Signup({ open, onClose, onSignup }) {
+  const [formData, setFormData] = useState({
+    username: '',
+    password: '',
+  });
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({ ...prevData, [name]: value }));
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((previous) => ({ ...previous, [name]: value }));
   };
 
-
-  const handleSignup = async (e) => {
-    e.preventDefault();
+  const handleSignup = async (event) => {
+    event.preventDefault();
     setError('');
+    setSubmitting(true);
 
     try {
-        const response = await axios.post('http://localhost:8080/api/auth/signup', formData);
+      const response = await axios.post(
+        'http://localhost:8080/api/auth/signup',
+        formData
+      );
 
-        if (response.data === 'User registered successfully!') {
-            console.log('User registered successfully');
-            onSignup(formData.username); 
-        } else {
-            setError(response.data);
-        }
-    } catch (error) {
-        console.error('Error during registration', error);
-        setError(error.response?.data || 'An error occurred during registration. Please try again.');
+      if (response.data === 'User registered successfully!') {
+        onSignup(formData.username);
+      } else {
+        setError(
+          typeof response.data === 'string'
+            ? response.data
+            : 'Unable to create your account.'
+        );
+      }
+    } catch (err) {
+      setError(
+        typeof err.response?.data === 'string'
+          ? err.response.data
+          : 'Registration failed. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
     }
   };
 
-
   return (
-    <div>
-      {error && <Alert variant="danger">{error}</Alert>}
+    <Dialog
+      open={open}
+      onClose={submitting ? undefined : onClose}
+      fullWidth
+      maxWidth="xs"
+      aria-labelledby="signup-title"
+      slotProps={{
+        paper: {
+          sx: {
+            borderRadius: '14px',
+            backgroundColor: '#FFFFFF',
+            backgroundImage: 'none',
+            p: { xs: 1, sm: 2 },
+          },
+        },
+      }}
+    >
+      <DialogTitle
+        id="signup-title"
+        sx={{
+          textAlign: 'center',
+          fontSize: 28,
+          fontWeight: 700,
+          pb: 0.5,
+        }}
+      >
+        Create an account
+      </DialogTitle>
 
-      <Form onSubmit={handleSignup}>
-        <Form.Group controlId="formBasicEmail">
-          <Form.Label>Username</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Enter username"
-            name="username"
-            value={formData.username}
-            onChange={handleInputChange}
-            required
-          />
-        </Form.Group>
+      <DialogContent>
+        <Typography
+          sx={{
+            textAlign: 'center',
+            fontSize: 15,
+            color: '#666666',
+            mb: 3,
+          }}
+        >
+          Start your fitness journey
+        </Typography>
 
-        <Form.Group controlId="formEmail">
-          <Form.Label>Email</Form.Label>
-          <Form.Control
-            type="email"
-            placeholder="Enter email"
-            name="email"
-            value={formData.email}
-            onChange={handleInputChange}
-            required
-          />
-        </Form.Group>
+        <Box component="form" onSubmit={handleSignup}>
+          <Stack spacing={2} sx={inputStyles}>
+            {error && <Alert severity="error">{error}</Alert>}
 
-        <Form.Group controlId="formBasicPassword">
-          <Form.Label>Password</Form.Label>
-          <Form.Control
-            type="password"
-            placeholder="Password"
-            name="password"
-            value={formData.password}
-            onChange={handleInputChange}
-            required
-          />
-        </Form.Group>
+            <TextField
+              autoFocus
+              required
+              fullWidth
+              size="small"
+              label="Username"
+              placeholder="Enter username"
+              name="username"
+              autoComplete="username"
+              value={formData.username}
+              onChange={handleInputChange}
+              disabled={submitting}
+              slotProps={{ inputLabel: { shrink: true } }}
+            />
 
-        <Button variant="primary" type="submit" style={{ marginTop: '20px' }}>
-          Signup
-        </Button>
-      </Form>
-      <p className="mt-3">
-    Already have an account? <Link to="/login">Login</Link>
-</p>
-    </div>
+            <TextField
+              required
+              fullWidth
+              size="small"
+              label="Password"
+              placeholder="Enter password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              value={formData.password}
+              onChange={handleInputChange}
+              disabled={submitting}
+              slotProps={{ inputLabel: { shrink: true } }}
+            />
+
+            <Button
+              type="submit"
+              variant="contained"
+              fullWidth
+              disabled={submitting}
+              sx={{
+                height: 41,
+                backgroundColor: '#EC4099',
+                color: '#FFFFFF',
+                textTransform: 'none',
+                fontSize: 14,
+                fontWeight: 600,
+                borderRadius: '6px',
+                '&:hover': { backgroundColor: '#D92D86' },
+              }}
+            >
+              {submitting ? 'Creating account…' : 'Sign up'}
+            </Button>
+
+            <Button
+              type="button"
+              onClick={onClose}
+              disabled={submitting}
+              sx={{ color: '#EC4099', textTransform: 'none' }}
+            >
+              Already have an account? Log in
+            </Button>
+          </Stack>
+        </Box>
+      </DialogContent>
+    </Dialog>
   );
-};
+}
 
-export default Signup;
+const inputStyles = {
+  '& .MuiOutlinedInput-root': {
+    backgroundColor: '#FFFFFF',
+    borderRadius: '4px',
+    fontSize: '13px',
+    '& fieldset': { borderColor: '#00000021' },
+    '&:hover fieldset': { borderColor: '#FF9ACB' },
+    '&.Mui-focused fieldset': { borderColor: '#FF9ACB' },
+  },
+  '& .MuiOutlinedInput-input': {
+    boxSizing: 'border-box',
+    height: 48,
+  },
+  '& .MuiInputLabel-root': {
+    fontSize: '12px',
+    color: '#666666',
+  },
+  '& .MuiInputLabel-shrink': {
+    backgroundColor: '#FFFFFF',
+    px: 0.5,
+  },
+};

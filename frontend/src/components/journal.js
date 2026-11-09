@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Button } from 'react-bootstrap';
 import moment from 'moment';
@@ -9,23 +9,23 @@ const Journal = ({ currentUser }) => {
   const [endDate, setEndDate] = useState(moment().endOf('week').toDate());
   const [exercises, setExercises] = useState([]);
 
-  const fetchExercises = async () => {
-    try {
-      const url = `http://localhost:5050/stats/weekly/?user=${currentUser}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
-      const response = await axios.get(url);
-      console.log('API Response:', response.data);
-      if (response.data.stats && Array.isArray(response.data.stats)) {
-        setExercises(response.data.stats);
-      } else {
-        console.error('Unexpected response structure:', response.data);
-        setExercises([]);
-      }
-    } catch (error) {
-      console.error('Failed to fetch exercises', error);
-    }
-  };
-
   useEffect(() => {
+    const fetchExercises = async () => {
+      try {
+        const url = `http://localhost:5050/stats/weekly/?user=${currentUser}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
+        const response = await axios.get(url);
+        console.log('API Response:', response.data);
+        if (response.data.stats && Array.isArray(response.data.stats)) {
+          setExercises(response.data.stats);
+        } else {
+          console.error('Unexpected response structure:', response.data);
+          setExercises([]);
+        }
+      } catch (error) {
+        console.error('Failed to fetch exercises', error);
+      }
+    };
+
     fetchExercises();
   }, [currentUser, startDate, endDate]);
 
