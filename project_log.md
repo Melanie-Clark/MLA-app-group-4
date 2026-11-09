@@ -140,6 +140,8 @@
 | 20/10/26 | Getting the full app running again (with Mel's help!) to pull latest changes and review a PR | 30mins |  Roksana| Y | RN to continue on Sprint 2 tasks |
 | 2/11/26 | Worked on adding the frontend and activity-tracking test stage to the CICD pipeine | 30mins |  Roksana| Y | RN to attempt 1 of the frontend wireframed designs |
 | 3/11/26 | Team meeting| 30mins |  Roksana, Mel, Lolu| Y | Discussed remaining sprint 2 tasks, backend work delegation and upcoming meetings before sprint 2 demo |
+| 8/11/26 | Dev work| 60mins |  Roksana| Y | Added dashboard page to app, incorporating Figma MUI styling and Jest tests for new pages |
+| 9/11/26 | Team meeting| 30mins |  Roksana, Alice, Lolu, Ana| Y | Discussed  who will present what for sprint 2 demo |
 
 ---
 
