@@ -131,6 +131,9 @@
 | 29/10/26 | Code review & Backend validation | 45 | - | Y | - |
 | 03/11/26 | Team meeting| 30mins | Roksana, Mel, Lolu| Y | Agree validations with Mary-Ann/Lolu/Ana so frontend is aligned with backend |
 | 07/11/26 | Tested Forgot Password function & finalised validations | 45 | - | Y | - |
+| 09/11/26 | Testing, code reviews, demo and retro | 120 | Mel (and Roksana) | Y | - |
+| 10/11/26 | Merge conflict resolution support, code review, reinstating classmates lost functionality, demo report QA, video demo | 240 | Mel (and Roksana/Alice) | Y | - |
+| 10/11/26 | Retro report | 50 | Mel | Y | - |
 
 
 ### 👤 Individual 7: [Roksana]
