@@ -105,9 +105,7 @@ jobs:
           java-version: '8'
       - name: Run authservice tests
         working-directory: authservice
-        run: ./gradlew test --no-daemon
-
-      
+        run: ./gradlew test --stacktrace --no-daemon
       
       #   uses: aws-actions/configure-aws-credentials@v1
       #   with:
