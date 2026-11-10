@@ -44,12 +44,36 @@ jobs:
         run: docker build --tag frontend:${{ github.sha }} ./frontend
 
 
+  test-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run frontend tests (outside docker)
+        run: |
+          cd frontend
+          npm install --legacy-peer-deps 
+          echo "Running frontend tests..."
+          npm test
+
+
   build-activity-tracking:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Build activity tracking app docker image  
         run: docker build --tag activity-tracking:${{ github.sha }} ./activity-tracking
+
+
+  test-activity-tracking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run activity tracking tests (outside docker)
+        run: |
+          cd activity-tracking
+          npm install --legacy-peer-deps 
+          echo "Running activity tracking tests..."
+          npm test
 
 
   build-authservice:

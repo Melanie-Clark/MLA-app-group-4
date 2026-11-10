@@ -89,7 +89,7 @@
 ### 📋 Roles
 * **Product Manager:** [Aysha Longdon]
 * **Scrum Master:** [Roksana Nikoopour]
-* **Developers:** [Alice Frost], [Ana Serwinowska], [Melanie Clark], [Mary-Ann Okereke]
+* **Developers:** [Alice Frost], [Ana Serwinowska], [Lolu Ojuri], [Melanie Clark], [Mary-Ann Okereke]
   
 ### 👤 Individual 1: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -122,16 +122,30 @@
 | 4/11/2026  | PR Review and writing auth tests                                                       | 1hr        | Mary-Ann               | Y                |                                  |
 | 8/11/2026  | Worked on adding some work into retro report and presentation slides                   | 20m        | Mary-Ann               | Y                | |
 
-### 👤 Individual 6: [Name]
+### 👤 Individual 6: [Melanie Clark]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 14/10/26 | Team planning session & Minutes | 50 | Mel, Roksana, Alice, Anna | Y | Work on Refresh fix and Input Validation tickets |
+| 15/10/26 | Changed Duration minutes to Hours/Minutes & Code review | 60 | -| Y | - |
+| 20/10/26 | Frontend refactoring and supporting team member re: set-up | 120 | -| Y | - |
+| 22/10/26 | Input validation and user messaging | 120 | -| Y | - |
+| 26/10/26 | Input validation and user messaging | 45 | -| Y | - |
+| 27/10/26 | Team meeting and minutes | 45 | MaryAnn, Mel, Roksana | Y | Finish backend validation and signup validation |
+| 28/10/26 | Code review & Backend validation | 45 | - | Y | - |
+| 29/10/26 | Code review & Backend validation | 45 | - | Y | - |
+| 03/11/26 | Team meeting| 30mins | Roksana, Mel, Lolu| Y | Agree validations with Mary-Ann/Lolu/Ana so frontend is aligned with backend |
+| 07/11/26 | Tested Forgot Password function & finalised validations | 45 | - | Y | - |
+
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | --- | --- | --- | --- | --- | --- |
 | 14/10/26 | Team planning session, went over tickets and epics on our trello board | 30mins | Mel, Roksana, Alice, Anna | Y | RN to split out CI/CD and testing tickets and work on adding tests |
 | 20/10/26 | Getting the full app running again (with Mel's help!) to pull latest changes and review a PR | 30mins |  Roksana| Y | RN to continue on Sprint 2 tasks |
+| 2/11/26 | Worked on adding the frontend and activity-tracking test stage to the CICD pipeine | 30mins |  Roksana| Y | RN to attempt 1 of the frontend wireframed designs |
+| 3/11/26 | Team meeting| 30mins |  Roksana, Mel, Lolu| Y | Discussed remaining sprint 2 tasks, backend work delegation and upcoming meetings before sprint 2 demo |
+| 8/11/26 | Dev work| 60mins |  Roksana| Y | Added dashboard page to app, incorporating Figma MUI styling and Jest tests for new pages |
+| 9/11/26 | Team meeting| 30mins |  Roksana, Alice, Lolu, Ana| Y | Discussed  who will present what for sprint 2 demo |
 
 ---
 
