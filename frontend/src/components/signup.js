@@ -20,6 +20,7 @@ import {
 export default function Signup({ open, onClose, onSignup }) {
   const [formData, setFormData] = useState({
     username: '',
+    email: '',
     password: '',
   });
   const [error, setError] = useState('');
@@ -117,18 +118,22 @@ export default function Signup({ open, onClose, onSignup }) {
               name="username"
               autoComplete="username"
               value={formData.username}
-              minLength={USERNAME_MIN_LENGTH}
-              maxLength={USERNAME_MAX_LENGTH}
               onChange={handleInputChange}
               disabled={submitting}
-              slotProps={{ inputLabel: { shrink: true } }}
+              slotProps={{
+                inputLabel: { shrink: true },
+                htmlInput: {
+                  minLength: USERNAME_MIN_LENGTH,
+                  maxLength: USERNAME_MAX_LENGTH,
+                },
+              }}
             />
 
             <TextField
               required
               fullWidth
               size="small"
-              label="email"
+              label="Email"
               placeholder="Enter email"
               name="email"
               type="email"
@@ -153,7 +158,13 @@ export default function Signup({ open, onClose, onSignup }) {
               maxLength={PASSWORD_MAX_LENGTH}
               onChange={handleInputChange}
               disabled={submitting}
-              slotProps={{ inputLabel: { shrink: true } }}
+              slotProps={{
+                inputLabel: { shrink: true },
+                htmlInput: {
+                  minLength: PASSWORD_MIN_LENGTH,
+                  maxLength: PASSWORD_MAX_LENGTH,
+                },
+              }}
             />
 
             <Button
