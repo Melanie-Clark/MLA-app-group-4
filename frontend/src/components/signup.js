@@ -14,6 +14,7 @@ import {
 
 export default function Signup({ open, onClose, onSignup }) {
   const [formData, setFormData] = useState({
+    email: '',
     username: '',
     password: '',
   });
