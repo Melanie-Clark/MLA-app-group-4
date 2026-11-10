@@ -271,30 +271,6 @@ export default function Login({ onLogin }) {
                     Sign up
                   </Link>
                 </Typography>
-
-
-                <Button
-                  type="button"
-                  variant="outlined"
-                  fullWidth
-                  onClick={() => setSignupOpen(true)}
-                  sx={{
-                    height: 41,
-                    borderColor: '#FF9ACB',
-                    color: '#EC4099',
-                    textTransform: 'none',
-                    fontSize: '14px',
-                    fontWeight: 600,
-                    letterSpacing: '0.3px',
-                    borderRadius: '6px',
-                    '&:hover': {
-                      borderColor: '#EC4099',
-                      bgcolor: '#FFF5FA',
-                    },
-                  }}
-                >
-                  Create an account
-                </Button>
               </Stack>
             </Box>
           </Paper>
