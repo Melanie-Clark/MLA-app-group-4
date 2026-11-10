@@ -104,7 +104,21 @@ export default function Signup({ open, onClose, onSignup }) {
 
             <TextField
               autoFocus
-              required
+              required={true}
+              fullWidth
+              size="small"
+              label="Email"
+              placeholder="Enter email"
+              name="email"
+              autoComplete="email"
+              value={formData.email}
+              onChange={handleInputChange}
+              disabled={submitting}
+              slotProps={{ inputLabel: { shrink: true } }}
+            />
+            <TextField
+              autoFocus
+              required={true}
               fullWidth
               size="small"
               label="Username"
@@ -118,7 +132,7 @@ export default function Signup({ open, onClose, onSignup }) {
             />
 
             <TextField
-              required
+              required={true}
               fullWidth
               size="small"
               label="Password"
