@@ -130,6 +130,7 @@ export default function Signup({ open, onClose, onSignup }) {
             />
 
             <TextField
+              autoFocus
               required
               fullWidth
               size="small"
@@ -145,7 +146,7 @@ export default function Signup({ open, onClose, onSignup }) {
             />
 
             <TextField
-              required
+              required={true}
               fullWidth
               size="small"
               label="Password"
@@ -154,8 +155,6 @@ export default function Signup({ open, onClose, onSignup }) {
               type="password"
               autoComplete="new-password"
               value={formData.password}
-              minLength={PASSWORD_MIN_LENGTH}
-              maxLength={PASSWORD_MAX_LENGTH}
               onChange={handleInputChange}
               disabled={submitting}
               slotProps={{
