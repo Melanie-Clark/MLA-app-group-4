@@ -113,10 +113,14 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 5: [Name]
-| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+### 👤 Individual 5: [Mary-Ann]
+| Date       | Specific Activity / Task Completed                                                     | Time Spent | Team Members Involved  | Completed? (Y/N) | Notes / Next Steps               |
+|:-----------|:---------------------------------------------------------------------------------------|:-----------|:-----------------------|:-----------------|:---------------------------------|
+| 27/10/2026 | Group meeting discussing progress for Sprint 2                                         | 30m        | Mary-Ann, Mel, Roksana | Y                | Continue working on Java testing |
+| 28/10/2026 | Research into java auth tests, the best method to use for the codebase using spring.io | 1hr        | Mary-Ann               | Y                | JUnit + Mockito decided upon     |
+| 31/10/2026 | Worked on authentication tests for the app                                             | 1hr30m     | Mary-Ann               | Y                |                                  |           |                                                |            |                        |                  | |
+| 4/11/2026  | PR Review and writing auth tests                                                       | 1hr        | Mary-Ann               | Y                |                                  |
+| 8/11/2026  | Worked on adding some work into retro report and presentation slides                   | 20m        | Mary-Ann               | Y                | |
 
 ### 👤 Individual 6: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
