@@ -7,17 +7,13 @@ import TrackExercise from './components/trackExercise';
 import Statistics from './components/statistics';
 import Footer from './components/footer';
 import Login from './components/login';
-import Signup from './components/signup';
-import ForgotPassword from './components/forgotPassword';
-import ResetPassword from './components/resetPassword';
 import Journal from './components/journal';
-import logo from './img/CFG_logo.png'; // Update the path to your logo file
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(
     sessionStorage.getItem('isLoggedIn') === 'true' || false
   );
-  
+
   const [currentUser, setCurrentUser] = useState(
     sessionStorage.getItem('currentUser') || ''
   );
@@ -39,19 +35,15 @@ function App() {
   return (
     <div className="App">
       <Router>
-        <div className="appTitle">
-          <h1>MLA Fitness App</h1>
-          <img src={logo} alt="CFG Fitness App Logo" id="appLogo" />
-        </div>
 
         {isLoggedIn && <NavbarComponent onLogout={handleLogout} />}
 
         <div className="componentContainer">
           <Routes>
             <Route path="/login" element={isLoggedIn ? <Navigate to="/" /> : <Login onLogin={handleLogin} />} />
-            <Route path="/signup" element={isLoggedIn ? <Navigate to="/" /> : <Signup onSignup={handleLogin} />} />
-            <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
-            <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <ResetPassword />} />
+            <Route path="/signup" element={<Navigate to="/login" replace />} />
+            {/* <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
+            <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <ResetPassword />} /> */}
             <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
