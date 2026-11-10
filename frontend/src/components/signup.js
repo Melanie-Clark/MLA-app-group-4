@@ -11,11 +11,16 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import { 
+  USERNAME_MIN_LENGTH, 
+  USERNAME_MAX_LENGTH, 
+  PASSWORD_MIN_LENGTH, 
+  PASSWORD_MAX_LENGTH } from '../constants/validations';
 
 export default function Signup({ open, onClose, onSignup }) {
   const [formData, setFormData] = useState({
-    email: '',
     username: '',
+    email: '',
     password: '',
   });
   const [error, setError] = useState('');
@@ -105,21 +110,7 @@ export default function Signup({ open, onClose, onSignup }) {
 
             <TextField
               autoFocus
-              required={true}
-              fullWidth
-              size="small"
-              label="Email"
-              placeholder="Enter email"
-              name="email"
-              autoComplete="email"
-              value={formData.email}
-              onChange={handleInputChange}
-              disabled={submitting}
-              slotProps={{ inputLabel: { shrink: true } }}
-            />
-            <TextField
-              autoFocus
-              required={true}
+              required
               fullWidth
               size="small"
               label="Username"
@@ -127,6 +118,28 @@ export default function Signup({ open, onClose, onSignup }) {
               name="username"
               autoComplete="username"
               value={formData.username}
+              onChange={handleInputChange}
+              disabled={submitting}
+              slotProps={{
+                inputLabel: { shrink: true },
+                htmlInput: {
+                  minLength: USERNAME_MIN_LENGTH,
+                  maxLength: USERNAME_MAX_LENGTH,
+                },
+              }}
+            />
+
+            <TextField
+              autoFocus
+              required
+              fullWidth
+              size="small"
+              label="Email"
+              placeholder="Enter email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={formData.email}
               onChange={handleInputChange}
               disabled={submitting}
               slotProps={{ inputLabel: { shrink: true } }}
@@ -144,7 +157,13 @@ export default function Signup({ open, onClose, onSignup }) {
               value={formData.password}
               onChange={handleInputChange}
               disabled={submitting}
-              slotProps={{ inputLabel: { shrink: true } }}
+              slotProps={{
+                inputLabel: { shrink: true },
+                htmlInput: {
+                  minLength: PASSWORD_MIN_LENGTH,
+                  maxLength: PASSWORD_MAX_LENGTH,
+                },
+              }}
             />
 
             <Button

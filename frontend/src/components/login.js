@@ -208,6 +208,26 @@ export default function Login({ onLogin }) {
                   }}
                   sx={inputStyles}
                 />
+
+                <Typography
+                  align="right"
+                  sx={{
+                    fontSize: '14px',
+                    mt: 1,
+                  }}
+                >
+                  <Link
+                    href="/forgot-password"
+                    underline="none"
+                    sx={{
+                      color: '#EC4099',
+                      fontWeight: 600,
+                    }}
+                  >
+                    Forgot password?
+                  </Link>
+                </Typography>
+
                 <Button
                   type="submit"
                   variant="contained"
@@ -251,30 +271,6 @@ export default function Login({ onLogin }) {
                     Sign up
                   </Link>
                 </Typography>
-
-
-                <Button
-                  type="button"
-                  variant="outlined"
-                  fullWidth
-                  onClick={() => setSignupOpen(true)}
-                  sx={{
-                    height: 41,
-                    borderColor: '#FF9ACB',
-                    color: '#EC4099',
-                    textTransform: 'none',
-                    fontSize: '14px',
-                    fontWeight: 600,
-                    letterSpacing: '0.3px',
-                    borderRadius: '6px',
-                    '&:hover': {
-                      borderColor: '#EC4099',
-                      bgcolor: '#FFF5FA',
-                    },
-                  }}
-                >
-                  Create an account
-                </Button>
               </Stack>
             </Box>
           </Paper>
