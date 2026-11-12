@@ -99,7 +99,9 @@ class AuthControllerTest {
         User signupRequest = new User();
 
         signupRequest.setUsername("existinguser");
+        signupRequest.setEmail("newuser@example.com");
         signupRequest.setPassword("any-password");
+
 
         when(userRepository.existsByUsername("existinguser")).thenReturn(true);
 
@@ -118,6 +120,7 @@ class AuthControllerTest {
         User signupRequest = new User();
 
         signupRequest.setUsername("newuser");
+        signupRequest.setEmail("newuser@example.com");
         signupRequest.setPassword("new-password");
 
         when(userRepository.existsByUsername("newuser")).thenReturn(false);
