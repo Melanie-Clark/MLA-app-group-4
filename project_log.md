@@ -142,6 +142,7 @@
 | 10/11/26 | Merge conflict resolution support, code review, reinstating classmates lost functionality, demo report QA, video demo | 240 | Mel (and Roksana/Alice) | Y | - |
 | 10/11/26 | Retro report | 50 | Mel | Y | - |
 | 12/11/26 | Team retro & minutes | 60 | Mel, Roksana, Aysha, Mary-Ann, Lolu, Ana | Y | Team to complete missing parts of retro if not already done so |
+| 15/11/26 | Retro report | 30 | Mel, Roksana | Y | - |
 
 
 ### 👤 Individual 7: [Roksana]
