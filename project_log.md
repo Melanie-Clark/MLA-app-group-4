@@ -108,10 +108,12 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 4: [Name]
+### 👤 Individual 4: [Lolu]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 21/10/26 | Spoke with Mel to get project context; cloned repo and got the site running locally (installed dependencies, resolved initial setup issues) | 1.5hrs | Mel | Y | Site now running locally; will explore codebase structure next |
+| 24/10/26 | Reviewed repository structure and README; familiarised myself with main folders, stack and component connections | 1hr | | Y | Beginning to build a mental model of the codebase |
+| 31/10/26 | Read through key source files and existing PRs to understand recent changes and current sprint direction | 1hr | Y | Notes saved; still identifying where my values can be added
+| 8/11/26 | Raised concerns with Mel about how best to contribute this sprint; studied open PRs (no approvals given) and consolidated understanding of the codebase | 1hr | Mel | Y |
 
 ### 👤 Individual 5: [Mary-Ann]
 | Date       | Specific Activity / Task Completed                                                     | Time Spent | Team Members Involved  | Completed? (Y/N) | Notes / Next Steps               |
