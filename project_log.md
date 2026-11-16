@@ -151,6 +151,10 @@
 | 3/11/26 | Team meeting| 30mins |  Roksana, Mel, Lolu| Y | Discussed remaining sprint 2 tasks, backend work delegation and upcoming meetings before sprint 2 demo |
 | 8/11/26 | Dev work| 60mins |  Roksana| Y | Added dashboard page to app, incorporating Figma MUI styling and Jest tests for new pages |
 | 9/11/26 | Team meeting| 30mins |  Roksana, Alice, Lolu, Ana| Y | Discussed  who will present what for sprint 2 demo |
+|12/11/26 | Team retro| 30mins |  Roksana, Mel, Lolu, Ana, Aysha, Maryann| Y | Initiated team retro, discussed sprint 2 presentation feedback and filled out sprint retro &  report doc |
+|15/11/26 | Complete Sprint 2 retro doc| 30mins |  Roksana, Mel| Y | Read through and completed sprint 2 retro document ready for submission |
+|16/11/26 | Dev work| 60mins |  Roksana| Y | Worked on dashboard component adding recent activity and activity breakdown chart |
+
 
 ---
 
