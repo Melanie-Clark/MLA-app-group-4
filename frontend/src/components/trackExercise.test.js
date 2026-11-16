@@ -38,3 +38,30 @@ test('submits the selected activity using the existing activity type and duratio
   });
   expect(submittedActivity.date).toBeInstanceOf(Date);
 });
+
+test('opens a custom activity field and submits the entered activity type', async () => {
+  trackExercise.mockResolvedValue({ data: {} });
+
+  render(
+    <MemoryRouter>
+      <TrackExercise currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Other Custom' }));
+  const customActivityField = await screen.findByRole('textbox', {
+    name: 'Custom activity type',
+  });
+  fireEvent.change(customActivityField, { target: { value: 'Yoga' } });
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Duration (minutes)' }), {
+    target: { value: '30' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Save Activity' }));
+
+  await waitFor(() => expect(trackExercise).toHaveBeenCalledTimes(1));
+  expect(trackExercise.mock.calls[0][0]).toMatchObject({
+    username: 'Ada',
+    exerciseType: 'Yoga',
+    duration: 30,
+  });
+});

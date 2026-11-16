@@ -4,6 +4,7 @@ import {
   Alert,
   Box,
   Button,
+  Collapse,
   Grid,
   Paper,
   TextField,
@@ -38,6 +39,7 @@ const TrackExercise = ({ currentUser, onLogout }) => {
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [customActivityType, setCustomActivityType] = useState('');
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
 
@@ -50,6 +52,9 @@ const TrackExercise = ({ currentUser, onLogout }) => {
 
   const selectExerciseType = (type) => {
     setState((previousState) => ({ ...previousState, exerciseType: type }));
+    if (type !== 'Other') {
+      setCustomActivityType('');
+    }
     clearFeedback();
   };
 
@@ -60,6 +65,15 @@ const TrackExercise = ({ currentUser, onLogout }) => {
 
     if (!state.exerciseType) {
       setErrorMessage('Please select an exercise type');
+      setMessage('');
+      return;
+    }
+
+    const exerciseType = state.exerciseType === 'Other'
+      ? customActivityType.trim()
+      : state.exerciseType;
+    if (!exerciseType) {
+      setErrorMessage('Please enter a custom activity type');
       setMessage('');
       return;
     }
@@ -76,6 +90,7 @@ const TrackExercise = ({ currentUser, onLogout }) => {
     const dataToSubmit = {
       username: currentUser,
       ...state,
+      exerciseType,
       duration: totalDuration,
     };
 
@@ -88,6 +103,7 @@ const TrackExercise = ({ currentUser, onLogout }) => {
       });
       setHours(0);
       setMinutes(0);
+      setCustomActivityType('');
       setMessage('Activity logged successfully! Well done!');
     } catch (error) {
       console.error('There was an error logging your activity!', error);
@@ -145,6 +161,21 @@ const TrackExercise = ({ currentUser, onLogout }) => {
               );
             })}
           </Box>
+
+          <Collapse in={state.exerciseType === 'Other'} unmountOnExit>
+            <TextField
+              fullWidth
+              label="Custom activity type"
+              placeholder="e.g. Yoga"
+              value={customActivityType}
+              onChange={(event) => {
+                setCustomActivityType(event.target.value);
+                clearFeedback();
+              }}
+              slotProps={{ htmlInput: { maxLength: 50 } }}
+              sx={{ mb: 2 }}
+            />
+          </Collapse>
 
           <Grid container spacing={2} className="track-exercise-fields">
             <Grid size={{ xs: 12, md: 6 }}>
