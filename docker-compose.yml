@@ -5,14 +5,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-    environment:
-      HOST: 0.0.0.0
-      CHOKIDAR_USEPOLLING: "true"
-      BROWSER: "none"
+      - "80:80"
     networks:
       - app-network
 
