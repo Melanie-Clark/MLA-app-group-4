@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
 import { Link, useSearchParams } from 'react-router-dom';
+import { 
+  PASSWORD_MIN_LENGTH, 
+  PASSWORD_MAX_LENGTH } from '../constants/validations';
 
 const ResetPassword = () => {
   const [searchParams] = useSearchParams();
@@ -63,6 +66,8 @@ const ResetPassword = () => {
             type="password"
             placeholder="New password"
             value={password}
+            minLength={PASSWORD_MIN_LENGTH}
+            maxLength={PASSWORD_MAX_LENGTH}
             onChange={(e) => setPassword(e.target.value)}
             required
           />

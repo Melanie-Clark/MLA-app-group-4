@@ -89,7 +89,7 @@
 ### 📋 Roles
 * **Product Manager:** [Aysha Longdon]
 * **Scrum Master:** [Roksana Nikoopour]
-* **Developers:** [Alice Frost], [Ana Serwinowska], [Melanie Clark], [Mary-Ann Okereke]
+* **Developers:** [Alice Frost], [Ana Serwinowska], [Lolu Ojuri], [Melanie Clark], [Mary-Ann Okereke]
   
 ### 👤 Individual 1: [Aysha Longdon]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -108,20 +108,39 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 4: [Name]
+### 👤 Individual 4: [Lolu]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 21/10/26 | Spoke with Mel to get project context; cloned repo and got the site running locally (installed dependencies, resolved initial setup issues) | 1.5hrs | Mel | Y | Site now running locally; will explore codebase structure next |
+| 24/10/26 | Reviewed repository structure and README; familiarised myself with main folders, stack and component connections | 1hr | | Y | Beginning to build a mental model of the codebase |
+| 31/10/26 | Read through key source files and existing PRs to understand recent changes and current sprint direction | 1hr | Y | Notes saved; still identifying where my values can be added
+| 8/11/26 | Raised concerns with Mel about how best to contribute this sprint; studied open PRs (no approvals given) and consolidated understanding of the codebase | 1hr | Mel | Y |
 
-### 👤 Individual 5: [Name]
-| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+### 👤 Individual 5: [Mary-Ann]
+| Date       | Specific Activity / Task Completed                                                     | Time Spent | Team Members Involved  | Completed? (Y/N) | Notes / Next Steps               |
+|:-----------|:---------------------------------------------------------------------------------------|:-----------|:-----------------------|:-----------------|:---------------------------------|
+| 27/10/2026 | Group meeting discussing progress for Sprint 2                                         | 30m        | Mary-Ann, Mel, Roksana | Y                | Continue working on Java testing |
+| 28/10/2026 | Research into java auth tests, the best method to use for the codebase using spring.io | 1hr        | Mary-Ann               | Y                | JUnit + Mockito decided upon     |
+| 31/10/2026 | Worked on authentication tests for the app                                             | 1hr30m     | Mary-Ann               | Y                |                                  |           |                                                |            |                        |                  | |
+| 4/11/2026  | PR Review and writing auth tests                                                       | 1hr        | Mary-Ann               | Y                |                                  |
+| 8/11/2026  | Worked on adding some work into retro report and presentation slides                   | 20m        | Mary-Ann               | Y                | |
 
-### 👤 Individual 6: [Name]
+### 👤 Individual 6: [Melanie Clark]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 14/10/26 | Team planning session & Minutes | 50 | Mel, Roksana, Alice, Anna | Y | Work on Refresh fix and Input Validation tickets |
+| 15/10/26 | Changed Duration minutes to Hours/Minutes & Code review | 60 | -| Y | - |
+| 20/10/26 | Frontend refactoring and supporting team member re: set-up | 120 | -| Y | - |
+| 22/10/26 | Input validation and user messaging | 120 | -| Y | - |
+| 26/10/26 | Input validation and user messaging | 45 | -| Y | - |
+| 27/10/26 | Team meeting and minutes | 45 | MaryAnn, Mel, Roksana | Y | Finish backend validation and signup validation |
+| 28/10/26 | Code review & Backend validation | 45 | - | Y | - |
+| 29/10/26 | Code review & Backend validation | 45 | - | Y | - |
+| 03/11/26 | Team meeting| 30mins | Roksana, Mel, Lolu| Y | Agree validations with Mary-Ann/Lolu/Ana so frontend is aligned with backend |
+| 07/11/26 | Tested Forgot Password function & finalised validations | 45 | - | Y | - |
+| 09/11/26 | Testing, code reviews, demo and retro | 120 | Mel (and Roksana) | Y | - |
+| 10/11/26 | Merge conflict resolution support, code review, reinstating classmates lost functionality, demo report QA, video demo | 240 | Mel (and Roksana/Alice) | Y | - |
+| 10/11/26 | Retro report | 50 | Mel | Y | - |
+
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -130,6 +149,8 @@
 | 20/10/26 | Getting the full app running again (with Mel's help!) to pull latest changes and review a PR | 30mins |  Roksana| Y | RN to continue on Sprint 2 tasks |
 | 2/11/26 | Worked on adding the frontend and activity-tracking test stage to the CICD pipeine | 30mins |  Roksana| Y | RN to attempt 1 of the frontend wireframed designs |
 | 3/11/26 | Team meeting| 30mins |  Roksana, Mel, Lolu| Y | Discussed remaining sprint 2 tasks, backend work delegation and upcoming meetings before sprint 2 demo |
+| 8/11/26 | Dev work| 60mins |  Roksana| Y | Added dashboard page to app, incorporating Figma MUI styling and Jest tests for new pages |
+| 9/11/26 | Team meeting| 30mins |  Roksana, Alice, Lolu, Ana| Y | Discussed  who will present what for sprint 2 demo |
 
 ---
 

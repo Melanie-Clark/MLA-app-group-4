@@ -70,7 +70,7 @@ services:
       - app-network
 
   mongodb:
-    image: mongo:7.0.12
+    image: mongo:9.0.4
     environment:
       - MONGO_INITDB_ROOT_USERNAME=root
       - MONGO_INITDB_ROOT_PASSWORD=cfgmla23
