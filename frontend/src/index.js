@@ -6,26 +6,6 @@ import reportWebVitals from './reportWebVitals';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from './theme/theme';
 
-//This is meant to prevent the "ResizeObserver loop completed with undelivered notifications" error from appearing in the console during development.
-//BUT NOT QUITE WORKING YET!
-if (process.env.NODE_ENV === 'development') {
-  window.addEventListener(
-    'error',
-    (event) => {
-      const errorMessage = event.message || event.error?.message;
-      if (
-        errorMessage?.startsWith(
-          'ResizeObserver loop completed with undelivered notifications'
-        )
-      ) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      }
-    },
-    true
-  );
-}
-
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
