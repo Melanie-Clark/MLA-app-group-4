@@ -69,6 +69,10 @@
   width: 100%;
 }
 
+.track-exercise-fields .react-datepicker-popper {
+  z-index: 2;
+}
+
 .track-exercise-actions {
   display: flex;
   justify-content: flex-end;
