@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import axios from 'axios';
+import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import NavbarComponent from './components/navbar';
 
 afterEach(() => {
   sessionStorage.clear();
@@ -50,6 +52,24 @@ test('opens logout confirmation from the username dropdown', () => {
 
   expect(screen.getByRole('heading', { name: 'Log out?' })).toBeInTheDocument();
   expect(screen.getByText('Are you sure you want to log out?')).toBeInTheDocument();
+});
+
+test('confirms logout from the application navigation', () => {
+  const onLogout = jest.fn();
+
+  render(
+    <MemoryRouter initialEntries={['/statistics']}>
+      <NavbarComponent onLogout={onLogout} />
+    </MemoryRouter>
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Logout' }));
+  expect(screen.getByRole('heading', { name: 'Log out?' })).toBeInTheDocument();
+
+  fireEvent.click(
+    within(screen.getByRole('dialog')).getByRole('button', { name: 'Logout' })
+  );
+  expect(onLogout).toHaveBeenCalledTimes(1);
 });
 
 test('navigates to the dashboard after a successful login', async () => {

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Navbar, Nav, Modal, Button } from 'react-bootstrap';
+import { Navbar, Nav } from 'react-bootstrap';
+import LogoutConfirmationDialog from './LogoutConfirmationDialog';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const NavbarComponent = ({ onLogout }) => {
@@ -49,16 +50,11 @@ const NavbarComponent = ({ onLogout }) => {
         </Nav>
       </Navbar.Collapse>
 
-      <Modal show={showLogoutConfirm} onHide={handleCancelLogout} centered>
-        <Modal.Header closeButton>
-          <Modal.Title>Log out?</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>Are you sure you want to log out?</Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={handleCancelLogout}>Cancel</Button>
-          <Button variant="danger" onClick={handleConfirmLogout}>Logout</Button>
-        </Modal.Footer>
-      </Modal>
+      <LogoutConfirmationDialog
+        open={showLogoutConfirm}
+        onCancel={handleCancelLogout}
+        onConfirm={handleConfirmLogout}
+      />
     </Navbar>
   );
 };

@@ -4,10 +4,6 @@ import {
   Button,
   Menu,
   MenuItem,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
   Paper,
   Stack,
   Typography,
@@ -23,6 +19,7 @@ import {
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import logo from '../img/CFG_logo.png';
+import LogoutConfirmationDialog from './LogoutConfirmationDialog';
 import './dashboard.css';
 
 const navigationItems = [
@@ -139,27 +136,14 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
         </Box>
       </Box>
 
-      <Dialog
+      <LogoutConfirmationDialog
         open={logoutDialogOpen}
-        onClose={() => setLogoutDialogOpen(false)}
-        aria-labelledby="dashboard-logout-title"
-      >
-        <DialogTitle id="dashboard-logout-title">Log out?</DialogTitle>
-        <DialogContent>Are you sure you want to log out?</DialogContent>
-        <DialogActions>
-          <Button onClick={() => setLogoutDialogOpen(false)}>Cancel</Button>
-          <Button
-            onClick={() => {
-              setLogoutDialogOpen(false);
-              onLogout();
-            }}
-            color="error"
-            variant="contained"
-          >
-            Logout
-          </Button>
-        </DialogActions>
-      </Dialog>
+        onCancel={() => setLogoutDialogOpen(false)}
+        onConfirm={() => {
+          setLogoutDialogOpen(false);
+          onLogout();
+        }}
+      />
     </Box>
   );
 };
