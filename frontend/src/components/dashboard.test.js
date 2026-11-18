@@ -66,6 +66,7 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   expect(screen.getByText('Lower body session')).toBeInTheDocument();
   expect(screen.getByText('Morning run')).toBeInTheDocument();
   expect(screen.getByText('Yoga class')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'View journal' })).toHaveAttribute('href', '/journal');
   expect(screen.queryByText('Older activity')).not.toBeInTheDocument();
 
   expect(

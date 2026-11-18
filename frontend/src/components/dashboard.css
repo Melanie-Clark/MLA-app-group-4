@@ -112,6 +112,27 @@
   font-weight: 600 !important;
 }
 
+.dashboard-recent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dashboard-view-journal-link {
+  color: #e9459b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dashboard-view-journal-link:hover,
+.dashboard-view-journal-link:focus-visible {
+  color: #c72e7e;
+  text-decoration: underline;
+}
+
 .dashboard-recent-empty {
   padding: 24px 0 8px;
 }

@@ -265,9 +265,18 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
 
               <Box className="dashboard-overview-grid">
                 <Paper className="dashboard-recent-activity" elevation={0}>
-                  <Typography component="h2" variant="h6" className="dashboard-recent-title">
-                    Recent activity
-                  </Typography>
+                  <Box className="dashboard-recent-header">
+                    <Typography component="h2" variant="h6" className="dashboard-recent-title">
+                      Recent activity
+                    </Typography>
+                    <NavLink
+                      to="/journal"
+                      className="dashboard-view-journal-link"
+                      aria-label="View journal"
+                    >
+                      View journal →
+                    </NavLink>
+                  </Box>
                   {recentExercisesError && (
                     <Alert severity="error" sx={{ mt: 2 }}>{recentExercisesError}</Alert>
                   )}
