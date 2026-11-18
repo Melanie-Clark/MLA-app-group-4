@@ -44,8 +44,8 @@ function App() {
           <Routes>
             <Route path="/login" element={isLoggedIn ? <Navigate to="/" /> : <Login onLogin={handleLogin} />} />
             <Route path="/signup" element={<Navigate to="/login" replace />} />
-            <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/forgotPassword" /> : <ForgotPassword />} />
-            <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/forgotPassword" /> : <ResetPassword />} />
+            <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
             <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
