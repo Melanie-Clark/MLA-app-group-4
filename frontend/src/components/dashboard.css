@@ -93,9 +93,137 @@
   display: block;
 }
 
-.dashboard-empty-state {
+.dashboard-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 24px;
-  padding: 24px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.dashboard-recent-activity,
+.dashboard-activity-breakdown {
+  min-width: 0;
+  padding: 20px 16px;
+}
+
+.dashboard-recent-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+
+.dashboard-recent-empty {
+  padding: 24px 0 8px;
+}
+
+.dashboard-activity-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-activity-row {
+  display: grid;
+  min-height: 66px;
+  grid-template-columns: 48px 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.dashboard-activity-row:last-child {
+  border-bottom: 0;
+}
+
+.dashboard-activity-date .MuiTypography-root,
+.dashboard-activity-details .MuiTypography-root {
+  display: block;
+  line-height: 1.35;
+}
+
+.dashboard-activity-icon {
+  font-size: 20px !important;
+}
+
+.dashboard-activity-duration {
+  white-space: nowrap;
+}
+
+.dashboard-breakdown-content {
+  display: flex;
+  min-height: 220px;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 12px 0;
+}
+
+.dashboard-breakdown-chart {
+  display: grid;
+  flex: 0 0 148px;
+  width: 148px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.dashboard-breakdown-chart-hole {
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.dashboard-breakdown-legend {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  min-width: 120px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-breakdown-legend-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-breakdown-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@media (max-width: 900px) {
+  .dashboard-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-activity-row {
+    grid-template-columns: 42px 20px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .dashboard-breakdown-content {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .dashboard-breakdown-chart {
+    flex-basis: 120px;
+    width: 120px;
+  }
+
+  .dashboard-activity-duration {
+    font-size: 0.75rem !important;
+  }
 }
 
 @media (max-width: 600px) {

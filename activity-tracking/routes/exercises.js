@@ -6,12 +6,40 @@ const Exercise = require('../models/exercise.model');
 // GET: Retrieve all exercises
 router.get('/', async (req, res) => {
     try {
+      if (req.query.username) {
+        const exercises = await Exercise.find({ username: req.query.username })
+          .sort({ date: -1, createdAt: -1 })
+          .limit(3);
+        res.json(exercises);
+        return;
+      }
+
       const exercises = await Exercise.find();
       res.json(exercises);
     } catch (error) {
       res.status(400).json({ error: 'Error: ' + error.message });
     }
   });
+
+router.get('/breakdown', async (req, res) => {
+  const username = typeof req.query.username === 'string'
+    ? req.query.username.trim()
+    : '';
+  if (!username) {
+    res.status(400).json({ error: 'Username is required.' });
+    return;
+  }
+
+  try {
+    const breakdown = await Exercise.aggregate([
+      { $match: { username } },
+      { $group: { _id: '$exerciseType', count: { $sum: 1 } } },
+    ]);
+    res.json(breakdown);
+  } catch (error) {
+    res.status(400).json({ error: 'Error: ' + error.message });
+  }
+});
   
 // POST: Add a new exercise
 router.post('/add', async (req, res) => {
