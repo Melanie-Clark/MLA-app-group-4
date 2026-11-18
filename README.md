@@ -129,11 +129,6 @@ npm install
 npm start
 ```
 
-When running with Docker, the frontend uses the React development server with
-hot reload. Run `make run` from the repository root and open
-http://localhost:3000. Changes to frontend source files appear automatically;
-rebuild the image after changing npm dependencies.
-
 #### spin up MongoDB without docker-compose:
 ```
 docker run --name mongodb -d -p 27017:27017 -v mongodbdata:/data/db mongo:latest
