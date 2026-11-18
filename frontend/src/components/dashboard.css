@@ -136,6 +136,14 @@
   border-bottom: 0;
 }
 
+.dashboard-activity-list > li,
+.dashboard-breakdown-legend > li {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: #fff;
+}
+
 .dashboard-activity-date .MuiTypography-root,
 .dashboard-activity-details .MuiTypography-root {
   display: block;
