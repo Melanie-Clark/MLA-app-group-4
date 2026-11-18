@@ -137,9 +137,12 @@
 | 29/10/26 | Code review & Backend validation | 45 | - | Y | - |
 | 03/11/26 | Team meeting| 30mins | Roksana, Mel, Lolu| Y | Agree validations with Mary-Ann/Lolu/Ana so frontend is aligned with backend |
 | 07/11/26 | Tested Forgot Password function & finalised validations | 45 | - | Y | - |
+| 08/11/26 | DM response suggesting activity log PR may be an easy one for review | 1 | Mel, Lolu | Y | Lolu to discuss possible contributions with group in team meeting |
 | 09/11/26 | Testing, code reviews, demo and retro | 120 | Mel (and Roksana) | Y | - |
 | 10/11/26 | Merge conflict resolution support, code review, reinstating classmates lost functionality, demo report QA, video demo | 240 | Mel (and Roksana/Alice) | Y | - |
 | 10/11/26 | Retro report | 50 | Mel | Y | - |
+| 12/11/26 | Team retro & minutes | 60 | Mel, Roksana, Aysha, Mary-Ann, Lolu, Ana | Y | Team to complete missing parts of retro if not already done so |
+| 15/11/26 | Retro report | 60 | Mel, Roksana | Y | - |
 
 
 ### 👤 Individual 7: [Roksana]
@@ -151,6 +154,10 @@
 | 3/11/26 | Team meeting| 30mins |  Roksana, Mel, Lolu| Y | Discussed remaining sprint 2 tasks, backend work delegation and upcoming meetings before sprint 2 demo |
 | 8/11/26 | Dev work| 60mins |  Roksana| Y | Added dashboard page to app, incorporating Figma MUI styling and Jest tests for new pages |
 | 9/11/26 | Team meeting| 30mins |  Roksana, Alice, Lolu, Ana| Y | Discussed  who will present what for sprint 2 demo |
+|12/11/26 | Team retro| 30mins |  Roksana, Mel, Lolu, Ana, Aysha, Maryann| Y | Initiated team retro, discussed sprint 2 presentation feedback and filled out sprint retro &  report doc |
+|15/11/26 | Complete Sprint 2 retro doc| 30mins |  Roksana, Mel| Y | Read through and completed sprint 2 retro document ready for submission |
+|16/11/26 | Dev work| 60mins |  Roksana| Y | Worked on dashboard component adding recent activity and activity breakdown chart |
+
 
 ---
 
