@@ -193,7 +193,8 @@
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
-| 18/11/26 | Dashboard, Track Exercise large PR review (includes numerous tickets) and overarching Trello project review and updates  | 180 | Mel | N | Pending discussion with Aysha re: duration type. Ongoing review post-updates |
+| 18/11/26 | Dashboard, Track Exercise large PR review (includes numerous tickets) and overarching Trello project review and updates  | 180 | Mel | Y | Pending discussion with Aysha re: duration type. Ongoing review post-updates |
+| 19/11/26 | 2 PR reviews. Trello/Project review. Updated/created tickets to finalise UI for app consistency and other essential tickets for a fully functioning app. | 120 | - | Y | PR queries raised, pending review |
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
