@@ -223,7 +223,7 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
             <Avatar className="dashboard-avatar">
               {currentUser?.charAt(0).toUpperCase()}
             </Avatar>
-            <Typography variant="body2">{currentUser}</Typography>
+            <Typography variant="body2">Hi, {currentUser}</Typography>
           </Button>
           <Menu
             id="dashboard-account-menu"

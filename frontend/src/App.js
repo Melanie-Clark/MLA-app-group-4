@@ -39,7 +39,7 @@ function App() {
     <div className="App">
       <Router>
 
-        {isLoggedIn && <NavbarComponent onLogout={handleLogout} />}
+        {isLoggedIn && <NavbarComponent currentUser={currentUser} onLogout={handleLogout} />}
 
         <div className="componentContainer">
           <Routes>
