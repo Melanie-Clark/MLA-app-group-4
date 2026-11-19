@@ -6,11 +6,13 @@ import {
   Button,
   Collapse,
   Grid,
+  InputAdornment,
   Paper,
   TextField,
   Typography,
 } from '@mui/material';
 import {
+  CalendarToday,
   DirectionsRun,
   DirectionsBike,
   Pool,
@@ -187,7 +189,25 @@ const TrackExercise = ({ currentUser, onLogout }) => {
                 }}
                 dateFormat="EEE dd MMM yyyy"
                 maxDate={new Date()}
-                customInput={<TextField fullWidth label="Date" />}
+                customInput={
+                  <TextField
+                    fullWidth
+                    label="Date"
+                    slotProps={{
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <CalendarToday
+                              className="track-exercise-date-icon"
+                              fontSize="small"
+                              aria-hidden="true"
+                            />
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                  />
+                }
               />
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>

@@ -10,11 +10,14 @@ jest.mock('../api', () => ({
 test('submits the selected activity using the existing activity type and duration data', async () => {
   trackExercise.mockResolvedValue({ data: {} });
 
-  render(
+  const { container } = render(
     <MemoryRouter>
       <TrackExercise currentUser="Ada" onLogout={jest.fn()} />
     </MemoryRouter>
   );
+
+  expect(container.querySelector('.track-exercise-date-icon')).toBeInTheDocument();
+  expect(screen.getByRole('textbox', { name: 'Date' })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Strength Weightlifting' }));
   fireEvent.change(screen.getByLabelText('Description'), {
