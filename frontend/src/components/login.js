@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import theme from '../theme/theme';
@@ -23,6 +24,7 @@ import logo from '../img/CFG_logo.png';
 import Signup from './signup';
 
 export default function Login({ onLogin }) {
+  const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -40,6 +42,7 @@ export default function Login({ onLogin }) {
 
       if (response.status === 200) {
         onLogin?.(username);
+        navigate('/dashboard', { replace: true });
       } else {
         setError('Invalid credentials');
       }
@@ -283,6 +286,7 @@ export default function Login({ onLogin }) {
         onSignup={(registeredUsername) => {
           setSignupOpen(false);
           onLogin?.(registeredUsername);
+          navigate('/dashboard', { replace: true });
         }}
       />
     </ThemeProvider>

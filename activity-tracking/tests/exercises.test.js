@@ -11,6 +11,10 @@ app.use('/exercises', router);
 // Mock the Mongoose model
 jest.mock('../models/exercise.model');
 
+beforeEach(() => {
+  jest.clearAllMocks();
+});
+
 describe('GET /exercises', () => {
   test('should return a list of exercises', async () => {
     // Mock the database response
@@ -23,6 +27,49 @@ describe('GET /exercises', () => {
     expect(response.status).toBe(200);
     expect(response.body.length).toBe(1);
     expect(response.body[0].username).toBe('test_user');
+  });
+
+  test("returns only the requested user's three most recent exercises", async () => {
+    const newestExercises = [
+      { username: 'Ada', exerciseType: 'Yoga' },
+      { username: 'Ada', exerciseType: 'Running' },
+      { username: 'Ada', exerciseType: 'Cycling' },
+    ];
+    const limit = jest.fn().mockResolvedValue(newestExercises);
+    const sort = jest.fn().mockReturnValue({ limit });
+    Exercise.find.mockReturnValue({ sort });
+
+    const response = await request(app).get('/exercises?username=Ada');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveLength(3);
+    expect(Exercise.find).toHaveBeenCalledWith({ username: 'Ada' });
+    expect(sort).toHaveBeenCalledWith({ date: -1, createdAt: -1 });
+    expect(limit).toHaveBeenCalledWith(3);
+  });
+
+  test('returns activity type counts for the requested user', async () => {
+    const breakdown = [
+      { _id: 'Gym', count: 2 },
+      { _id: 'Yoga', count: 1 },
+    ];
+    Exercise.aggregate.mockResolvedValue(breakdown);
+
+    const response = await request(app).get('/exercises/breakdown?username=Ada');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(breakdown);
+    expect(Exercise.aggregate).toHaveBeenCalledWith([
+      { $match: { username: 'Ada' } },
+      { $group: { _id: '$exerciseType', count: { $sum: 1 } } },
+    ]);
+  });
+
+  test('requires a username for activity breakdown', async () => {
+    const response = await request(app).get('/exercises/breakdown');
+
+    expect(response.status).toBe(400);
+    expect(Exercise.aggregate).not.toHaveBeenCalled();
   });
 
 // Test POST: Add a new exercise
