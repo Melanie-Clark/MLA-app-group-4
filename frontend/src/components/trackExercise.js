@@ -32,6 +32,9 @@ const activities = [
   { value: 'Other', label: 'Other', detail: 'Custom', Icon: MoreHoriz, color: '#757575' },
 ];
 
+const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
+const MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
+
 const TrackExercise = ({ currentUser, onLogout }) => {
   const [state, setState] = useState({
     exerciseType: '',
@@ -230,21 +233,29 @@ const TrackExercise = ({ currentUser, onLogout }) => {
               <TextField
                 fullWidth
                 label="Duration (hours)"
-                type="number"
+                select
                 value={hours}
                 onChange={(event) => setDuration(setHours, event.target.value, 23)}
-                slotProps={{ htmlInput: { min: 0, max: 23, step: 1 } }}
-              />
+                slotProps={{ select: { native: true } }}
+              >
+                {HOURS.map((hour) => (
+                  <option key={hour} value={hour}>{hour}</option>
+                ))}
+              </TextField>
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
               <TextField
                 fullWidth
                 label="Duration (minutes)"
-                type="number"
+                select
                 value={minutes}
                 onChange={(event) => setDuration(setMinutes, event.target.value, 59)}
-                slotProps={{ htmlInput: { min: 0, max: 59, step: 1 } }}
-              />
+                slotProps={{ select: { native: true } }}
+              >
+                {MINUTES.map((minute) => (
+                  <option key={minute} value={minute}>{minute}</option>
+                ))}
+              </TextField>
             </Grid>
           </Grid>
 
