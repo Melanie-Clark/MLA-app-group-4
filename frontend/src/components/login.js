@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import {
   Box,
   Button,
@@ -14,6 +14,7 @@ import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './authL
 import Signup from './signup';
 
 export default function Login({ onLogin }) {
+  const navigate = useNavigate();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -31,6 +32,7 @@ export default function Login({ onLogin }) {
 
       if (response.status === 200) {
         onLogin?.(username);
+        navigate('/dashboard', { replace: true });
       } else {
         setError('Invalid credentials');
       }
@@ -128,6 +130,7 @@ export default function Login({ onLogin }) {
         onSignup={(registeredUsername) => {
           setSignupOpen(false);
           onLogin?.(registeredUsername);
+          navigate('/dashboard', { replace: true });
         }}
       />
     </AuthLayout>
