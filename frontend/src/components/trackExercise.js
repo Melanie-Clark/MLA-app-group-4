@@ -1,81 +1,84 @@
-import { useState, forwardRef } from 'react';
-import { Button, Form } from 'react-bootstrap';
+import { useState } from 'react';
 import { trackExercise } from '../api';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import IconButton from '@material-ui/core/IconButton';
-import DirectionsRunIcon from '@material-ui/icons/DirectionsRun';
-import BikeIcon from '@material-ui/icons/DirectionsBike';
-import PoolIcon from '@material-ui/icons/Pool';
-import FitnessCenterIcon from '@material-ui/icons/FitnessCenter';
-import OtherIcon from '@material-ui/icons/HelpOutline';
+import {
+  Alert,
+  Box,
+  Button,
+  Collapse,
+  Grid,
+  InputAdornment,
+  Paper,
+  TextField,
+  Typography,
+} from '@mui/material';
+import {
+  CalendarToday,
+  DirectionsRun,
+  DirectionsBike,
+  Pool,
+  FitnessCenter,
+  MoreHoriz,
+} from '@mui/icons-material';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import CalendarTodayTwoToneIcon from '@material-ui/icons/CalendarTodayTwoTone';
+import Dashboard from './dashboard';
+import './trackExercise.css';
 
-const HOURS = Array.from({ length: 24 }, (_, i) => i);
-const MINUTES = Array.from({ length: 60 }, (_, i) => i);
+const activities = [
+  { value: 'Gym', label: 'Strength', detail: 'Weightlifting', Icon: FitnessCenter, color: '#e9459b' },
+  { value: 'Running', label: 'Running', detail: 'Outdoor', Icon: DirectionsRun, color: '#4285f4' },
+  { value: 'Cycling', label: 'Cycling', detail: 'Road bike', Icon: DirectionsBike, color: '#00a878' },
+  { value: 'Swimming', label: 'Swimming', detail: 'Laps', Icon: Pool, color: '#ff9800' },
+  { value: 'Other', label: 'Other', detail: 'Custom', Icon: MoreHoriz, color: '#757575' },
+];
 
-// Prevent manual input from introducing invalid dates
-const DatePickerReadOnlyInput = forwardRef((props, ref) => (
-  <Form.Control
-    ref={ref}
-    {...props}
-    style={{
-      width: "130px",
-      paddingLeft: "10px"
-    }}
-    readOnly />
-));
+const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
+const MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
 
-const DurationSelect = ({ id, label, value, options, onChange }) => (
-  <Form.Group controlId={id}>
-    <Form.Label>{label}:</Form.Label>
-    <Form.Select
-      value={value}
-      style={{ width: '100px' }}
-      onChange={(e) => onChange(Number(e.target.value))}
-    >
-      {options.map((option) => (
-        <option key={option} value={option}>
-          {option}
-        </option>
-      ))}
-    </Form.Select>
-  </Form.Group>
-);
-
-const TrackExercise = ({ currentUser }) => {
+const TrackExercise = ({ currentUser, onLogout }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
     date: new Date(),
   });
-
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  const [customActivityType, setCustomActivityType] = useState('');
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
 
-  // Calculate total duration in minutes
   const totalDuration = (hours * 60) + minutes;
 
-  // Clear any existing error message and update the selected exercise type
-  const selectExerciseType = (type) => {
-    setState({ ...state, exerciseType: type });
+  const clearFeedback = () => {
+    setMessage('');
     setErrorMessage('');
   };
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
+  const selectExerciseType = (type) => {
+    setState((previousState) => ({ ...previousState, exerciseType: type }));
+    if (type !== 'Other') {
+      setCustomActivityType('');
+    }
+    clearFeedback();
+  };
 
-    // Prevent duplicate submissions
+  const onSubmit = async (event) => {
+    event.preventDefault();
+
     if (isSubmitting) return;
 
-    // Validate required fields before submitting
     if (!state.exerciseType) {
       setErrorMessage('Please select an exercise type');
+      setMessage('');
+      return;
+    }
+
+    const exerciseType = state.exerciseType === 'Other'
+      ? customActivityType.trim()
+      : state.exerciseType;
+    if (!exerciseType) {
+      setErrorMessage('Please enter a custom activity type');
       setMessage('');
       return;
     }
@@ -86,20 +89,18 @@ const TrackExercise = ({ currentUser }) => {
       return;
     }
 
-    setErrorMessage('');
-    setMessage('');
+    clearFeedback();
     setIsSubmitting(true);
 
     const dataToSubmit = {
       username: currentUser,
       ...state,
+      exerciseType,
       duration: totalDuration,
     };
 
     try {
-      const response = await trackExercise(dataToSubmit);
-      console.log(response.data);
-
+      await trackExercise(dataToSubmit);
       setState({
         exerciseType: '',
         description: '',
@@ -107,10 +108,8 @@ const TrackExercise = ({ currentUser }) => {
       });
       setHours(0);
       setMinutes(0);
-
+      setCustomActivityType('');
       setMessage('Activity logged successfully! Well done!');
-      setTimeout(() => setMessage(''), 2000);
-
     } catch (error) {
       console.error('There was an error logging your activity!', error);
       setErrorMessage(
@@ -118,132 +117,164 @@ const TrackExercise = ({ currentUser }) => {
         'Unable to save your activity. Please try again.'
       );
     } finally {
-      // Reset submit button state
       setIsSubmitting(false);
     }
   };
 
+  const setDuration = (setter, value, max) => {
+    const parsedValue = Number.parseInt(value, 10);
+    setter(Number.isNaN(parsedValue) ? 0 : Math.min(Math.max(parsedValue, 0), max));
+    clearFeedback();
+  };
+
   return (
-    <div>
-      <h3>Track exercise</h3>
-      <Form onSubmit={onSubmit} style={{ maxWidth: '400px', margin: 'auto' }}>
+    <Dashboard currentUser={currentUser} onLogout={onLogout}>
+      <Box className="track-exercise-page">
+        <Box className="track-exercise-heading">
+          <Typography component="h1" variant="h3" fontWeight={600}>
+            Track Exercise
+          </Typography>
+          <Typography color="text.secondary">
+            Log your daily activities and track your progress.
+          </Typography>
+        </Box>
 
-        <Form.Group controlId="formDate" className="form-margin">
-          <Form.Label>Date:</Form.Label>
-          <DatePicker
-            selected={state.date}
-            onChange={(date) => setState({ ...state, date })}
-            dateFormat="dd/MM/yyyy"
-            maxDate={new Date()}
-            customInput={<DatePickerReadOnlyInput />}
-            showIcon
-            icon={
-              <CalendarTodayTwoToneIcon
-                style={{
-                  position: 'absolute',
-                  right: '0',
-                }}
-              />}
-            toggleCalendarOnIconClick
-          />
-        </Form.Group>
+        <Paper component="form" onSubmit={onSubmit} className="track-exercise-form" elevation={0}>
+          <Typography component="h2" variant="h6" fontWeight={600} className="track-exercise-section-title">
+            Select Activity
+          </Typography>
 
-        <div style={{ marginBottom: '20px' }}>
-          <IconButton color={state.exerciseType === 'Running' ? "primary" : "default"} onClick={() => selectExerciseType('Running')}>
-            <DirectionsRunIcon fontSize="large" />
-          </IconButton>
-          <IconButton color={state.exerciseType === 'Cycling' ? "primary" : "default"} onClick={() => selectExerciseType('Cycling')}>
-            <BikeIcon fontSize="large" />
-          </IconButton>
-          <IconButton color={state.exerciseType === 'Swimming' ? "primary" : "default"} onClick={() => selectExerciseType('Swimming')}>
-            <PoolIcon fontSize="large" />
-          </IconButton>
-          <IconButton color={state.exerciseType === 'Gym' ? "primary" : "default"} onClick={() => selectExerciseType('Gym')}>
-            <FitnessCenterIcon fontSize="large" />
-          </IconButton>
-          <IconButton color={state.exerciseType === 'Other' ? "primary" : "default"} onClick={() => selectExerciseType('Other')}>
-            <OtherIcon fontSize="large" />
-          </IconButton>
-        </div>
+          <Box className="track-exercise-activities" role="group" aria-label="Select activity">
+            {activities.map(({ value, label, detail, Icon, color }) => {
+              const isSelected = state.exerciseType === value;
+              return (
+                <Button
+                  key={value}
+                  type="button"
+                  aria-pressed={isSelected}
+                  aria-label={`${label} ${detail}`}
+                  onClick={() => selectExerciseType(value)}
+                  className={`track-exercise-activity${isSelected ? ' selected' : ''}`}
+                  sx={{ '--activity-color': color }}
+                >
+                  <Icon className="track-exercise-activity-icon" />
+                  <Typography component="span" fontWeight={600}>{label}</Typography>
+                  <Typography component="span" variant="body2" color="text.secondary">
+                    {detail}
+                  </Typography>
+                </Button>
+              );
+            })}
+          </Box>
 
-        <Form.Group controlId="description" style={{ marginBottom: '20px' }}>
-          <Form.Label>Description:</Form.Label>
-          <Form.Control
-            as="textarea"
-            rows={3}
-            maxLength={200}
-            value={state.description}
-            onChange={(e) => setState({ ...state, description: e.target.value })}
-          />
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              marginTop: '5px',
-              fontSize: '0.875rem',
-            }}
-          >
-            {state.description.length >= 200 && (
-              <span style={{ color: 'red' }}>
-                Character limit reached!
-              </span>
-            )}
-
-            <span
-              style={{
-                color: state.description.length >= 200 ? 'red' : 'gray', marginLeft: 'auto',
+          <Collapse in={state.exerciseType === 'Other'} unmountOnExit>
+            <TextField
+              fullWidth
+              label="Custom activity type"
+              placeholder="e.g. Yoga"
+              value={customActivityType}
+              onChange={(event) => {
+                setCustomActivityType(event.target.value);
+                clearFeedback();
               }}
+              slotProps={{ htmlInput: { maxLength: 50 } }}
+              sx={{ mb: 2 }}
+            />
+          </Collapse>
+
+          <Grid container spacing={2} className="track-exercise-fields">
+            <Grid size={{ xs: 12, md: 6 }}>
+              <DatePicker
+                selected={state.date}
+                onChange={(date) => {
+                  setState((previousState) => ({ ...previousState, date }));
+                  clearFeedback();
+                }}
+                dateFormat="EEE dd MMM yyyy"
+                maxDate={new Date()}
+                customInput={
+                  <TextField
+                    fullWidth
+                    label="Date"
+                    slotProps={{
+                      input: {
+                        endAdornment: (
+                          <InputAdornment position="end">
+                            <CalendarToday
+                              className="track-exercise-date-icon"
+                              fontSize="small"
+                              aria-hidden="true"
+                            />
+                          </InputAdornment>
+                        ),
+                      },
+                    }}
+                  />
+                }
+              />
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <TextField
+                fullWidth
+                label="Description"
+                placeholder="e.g. Lower body session"
+                value={state.description}
+                onChange={(event) => {
+                  setState((previousState) => ({
+                    ...previousState,
+                    description: event.target.value,
+                  }));
+                  clearFeedback();
+                }}
+                slotProps={{ htmlInput: { maxLength: 200 } }}
+              />
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <TextField
+                fullWidth
+                label="Duration (hours)"
+                select
+                value={hours}
+                onChange={(event) => setDuration(setHours, event.target.value, 23)}
+                slotProps={{ select: { native: true } }}
+              >
+                {HOURS.map((hour) => (
+                  <option key={hour} value={hour}>{hour}</option>
+                ))}
+              </TextField>
+            </Grid>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <TextField
+                fullWidth
+                label="Duration (minutes)"
+                select
+                value={minutes}
+                onChange={(event) => setDuration(setMinutes, event.target.value, 59)}
+                slotProps={{ select: { native: true } }}
+              >
+                {MINUTES.map((minute) => (
+                  <option key={minute} value={minute}>{minute}</option>
+                ))}
+              </TextField>
+            </Grid>
+          </Grid>
+
+          {message && <Alert severity="success" sx={{ mt: 2 }}>{message}</Alert>}
+          {errorMessage && <Alert severity="error" sx={{ mt: 2 }}>{errorMessage}</Alert>}
+
+          <Box className="track-exercise-actions">
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={isSubmitting}
+              className="track-exercise-save"
             >
-              {state.description.length}/200 characters
-            </span>
-          </div>
-        </Form.Group>
-
-        {/* Duration group */}
-        <div className="duration-section"
-          style={{
-            marginBottom: '40px',
-            border: '1px solid #dee2e6',
-            borderRadius: '6px',
-            padding: '15px',
-          }}
-        >
-          <Form.Label>
-            Duration:<span style={{ color: 'red' }}>*</span>
-          </Form.Label>
-
-          <div
-            style={{
-              display: 'flex',
-              gap: '15px',
-              justifyContent: 'center',
-            }}
-          >
-            <DurationSelect
-              id="hours"
-              label="Hours"
-              value={hours}
-              options={HOURS}
-              onChange={(value) => { setHours(value); setErrorMessage(''); }}
-            />
-
-            <DurationSelect
-              id="minutes"
-              label="Minutes"
-              value={minutes}
-              options={MINUTES}
-              onChange={(value) => { setMinutes(value); setErrorMessage(''); }}
-            />
-          </div>
-        </div>
-
-        <Button variant="success" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving...' : 'Save activity'}
-        </Button>
-      </Form>
-      {message && <p style={{ color: 'green' }}>{message}</p>}
-      {errorMessage && <p style={{ color: 'red' }}>{errorMessage}</p>}
-    </div>
+              {isSubmitting ? 'Saving...' : 'Save Activity'}
+            </Button>
+          </Box>
+        </Paper>
+      </Box>
+    </Dashboard>
   );
 };
 
