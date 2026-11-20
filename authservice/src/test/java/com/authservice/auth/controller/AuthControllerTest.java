@@ -38,10 +38,10 @@ class AuthControllerTest {
 
         User loginAttempt = new User();
         loginAttempt.setUsername("testuser");
-        loginAttempt.setPassword("wrong-password");
+        loginAttempt.setPassword("wrongPassword123");
 
         when(userRepository.findByUsername("testuser")).thenReturn(storedUser);
-        when(passwordEncoder.matches("wrong-password", "hashed-password")).thenReturn(false);
+        when(passwordEncoder.matches("wrongPassword123", "hashed-password")).thenReturn(false);
 
         // Act
         ResponseEntity<?> response = authController.authenticateUser(loginAttempt);
@@ -80,7 +80,7 @@ class AuthControllerTest {
         // Arrange
         User loginAttempt = new User();
         loginAttempt.setUsername("unknownuser");
-        loginAttempt.setPassword("any-password");
+        loginAttempt.setPassword("anyPassword12345");
 
         when(userRepository.findByUsername("unknownuser")).thenReturn(null);
 
@@ -99,7 +99,7 @@ class AuthControllerTest {
         User signupRequest = new User();
 
         signupRequest.setUsername("existinguser");
-        signupRequest.setPassword("any-password");
+        signupRequest.setPassword("anyPassword12345");
 
         when(userRepository.existsByUsername("existinguser")).thenReturn(true);
 
@@ -118,10 +118,10 @@ class AuthControllerTest {
         User signupRequest = new User();
 
         signupRequest.setUsername("newuser");
-        signupRequest.setPassword("new-password");
+        signupRequest.setPassword("newPassword12345");
 
         when(userRepository.existsByUsername("newuser")).thenReturn(false);
-        when(passwordEncoder.encode("new-password")).thenReturn("hashed-password");
+        when(passwordEncoder.encode("newPassword12345")).thenReturn("hashed-password");
 
         // Act
         ResponseEntity<?> response = authController.registerUser(signupRequest);
