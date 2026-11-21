@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import NavbarComponent from './components/navbar';
+import Header from './components/Header';
 import TrackExercise from './components/trackExercise';
 import Statistics from './components/statistics';
 import Footer from './components/footer';
@@ -40,6 +41,7 @@ function App() {
       <Router>
 
         {isLoggedIn && <NavbarComponent currentUser={currentUser} onLogout={handleLogout} />}
+        {isLoggedIn && <Header currentUser={currentUser} onLogout={handleLogout} />}
 
         <div className="componentContainer">
           <Routes>
