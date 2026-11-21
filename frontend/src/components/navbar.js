@@ -49,7 +49,6 @@ const NavbarComponent = ({ currentUser, onLogout }) => {
         </Nav>
         </Nav>
       </Navbar.Collapse>
-      {currentUser && <span className="navbar-text ms-auto">Hi, {currentUser}</span>}
 
       <LogoutConfirmationDialog
         open={showLogoutConfirm}
