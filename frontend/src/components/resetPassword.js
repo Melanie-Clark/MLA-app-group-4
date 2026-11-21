@@ -1,12 +1,21 @@
 import { useState } from 'react';
-import { Button, Form, Alert } from 'react-bootstrap';
 import axios from 'axios';
-import { Link, useSearchParams } from 'react-router-dom';
-import { 
-  PASSWORD_MIN_LENGTH, 
+import { Link as RouterLink, useSearchParams } from 'react-router-dom';
+import {
+  Alert,
+  Box,
+  Button,
+  Link,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './authLayout';
+import {
+  PASSWORD_MIN_LENGTH,
   PASSWORD_MAX_LENGTH } from '../constants/validations';
 
-const ResetPassword = () => {
+export default function ResetPassword() {
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token');
 
@@ -14,7 +23,7 @@ const ResetPassword = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,75 +34,120 @@ const ResetPassword = () => {
       return;
     }
 
-    setIsSubmitting(true);
+    setSubmitting(true);
 
     try {
       const response = await axios.post('http://localhost:8080/api/auth/reset-password', { token, password });
       setMessage(response.data);
     } catch (err) {
-      setError(err.response?.data || 'Failed to reset password. Please try again.');
+      setError(
+        typeof err.response?.data === 'string'
+          ? err.response.data
+          : 'Unable to reset your password. Please try again.'
+      );
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
   if (!token) {
     return (
-      <div>
-        <Alert variant="danger">This reset link is invalid. Please request a new one.</Alert>
-        <Link to="/forgot-password">Request a new reset link</Link>
-      </div>
+      <AuthLayout title="Reset password" subtitle="This reset link is invalid">
+        <Stack spacing={2}>
+          <Alert severity="error">This reset link is invalid. Please request a new one.</Alert>
+          <Button
+            component={RouterLink}
+            to="/forgot-password"
+            variant="contained"
+            fullWidth
+            sx={submitButtonStyles}
+          >
+            Request a new reset link
+          </Button>
+        </Stack>
+      </AuthLayout>
     );
   }
 
   if (message) {
     return (
-      <div>
-        <Alert variant="success">{message}</Alert>
-        <Link to="/login">Login with your new password</Link>
-      </div>
+      <AuthLayout title="Reset password" subtitle="You're all set">
+        <Stack spacing={2}>
+          <Alert severity="success">{message}</Alert>
+          <Button
+            component={RouterLink}
+            to="/login"
+            variant="contained"
+            fullWidth
+            sx={submitButtonStyles}
+          >
+            Log in with your new password
+          </Button>
+        </Stack>
+      </AuthLayout>
     );
   }
 
   return (
-    <div>
-      {error && <Alert variant="danger">{error}</Alert>}
+    <AuthLayout title="Reset password" subtitle="Choose a new password for your account">
+      <Box component="form" onSubmit={handleSubmit}>
+        <Stack spacing={2}>
+          {error && <Alert severity="error">{error}</Alert>}
 
-      <Form onSubmit={handleSubmit}>
-        <Form.Group controlId="formNewPassword">
-          <Form.Label>New password</Form.Label>
-          <Form.Control
-            type="password"
-            placeholder="New password"
-            value={password}
-            minLength={PASSWORD_MIN_LENGTH}
-            maxLength={PASSWORD_MAX_LENGTH}
-            onChange={(e) => setPassword(e.target.value)}
+          <TextField
             required
-          />
-        </Form.Group>
-
-        <Form.Group controlId="formConfirmPassword">
-          <Form.Label>Confirm new password</Form.Label>
-          <Form.Control
+            fullWidth
+            size="small"
+            label="New password"
+            placeholder="Enter new password"
             type="password"
-            placeholder="Confirm new password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={submitting}
+            slotProps={{
+              inputLabel: { shrink: true },
+              htmlInput: {
+                minLength: PASSWORD_MIN_LENGTH,
+                maxLength: PASSWORD_MAX_LENGTH,
+              },
+            }}
+            sx={inputStyles}
+          />
+
+          <TextField
+            required
+            fullWidth
+            size="small"
+            label="Confirm new password"
+            placeholder="Re-enter new password"
+            type="password"
+            autoComplete="new-password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            required
+            disabled={submitting}
+            slotProps={{ inputLabel: { shrink: true } }}
+            sx={inputStyles}
           />
-        </Form.Group>
 
-        <Button variant="primary" type="submit" disabled={isSubmitting} style={{ marginTop: '20px' }}>
-          Reset password
-        </Button>
-      </Form>
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            disabled={submitting}
+            sx={submitButtonStyles}
+          >
+            {submitting ? 'Resetting…' : 'Reset password'}
+          </Button>
 
-      <p className="mt-3">
-        Link expired? <Link to="/forgot-password">Request a new one</Link>
-      </p>
-    </div>
+          <Typography align="center" sx={{ fontSize: '14px', color: '#666' }}>
+            Link expired?{' '}
+            <Link component={RouterLink} to="/forgot-password" underline="none" sx={linkStyles}>
+              Request a new one
+            </Link>
+          </Typography>
+        </Stack>
+      </Box>
+    </AuthLayout>
   );
-};
-
-export default ResetPassword;
+}

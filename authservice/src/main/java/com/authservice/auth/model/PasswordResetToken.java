@@ -12,14 +12,16 @@ public class PasswordResetToken {
     private String id;
     private String token;
     private String username;
+    private Instant createdAt;
     private Instant expiresAt;
 
     public PasswordResetToken() {
     }
 
-    public PasswordResetToken(String token, String username, Instant expiresAt) {
+    public PasswordResetToken(String token, String username, Instant createdAt, Instant expiresAt) {
         this.token = token;
         this.username = username;
+        this.createdAt = createdAt;
         this.expiresAt = expiresAt;
     }
 
@@ -45,6 +47,14 @@ public class PasswordResetToken {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
     }
 
     public Instant getExpiresAt() {

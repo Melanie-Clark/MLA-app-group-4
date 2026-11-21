@@ -1,57 +1,86 @@
-import React, { useState } from 'react';
-import { Button, Form, Alert } from 'react-bootstrap';
+import { useState } from 'react';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
+import {
+  Alert,
+  Box,
+  Button,
+  Link,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './authLayout';
 
-const ForgotPassword = () => {
+export default function ForgotPassword() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setMessage('');
-    setIsSubmitting(true);
+    setSubmitting(true);
 
     try {
       const response = await axios.post('http://localhost:8080/api/auth/forgot-password', { email });
       setMessage(response.data);
     } catch (err) {
-      setError(err.response?.data || 'Failed to send reset link. Please try again.');
+      setError(
+        typeof err.response?.data === 'string'
+          ? err.response.data
+          : 'Unable to send a reset link. Please try again.'
+      );
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
   return (
-    <div>
-      {message && <Alert variant="success">{message}</Alert>}
-      {error && <Alert variant="danger">{error}</Alert>}
+    <AuthLayout
+      title="Forgot password?"
+      subtitle="Enter your email and we'll send you a reset link"
+    >
+      <Box component="form" onSubmit={handleSubmit}>
+        <Stack spacing={2}>
+          {message && <Alert severity="success">{message}</Alert>}
+          {error && <Alert severity="error">{error}</Alert>}
 
-      <Form onSubmit={handleSubmit}>
-        <Form.Group controlId="formEmail">
-          <Form.Label>Email</Form.Label>
-          <Form.Control
-            type="email"
+          <TextField
+            required
+            fullWidth
+            size="small"
+            label="Email"
             placeholder="Enter your registered email"
+            type="email"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            required
+            disabled={submitting}
+            slotProps={{ inputLabel: { shrink: true } }}
+            sx={inputStyles}
           />
-        </Form.Group>
 
-        <Button variant="primary" type="submit" disabled={isSubmitting} style={{ marginTop: '20px' }}>
-          Send reset link
-        </Button>
-      </Form>
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            disabled={submitting}
+            sx={submitButtonStyles}
+          >
+            {submitting ? 'Sending…' : 'Send reset link'}
+          </Button>
 
-      <p className="mt-3">
-        Remembered your password? <Link to="/login">Login</Link>
-      </p>
-    </div>
+          <Typography align="center" sx={{ fontSize: '14px', color: '#666' }}>
+            Remembered your password?{' '}
+            <Link component={RouterLink} to="/login" underline="none" sx={linkStyles}>
+              Log in
+            </Link>
+          </Typography>
+        </Stack>
+      </Box>
+    </AuthLayout>
   );
-};
-
-export default ForgotPassword;
+}

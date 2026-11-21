@@ -164,36 +164,43 @@
 ## 🏃‍♂️ Sprint 3: Final sprint with a focus on performance tracking, feedback incorporation, and DE&I considerations.
 
 ### 📋 Roles
-* **Product Manager:** [Name]
-* **Scrum Master:** [Name]
-* **Developers:** [Name], [Name], [Name], [Name]
+* **Product Manager:** [Melanie Clark]
+* **Scrum Master:** [Mary-Ann Okereke]
+* **Developers:** [Ana Serwinowska], [Aysha Longdon], [Lolu Ojuri], [Roksana Nikoopour]
   
-### 👤 Individual 1: [Name]
+### 👤 Individual 1: [Alice - left programme]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 2: [Name]
+### 👤 Individual 2: [Ana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 3: [Name]
+### 👤 Individual 3: [Aysha]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 4: [Name]
+### 👤 Individual 4: [Lolu]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 5: [Name]
+### 👤 Individual 5: [Mary-Ann]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |
 
-### 👤 Individual 6: [Name]
+### 👤 Individual 6: [Melanie Clark]
+| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 18/11/26 | Dashboard, Track Exercise large PR review (includes numerous tickets) and overarching Trello project review and updates  | 180 | Mel | Y | Pending discussion with Aysha re: duration type. Ongoing review post-updates |
+| 19/11/26 | 2 PR reviews. Trello/Project review. Updated/created tickets to finalise UI for app consistency and other essential tickets for a fully functioning app. | 120 | - | Y | PR queries raised, pending review |
+
+### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | | | | | | |

@@ -5,12 +5,22 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Project for the MLA course"
-    />
-    `
     <meta name="description" content="Project for the MLA course" />
+    <script>
+      window.addEventListener(
+        'error',
+        (event) => {
+          if (
+            event.message ===
+            'ResizeObserver loop completed with undelivered notifications.'
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    </script>
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
