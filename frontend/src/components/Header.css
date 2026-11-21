@@ -1,0 +1,22 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 8px 24px;
+  background: #fff;
+}
+
+.header-account-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit !important;
+}
+
+.header-avatar {
+  width: 26px !important;
+  height: 26px !important;
+  background: #da5597 !important;
+  font-size: 0.8rem !important;
+}
