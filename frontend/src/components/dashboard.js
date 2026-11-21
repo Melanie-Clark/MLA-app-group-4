@@ -1,10 +1,7 @@
 import {
-  Avatar,
   Alert,
   Box,
   Button,
-  Menu,
-  MenuItem,
   Paper,
   Stack,
   Typography,
@@ -14,9 +11,7 @@ import {
   DashboardOutlined,
   DirectionsRun,
   DirectionsBike,
-  ExpandMore,
   FitnessCenter,
-  Logout,
   MenuBookOutlined,
   MoreHoriz,
   Pool,
@@ -25,7 +20,6 @@ import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises } from '../api';
 import logo from '../img/CFG_logo.png';
-import LogoutConfirmationDialog from './LogoutConfirmationDialog';
 import './dashboard.css';
 
 const navigationItems = [
@@ -114,15 +108,12 @@ const createBreakdown = (activities) => {
 };
 
 const Dashboard = ({ currentUser, onLogout, children }) => {
-  const [accountMenuAnchor, setAccountMenuAnchor] = useState(null);
-  const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const [recentExercises, setRecentExercises] = useState([]);
   const [recentExercisesError, setRecentExercisesError] = useState('');
   const [isLoadingRecentExercises, setIsLoadingRecentExercises] = useState(false);
   const [activityBreakdown, setActivityBreakdown] = useState([]);
   const [activityBreakdownError, setActivityBreakdownError] = useState('');
   const [isLoadingActivityBreakdown, setIsLoadingActivityBreakdown] = useState(false);
-  const accountMenuOpen = Boolean(accountMenuAnchor);
   const today = new Intl.DateTimeFormat('en-GB', {
     weekday: 'short',
     day: '2-digit',
@@ -209,42 +200,6 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
       </Box>
 
       <Box component="main" className="dashboard-main">
-        <Box component="header" className="dashboard-header">
-          <Box />
-          <Button
-            className="dashboard-account-button"
-            aria-label={`${currentUser} account menu`}
-            aria-controls={accountMenuOpen ? 'dashboard-account-menu' : undefined}
-            aria-haspopup="true"
-            aria-expanded={accountMenuOpen ? 'true' : undefined}
-            onClick={(event) => setAccountMenuAnchor(event.currentTarget)}
-            endIcon={<ExpandMore />}
-          >
-            <Avatar className="dashboard-avatar">
-              {currentUser?.charAt(0).toUpperCase()}
-            </Avatar>
-            <Typography variant="body2">Hi, {currentUser}</Typography>
-          </Button>
-          <Menu
-            id="dashboard-account-menu"
-            anchorEl={accountMenuAnchor}
-            open={accountMenuOpen}
-            onClose={() => setAccountMenuAnchor(null)}
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-          >
-            <MenuItem
-              onClick={() => {
-                setAccountMenuAnchor(null);
-                setLogoutDialogOpen(true);
-              }}
-            >
-              <Logout fontSize="small" sx={{ mr: 1 }} />
-              Logout
-            </MenuItem>
-          </Menu>
-        </Box>
-
         <Box className="dashboard-content">
           {children || (
             <>
@@ -377,16 +332,7 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
           )}
         </Box>
       </Box>
-
-      <LogoutConfirmationDialog
-        open={logoutDialogOpen}
-        onCancel={() => setLogoutDialogOpen(false)}
-        onConfirm={() => {
-          setLogoutDialogOpen(false);
-          onLogout();
-        }}
-      />
-    </Box>
+    </Box >
   );
 };
 
