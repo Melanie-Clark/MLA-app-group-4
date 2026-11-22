@@ -123,7 +123,7 @@ export default function Login({ onLogin }) {
                   key={text}
                   direction="row"
                   spacing={2}
-                  alignItems="center"
+                  sx={{ alignItems: 'center' }}
                 >
                   <Icon sx={{ color: '#EC4099' }} />
                   <Typography>{text}</Typography>
