@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Sidebar from './components/Sidebar';
-import Header from './components/Header';
+import AppLayout from './components/AppLayout';
 import TrackExercise from './components/trackExercise';
 import Statistics from './components/statistics';
 import Footer from './components/footer';
@@ -36,27 +35,28 @@ function App() {
     sessionStorage.setItem('currentUser', username);
   };
 
+  const routeContent = (
+    <div className="componentContainer">
+      <Routes>
+        <Route path="/login" element={isLoggedIn ? <Navigate to="/dashboard" replace /> : <Login onLogin={handleLogin} />} />
+        <Route path="/signup" element={<Navigate to="/login" replace />} />
+        <Route path="/dashboard" element={isLoggedIn ? <Dashboard currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
+        <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
+        <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <ResetPassword />} />
+        <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
+        <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
+        <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
+        <Route path="/" element={<Navigate to={isLoggedIn ? '/dashboard' : '/login'} replace />} />
+      </Routes>
+    </div>
+  );
+
   return (
     <div className="App">
       <Router>
-        <div className={isLoggedIn ? 'app-layout' : undefined}>
-          {isLoggedIn && <Sidebar currentUser={currentUser} onLogout={handleLogout} />}
-          {isLoggedIn && <Header currentUser={currentUser} onLogout={handleLogout} />}
-
-          <div className="componentContainer">
-            <Routes>
-              <Route path="/login" element={isLoggedIn ? <Navigate to="/dashboard" replace /> : <Login onLogin={handleLogin} />} />
-              <Route path="/signup" element={<Navigate to="/login" replace />} />
-              <Route path="/dashboard" element={isLoggedIn ? <Dashboard currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
-              <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
-              <Route path="/reset-password" element={isLoggedIn ? <Navigate to="/" /> : <ResetPassword />} />
-              <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
-              <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
-              <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
-              <Route path="/" element={<Navigate to={isLoggedIn ? '/dashboard' : '/login'} replace />} />
-            </Routes>
-          </div>
-        </div>
+        {isLoggedIn
+          ? <AppLayout currentUser={currentUser} onLogout={handleLogout}>{routeContent}</AppLayout>
+          : routeContent}
         <Footer />
       </Router>
     </div>

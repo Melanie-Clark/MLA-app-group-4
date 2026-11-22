@@ -126,31 +126,6 @@ input#duration {
   margin: 0 auto !important;
 }
 
-.app-layout {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  min-height: 100vh;
-  background: #f4f4f5;
-}
-
-.app-layout > .sidebar {
-  grid-column: 1;
-  grid-row: 1 / 3;
-}
-
-.app-layout > .header {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.app-layout > .componentContainer {
-  grid-column: 2;
-  grid-row: 2;
-  min-width: 0;
-  text-align: left;
-}
-
 .custom-nav-link {
   margin-right: 40px;
 }
