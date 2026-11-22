@@ -3,7 +3,7 @@ import axios from 'axios';
 import { MemoryRouter } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises } from './api';
 import App from './App';
-import NavbarComponent from './components/navbar';
+import Sidebar from './components/Sidebar';
 
 beforeEach(() => {
   getRecentExercises.mockResolvedValue({ data: [] });
@@ -81,7 +81,7 @@ test('confirms logout from the application navigation', () => {
 
   render(
     <MemoryRouter initialEntries={['/statistics']}>
-      <NavbarComponent onLogout={onLogout} />
+      <Sidebar onLogout={onLogout} />
     </MemoryRouter>
   );
 
