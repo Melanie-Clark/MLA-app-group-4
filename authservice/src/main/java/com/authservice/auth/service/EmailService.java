@@ -6,6 +6,8 @@ import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class EmailService {
 
@@ -18,8 +20,11 @@ public class EmailService {
     @Value("${app.frontend-url}")
     private String frontendUrl;
 
-    public void sendPasswordResetEmail(String to, String username, String token) {
-        String resetLink = frontendUrl + "/reset-password?token=" + token;
+    @Value("${app.allowed-frontend-urls}")
+    private List<String> allowedFrontendUrls;
+
+    public void sendPasswordResetEmail(String to, String username, String token, String origin) {
+        String resetLink = resolveFrontendUrl(origin) + "/reset-password?token=" + token;
 
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(from);
@@ -32,5 +37,11 @@ public class EmailService {
                 + "MLA Fitness App");
 
         mailSender.send(message);
+    }
+
+    // Link back to the frontend the request came from, but only if it's one of ours,
+    // so a forged Origin header can't point the reset link at someone else's site
+    private String resolveFrontendUrl(String origin) {
+        return origin != null && allowedFrontendUrls.contains(origin) ? origin : frontendUrl;
     }
 }
