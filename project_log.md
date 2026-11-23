@@ -180,7 +180,7 @@
 
 ### 👤 Individual 3: [Aysha]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
 | | | | | | |
 
 ### 👤 Individual 4: [Lolu]
