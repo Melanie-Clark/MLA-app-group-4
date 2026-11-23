@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import NavbarComponent from './components/navbar';
@@ -11,6 +11,27 @@ import ForgotPassword from './components/forgotPassword';
 import ResetPassword from './components/resetPassword';
 import Journal from './components/journal';
 import Dashboard from './components/dashboard';
+
+const AppNavbar = ({ isLoggedIn, currentUser, onLogout }) => {
+  const location = useLocation();
+
+  const pagesWithNewNavigation = [
+    '/dashboard',
+    '/trackExercise',
+    '/journal',
+  ];
+
+  if (!isLoggedIn || pagesWithNewNavigation.includes(location.pathname)) {
+    return null;
+  }
+
+  return (
+    <NavbarComponent
+      currentUser={currentUser}
+      onLogout={onLogout}
+    />
+  );
+};
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(
@@ -39,7 +60,11 @@ function App() {
     <div className="App">
       <Router>
 
-        {isLoggedIn && <NavbarComponent currentUser={currentUser} onLogout={handleLogout} />}
+        <AppNavbar
+          isLoggedIn={isLoggedIn}
+          currentUser={currentUser}
+          onLogout={handleLogout}
+        />
 
         <div className="componentContainer">
           <Routes>
@@ -50,7 +75,10 @@ function App() {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
             <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
-            <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
+            <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} />
+                  : <Navigate to="/login" />
+              }
+            />
             <Route path="/" element={<Navigate to={isLoggedIn ? '/dashboard' : '/login'} replace />} />
           </Routes>
         </div>
