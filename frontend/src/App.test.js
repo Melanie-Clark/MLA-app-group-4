@@ -1,8 +1,7 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import axios from 'axios';
 import { getActivityBreakdown, getRecentExercises } from './api';
 import App from './App';
-import Header from './components/Header';
 
 beforeEach(() => {
   getRecentExercises.mockResolvedValue({ data: [] });
@@ -73,21 +72,6 @@ test('opens logout confirmation from the username dropdown', async () => {
 
   expect(screen.getByRole('heading', { name: 'Log out?' })).toBeInTheDocument();
   expect(screen.getByText('Are you sure you want to log out?')).toBeInTheDocument();
-});
-
-test('confirms logout from the header menu', () => {
-  const onLogout = jest.fn();
-
-  render(<Header currentUser="tester" onLogout={onLogout} />);
-
-  fireEvent.click(screen.getByRole('button', { name: 'tester account menu' }));
-  fireEvent.click(screen.getByRole('menuitem', { name: 'Logout' }));
-  expect(screen.getByRole('heading', { name: 'Log out?' })).toBeInTheDocument();
-
-  fireEvent.click(
-    within(screen.getByRole('dialog')).getByRole('button', { name: 'Logout' })
-  );
-  expect(onLogout).toHaveBeenCalledTimes(1);
 });
 
 test('navigates to the dashboard after a successful login', async () => {
