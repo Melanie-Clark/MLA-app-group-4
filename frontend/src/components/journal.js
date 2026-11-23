@@ -19,7 +19,6 @@ import {
   FitnessCenter,
   MoreHoriz,
   EditOutlined,
-  DeleteOutline,
   DeleteOutlined,
 } from '@mui/icons-material';
 import Dashboard from './dashboard';
