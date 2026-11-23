@@ -181,7 +181,9 @@
 
 ### 👤 Individual 3: [Aysha]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 | 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 23/11/26 | JOURNAL-001 began and almost complete UI update of journal and update App.js to remove duplicate navbar | 2 hours | Myself | N | Complete JOURNAL-003 & -004 for edit and complete components and add to main journal component |
 | | | | | | |
 
 ### 👤 Individual 4: [Lolu]
