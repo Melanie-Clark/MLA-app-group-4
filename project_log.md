@@ -97,6 +97,7 @@
 | 26/10/2026 | Researched component UI package to import into project and use for our rebranding/UI updates. Began designing a rough idea for the UI changes. Decided to proceed with MaterialUI and confirmed this with group via slack | 1 hour | Myself | Y | N | 
 | 29/10/2026 | Built full wireframes for desktop pages of app on Figma - interactive and state managed designs including modals & success pages. Confirmed pages with team throughout via slack | 3 hours | Myself | Y | N |
 | 29/10/2026 | Spent time reviewing the existing codebase and creating detailed Trello tickets for the UI redesign, authentication and analytics services. Included implementation guidance, documentation references, acceptance criteria and Figma designs to support development. | 1 hour | Myself | Y | N |
+| 03/11/2026 | Completed UI-001 updating our UI package for consistency across ap | 2 hours | Myself | Y | N |
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -180,7 +181,7 @@
 
 ### 👤 Individual 3: [Aysha]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
+| 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
 | | | | | | |
 
 ### 👤 Individual 4: [Lolu]
