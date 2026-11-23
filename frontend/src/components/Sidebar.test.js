@@ -1,0 +1,34 @@
+import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import Sidebar from './Sidebar';
+
+test('renders navigation links and marks the current route active', () => {
+
+  // Simulates the user currently being on the Statistics page
+  render(
+    <MemoryRouter initialEntries={['/statistics']}>
+      <Sidebar />
+    </MemoryRouter>
+  );
+
+  const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+
+  expect(within(navigation).getByRole('link', { name: 'Home' })).toHaveAttribute(
+    'href',
+    '/dashboard'
+  );
+  expect(within(navigation).getByRole('link', { name: 'Track' })).toHaveAttribute(
+    'href',
+    '/trackExercise'
+  );
+  expect(
+    within(navigation).getByRole('link', { name: 'Statistics' })
+  ).toHaveAttribute('href', '/statistics');
+  expect(within(navigation).getByRole('link', { name: 'Journal' })).toHaveAttribute(
+    'href',
+    '/journal'
+  );
+  expect(
+    within(navigation).getByRole('link', { name: 'Statistics' })
+  ).toHaveAttribute('aria-current', 'page');
+});
