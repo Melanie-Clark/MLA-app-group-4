@@ -206,4 +206,6 @@
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 17/11/26 | Team meeting  | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 24/11/26 | Team meeting and minutes | 30 |  Aysha, Mel, Roksana | Y | |
+
