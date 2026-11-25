@@ -35,7 +35,7 @@ const activities = [
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
 
-const TrackExercise = ({ currentUser, onLogout }) => {
+const TrackExercise = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
@@ -128,7 +128,7 @@ const TrackExercise = ({ currentUser, onLogout }) => {
   };
 
   return (
-    <Dashboard currentUser={currentUser} onLogout={onLogout}>
+    <Dashboard>
       <Box className="track-exercise-page">
         <Box className="track-exercise-heading">
           <Typography component="h1" variant="h3" fontWeight={600}>

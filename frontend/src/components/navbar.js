@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Navbar, Nav } from 'react-bootstrap';
 import LogoutConfirmationDialog from './LogoutConfirmationDialog';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -49,7 +49,6 @@ const NavbarComponent = ({ currentUser, onLogout }) => {
         </Nav>
         </Nav>
       </Navbar.Collapse>
-      {currentUser && <span className="navbar-text ms-auto">Hi, {currentUser}</span>}
 
       <LogoutConfirmationDialog
         open={showLogoutConfirm}
