@@ -271,7 +271,7 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
                             <Box className="dashboard-activity-details">
                               <Typography variant="body2" fontWeight={600}>{activityName}</Typography>
                               <Typography variant="caption" color="text.secondary">
-                                {exercise.description || 'No description'}
+                                {exercise.description || '-'}
                               </Typography>
                             </Box>
                             <Typography className="dashboard-activity-duration" variant="body2" fontWeight={600}>
