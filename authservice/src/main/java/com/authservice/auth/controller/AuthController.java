@@ -32,6 +32,8 @@ public class AuthController {
     // Keep in sync with frontend/src/constants/validations.js
     private static final int PASSWORD_MIN_LENGTH = 16;
     private static final int PASSWORD_MAX_LENGTH = 64;
+    private static final int USERNAME_MIN_LENGTH = 3;
+    private static final int USERNAME_MAX_LENGTH = 30;
 
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
@@ -49,6 +51,11 @@ public class AuthController {
 
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
+        String usernameError = validateUsername(user.getUsername());
+        if (usernameError != null) {
+            return ResponseEntity.badRequest().body(usernameError);
+        }
+
         if (userRepository.existsByUsername(user.getUsername())) {
             return ResponseEntity.badRequest().body("User already exists - please log in");
         }
@@ -154,6 +161,18 @@ public class AuthController {
         return latestToken != null
                 && latestToken.getCreatedAt() != null
                 && latestToken.getCreatedAt().isAfter(Instant.now().minus(RESET_EMAIL_COOLDOWN));
+    }
+
+    private String validateUsername(String username) {
+        if (username == null || username.trim().isEmpty()) {
+            return "Username is required";
+        }
+
+        if (username.length() < USERNAME_MIN_LENGTH || username.length() > USERNAME_MAX_LENGTH) {
+            return "Username must be between " + USERNAME_MIN_LENGTH + " and " + USERNAME_MAX_LENGTH + " characters";
+        }
+
+        return null;
     }
 
     private String validatePassword(String password) {
