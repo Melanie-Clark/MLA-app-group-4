@@ -3,6 +3,18 @@ import axios from 'axios';
 import { getActivityBreakdown, getRecentExercises } from './api';
 import App from './App';
 
+const EMPTY_ACTIVITIES_MESSAGE =
+  'No activities yet. Log your first activity to see it here.';
+
+const signInSession = (username) => {
+  sessionStorage.setItem('isLoggedIn', 'true');
+  sessionStorage.setItem('currentUser', username);
+};
+
+const expectEmptyActivities = async () => {
+  expect(await screen.findByText(EMPTY_ACTIVITIES_MESSAGE)).toBeInTheDocument();
+};
+
 beforeEach(() => {
   getRecentExercises.mockResolvedValue({ data: [] });
   getActivityBreakdown.mockResolvedValue({ data: [] });
@@ -32,7 +44,7 @@ jest.mock('axios', () => ({
 }));
 
 jest.mock('./api', () => ({
-  trackExercise: jest.fn(),
+  logActivity: jest.fn(),
   getRecentExercises: jest.fn(() => new Promise(() => {})),
   getActivityBreakdown: jest.fn(() => new Promise(() => {})),
 }));
@@ -44,8 +56,7 @@ test('renders MLA Fitness App title', () => {
 });
 
 test('shows the signed-in user and dashboard navigation', async () => {
-  sessionStorage.setItem('isLoggedIn', 'true');
-  sessionStorage.setItem('currentUser', 'Ada');
+  signInSession('Ada');
 
   render(<App />);
 
@@ -54,19 +65,16 @@ test('shows the signed-in user and dashboard navigation', async () => {
   expect(screen.getByText('Today')).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/dashboard');
-  expect(screen.getByRole('link', { name: 'Track', exact: true })).toHaveAttribute('href', '/trackExercise');
-  expect(await screen.findByText('No activities yet. Track your first activity to see it here.'))
-    .toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Log Activity', exact: true })).toHaveAttribute('href', '/logActivity');
+  await expectEmptyActivities();
 });
 
 test('opens logout confirmation from the username dropdown', async () => {
-  sessionStorage.setItem('isLoggedIn', 'true');
-  sessionStorage.setItem('currentUser', 'tester');
+  signInSession('tester');
 
   render(<App />);
 
-  expect(await screen.findByText('No activities yet. Track your first activity to see it here.'))
-    .toBeInTheDocument();
+  await expectEmptyActivities();
   fireEvent.click(screen.getByRole('button', { name: 'tester account menu' }));
   fireEvent.click(screen.getByRole('menuitem', { name: 'Logout' }));
 
@@ -91,7 +99,6 @@ test('navigates to the dashboard after a successful login', async () => {
   expect(
     await screen.findByRole('heading', { name: /tester/ })
   ).toBeInTheDocument();
-  expect(await screen.findByText('No activities yet. Track your first activity to see it here.'))
-    .toBeInTheDocument();
+  await expectEmptyActivities();
   expect(window.location.pathname).toBe('/dashboard');
 });
