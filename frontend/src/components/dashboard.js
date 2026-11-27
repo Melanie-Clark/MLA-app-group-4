@@ -213,10 +213,10 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
                   {!recentExercisesError && !isLoadingRecentExercises && recentExercises.length === 0 && (
                     <Box className="dashboard-recent-empty">
                       <Typography color="text.secondary">
-                        No activities yet. Track your first activity to see it here.
+                        No activities yet. Log your first activity to see it here.
                       </Typography>
-                      <Button component={NavLink} to="/trackExercise" variant="contained" sx={{ mt: 2 }}>
-                        Track an activity
+                      <Button component={NavLink} to="/logActivity" variant="contained" sx={{ mt: 2 }}>
+                        Log an activity
                       </Button>
                     </Box>
                   )}

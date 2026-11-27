@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import AppLayout from './components/AppLayout';
-import TrackExercise from './components/trackExercise';
+import LogActivity from './components/logActivity';
 import Statistics from './components/statistics';
 import Footer from './components/footer';
 import Login from './components/login';
@@ -43,7 +43,7 @@ function App() {
         <Route path="/dashboard" element={isLoggedIn ? <Dashboard currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
         <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/trackExercise" element={isLoggedIn ? <TrackExercise currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
+        <Route path="/logActivity" element={isLoggedIn ? <LogActivity currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
         <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
         <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
         <Route path="/" element={<Navigate to={isLoggedIn ? '/dashboard' : '/login'} replace />} />

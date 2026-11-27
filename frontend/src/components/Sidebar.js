@@ -13,7 +13,7 @@ import './Sidebar.css';
 
 const navigationItems = [
   { label: 'Home', path: '/dashboard', end: true, Icon: DashboardOutlined },
-  { label: 'Track', path: '/trackExercise', Icon: DirectionsRun },
+  { label: 'Log Activity', path: '/logActivity', Icon: DirectionsRun },
   { label: 'Statistics', path: '/statistics', Icon: BarChartOutlined },
   { label: 'Journal', path: '/journal', Icon: MenuBookOutlined },
 ];
