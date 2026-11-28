@@ -25,6 +25,10 @@
   gap: 16px;
 }
 
+.dashboard-heading {
+  font-size: 1.75rem;
+}
+
 .dashboard-date {
   min-width: 132px;
   padding: 10px 12px;
