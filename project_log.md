@@ -194,11 +194,12 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
 | 18/11/26 | Dashboard, Track Exercise large PR review (includes numerous tickets) and overarching Trello project review and updates  | 180 | Mel | Y | Pending discussion with Aysha re: duration type. Ongoing review post-updates |
-| 19/11/26 | 2 PR reviews. Trello/Project review. Updated/created tickets to finalise UI for app consistency and other essential tickets for a fully functioning app. | 120 | - | Y | PR queries raised, pending review |
+| 19/11/26 | 2 PR reviews. Trello/Project review. Created JOURNAL and STATISTICS tickets and others and updated tickets to finalise UI for app consistency and other essential tickets for a fully functioning app. | 120 | - | Y | PR queries raised, pending review |
 | 21/11/26 | PR review and overarching project updates. Refactored Header into its own component | 150 | Mel | Y | |
 | 22/11/26 | PR review and overarching project review. Refactored Sidebar and AppLayout into its own component, Trello review and update, merge conflict resolution | 240 | Mel | Y | |
-| 23/11/26 | PR response and Sidebar tests added. Header tests moved into own file | 20 | Mel | Y | |
-| 24/11/26 | Team meeting - project review. Tickets updated/moved/created post meeting inc. user stories, acceptance criteria, DoR, DoD | 90 | Mel, (Meeting: Mel, Aysha, Roksana) | Y | |
+| 23/11/26 | PR response and Sidebar tests added. Header tests moved into own file, PR rules reminder | 25 | Mel | Y | |
+| 24/11/26 | Team meeting - project review. Tickets updated/moved/created/descoped post meeting inc. user stories, acceptance criteria, DoR, DoD | 90 | Mel, (Meeting: Mel, Aysha, Roksana) | Y | |
+| 27/11/26 | Renamed Track and all occurrences to Log Activity | 45 | Mel | Y | |
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
