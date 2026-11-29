@@ -13,6 +13,10 @@ test('renders navigation links and marks the current route active', () => {
 
   const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
 
+  expect(screen.getByRole('link', { name: 'Code First Girls' })).toHaveAttribute(
+    'href',
+    '/dashboard'
+  );
   expect(within(navigation).getByRole('link', { name: 'Dashboard' })).toHaveAttribute(
     'href',
     '/dashboard'

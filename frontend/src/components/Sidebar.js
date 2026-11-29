@@ -29,7 +29,9 @@ const Sidebar = ({ currentUser, onLogout }) => {
 
   return (
     <Box component="aside" className="sidebar">
-      <Box component="img" src={logo} alt="Code First Girls" className="sidebar-logo" />
+      <NavLink to="/dashboard" className="sidebar-logo-link" aria-label="Code First Girls logo">
+        <Box component="img" src={logo} alt="Code First Girls" className="sidebar-logo" />
+      </NavLink>
       <Stack component="nav" spacing={1} aria-label="Main navigation">
         {navigationItems.map(({ label, path, Icon }) => (
           <Button
