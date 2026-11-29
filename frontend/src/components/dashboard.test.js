@@ -72,6 +72,7 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   expect(
     await screen.findByRole('heading', { name: 'Activity breakdown' })
   ).toBeInTheDocument();
+  expect(screen.getByText('% of activity sessions by exercise type')).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Activity breakdown chart' })).toBeInTheDocument();
   expect(screen.getByText('50%')).toBeInTheDocument();
   expect(screen.getAllByText('25%')).toHaveLength(2);
