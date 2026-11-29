@@ -200,7 +200,7 @@
 | 23/11/26 | PR response and Sidebar tests added. Header tests moved into own file, PR rules reminder | 25 | Mel | Y | |
 | 24/11/26 | Team meeting - project review. Tickets updated/moved/created/descoped post meeting inc. user stories, acceptance criteria, DoR, DoD | 90 | Mel, (Meeting: Mel, Aysha, Roksana) | Y | |
 | 27/11/26 | Renamed Track and all occurrences to Log Activity | 45 | Mel | Y | |
-| 28/11/26 | Renamed Home and all occurrences to Dashboard & project review/DMs | 90 | Mel | Y | |
+| 28/11/26 | Renamed Home and all occurrences to Dashboard & project review/DMs re-thinking edit/delete usability | 90 | Mel (Roksana)| Y | |
 | 29/11/26 | Added navigation to CFG logo & Project overview | 30 | Mel | Y | |
 
 ### 👤 Individual 7: [Roksana]
