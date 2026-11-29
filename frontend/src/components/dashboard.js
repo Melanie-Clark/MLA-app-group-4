@@ -3,31 +3,19 @@ import {
   Box,
   Button,
   Paper,
-  Stack,
   Typography,
 } from '@mui/material';
 import {
-  BarChartOutlined,
-  DashboardOutlined,
   DirectionsRun,
   DirectionsBike,
   FitnessCenter,
-  MenuBookOutlined,
   MoreHoriz,
   Pool,
 } from '@mui/icons-material';
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises } from '../api';
-import logo from '../img/CFG_logo.png';
 import './dashboard.css';
-
-const navigationItems = [
-  { label: 'Home', path: '/dashboard', Icon: DashboardOutlined },
-  { label: 'Track', path: '/trackExercise', Icon: DirectionsRun },
-  { label: 'Statistics', path: '/statistics', Icon: BarChartOutlined },
-  { label: 'Journal', path: '/journal', Icon: MenuBookOutlined },
-];
 
 const getGreeting = () => {
   const hour = new Date().getHours();
@@ -181,24 +169,6 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
 
   return (
     <Box className="dashboard">
-      <Box component="aside" className="dashboard-sidebar">
-        <Box component="img" src={logo} alt="Code First Girls" className="dashboard-logo" />
-        <Stack component="nav" spacing={1} aria-label="Main navigation">
-          {navigationItems.map(({ label, path, Icon }) => (
-            <Button
-              key={label}
-              component={NavLink}
-              to={path}
-              end={path === '/dashboard'}
-              className="dashboard-nav-link"
-              startIcon={<Icon />}
-            >
-              {label}
-            </Button>
-          ))}
-        </Stack>
-      </Box>
-
       <Box component="main" className="dashboard-main">
         <Box className="dashboard-content">
           {children || (

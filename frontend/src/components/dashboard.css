@@ -1,45 +1,9 @@
 .dashboard {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
+  display: block;
   min-height: 100vh;
   background: #f4f4f5;
   color: #242424;
   text-align: left;
-}
-
-.dashboard-sidebar {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 20px 14px;
-  background: #fff;
-}
-
-.dashboard-logo {
-  display: block;
-  width: 42px;
-  height: 54px;
-  object-fit: contain;
-  margin: 0 auto 2px;
-}
-
-.dashboard-nav-link {
-  justify-content: flex-start !important;
-  min-height: 40px;
-  color: #555 !important;
-  font-size: 0.875rem !important;
-  font-weight: 400 !important;
-  padding: 8px 10px !important;
-}
-
-.dashboard-nav-link.active {
-  color: #d94391 !important;
-  background: #f9e8f1 !important;
-}
-
-.dashboard-nav-link .MuiButton-startIcon {
-  margin-right: 8px;
 }
 
 .dashboard-main {
@@ -235,35 +199,6 @@
 @media (max-width: 600px) {
   .dashboard {
     grid-template-columns: 1fr;
-  }
-
-  .dashboard-sidebar {
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .dashboard-logo {
-    width: 32px;
-    height: 40px;
-    margin-bottom: 0;
-  }
-
-  .dashboard-sidebar nav {
-    flex-direction: row;
-    justify-content: space-around;
-  }
-
-  .dashboard-nav-link {
-    min-width: 0 !important;
-    padding: 6px !important;
-  }
-
-  .dashboard-nav-link .MuiButton-startIcon {
-    margin: 0;
-  }
-
-  .dashboard-nav-link .MuiButton-startIcon + span {
-    display: none;
   }
 
   .dashboard-welcome {

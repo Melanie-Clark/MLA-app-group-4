@@ -21,7 +21,6 @@ import {
 } from '@mui/icons-material';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import Dashboard from './dashboard';
 import './trackExercise.css';
 
 const activities = [
@@ -128,7 +127,7 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   return (
-    <Dashboard>
+    <>
       <Box className="track-exercise-page">
         <Box className="track-exercise-heading">
           <Typography component="h1" variant="h3" fontWeight={600}>
@@ -274,7 +273,7 @@ const TrackExercise = ({ currentUser }) => {
           </Box>
         </Paper>
       </Box>
-    </Dashboard>
+    </>
   );
 };
 
