@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Sidebar from './Sidebar';
 
@@ -13,6 +13,10 @@ test('renders navigation links and marks the current route active', () => {
 
   const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
 
+  expect(screen.getByRole('link', { name: 'Code First Girls logo' })).toHaveAttribute(
+    'href',
+    '/dashboard'
+  );
   expect(within(navigation).getByRole('link', { name: 'Dashboard' })).toHaveAttribute(
     'href',
     '/dashboard'
@@ -31,4 +35,18 @@ test('renders navigation links and marks the current route active', () => {
   expect(
     within(navigation).getByRole('link', { name: 'Statistics' })
   ).toHaveAttribute('aria-current', 'page');
+});
+
+test('requests logout from the sidebar button', () => {
+  const handleRequestLogout = jest.fn();
+
+  render(
+    <MemoryRouter>
+      <Sidebar handleRequestLogout={handleRequestLogout} />
+    </MemoryRouter>
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Logout' }));
+
+  expect(handleRequestLogout).toHaveBeenCalledTimes(1);
 });

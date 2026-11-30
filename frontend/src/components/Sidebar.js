@@ -1,12 +1,11 @@
-import { useState } from 'react';
 import { Box, Button, Stack } from '@mui/material';
 import {
   BarChartOutlined,
   DashboardOutlined,
   DirectionsRun,
   MenuBookOutlined,
+  Logout
 } from '@mui/icons-material';
-import LogoutConfirmationDialog from './LogoutConfirmationDialog';
 import { NavLink } from 'react-router-dom';
 import logo from '../img/CFG_logo.png';
 import './Sidebar.css';
@@ -18,18 +17,13 @@ const navigationItems = [
   { label: 'Journal', path: '/journal', Icon: MenuBookOutlined },
 ];
 
-const Sidebar = ({ currentUser, onLogout }) => {
-  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-
-  const handleCancelLogout = () => setShowLogoutConfirm(false);
-  const handleConfirmLogout = () => {
-    setShowLogoutConfirm(false);
-    onLogout();
-  };
+const Sidebar = ({ handleRequestLogout }) => {
 
   return (
     <Box component="aside" className="sidebar">
-      <Box component="img" src={logo} alt="Code First Girls" className="sidebar-logo" />
+      <NavLink to="/dashboard" className="sidebar-logo-link" aria-label="Code First Girls logo">
+        <Box component="img" src={logo} alt="Code First Girls" className="sidebar-logo" />
+      </NavLink>
       <Stack component="nav" spacing={1} aria-label="Main navigation">
         {navigationItems.map(({ label, path, Icon }) => (
           <Button
@@ -44,12 +38,14 @@ const Sidebar = ({ currentUser, onLogout }) => {
           </Button>
         ))}
       </Stack>
+      <Button 
+        onClick={handleRequestLogout}
+        className="sidebar-nav-link sidebar-logout-button"
+        startIcon={<Logout />}
+      >
+        Logout
+      </Button>
 
-      <LogoutConfirmationDialog
-        open={showLogoutConfirm}
-        onCancel={handleCancelLogout}
-        onConfirm={handleConfirmLogout}
-      />
     </Box>
   );
 };

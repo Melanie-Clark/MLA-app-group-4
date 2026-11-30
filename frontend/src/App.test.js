@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import axios from 'axios';
 import { getActivityBreakdown, getRecentExercises } from './api';
 import App from './App';
@@ -81,6 +81,50 @@ test('opens logout confirmation from the username dropdown', async () => {
   expect(screen.getByRole('heading', { name: 'Log out?' })).toBeInTheDocument();
   expect(screen.getByText('Are you sure you want to log out?')).toBeInTheDocument();
 });
+
+test('cancelling logout from the header preserves the session', async () => {
+  signInSession('tester');
+
+  render(<App />);
+
+  await expectEmptyActivities();
+  fireEvent.click(screen.getByRole('button', { name: 'tester account menu' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Logout' }));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }));
+
+  expect(screen.getByText('Hi, tester')).toBeInTheDocument();
+  expect(sessionStorage.getItem('isLoggedIn')).toBe('true');
+  expect(sessionStorage.getItem('currentUser')).toBe('tester');
+  expect(window.location.pathname).toBe('/dashboard');
+});
+
+test('confirming logout from the sidebar clears auth state and redirects to login', async () => {
+  signInSession('tester');
+
+  render(<App />);
+
+  await expectEmptyActivities();
+  fireEvent.click(screen.getByRole('button', { name: 'Logout' }));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Logout' }));
+
+  expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
+  expect(sessionStorage.getItem('isLoggedIn')).toBeNull();
+  expect(sessionStorage.getItem('currentUser')).toBeNull();
+  expect(window.location.pathname).toBe('/login');
+  expect(screen.queryByRole('navigation', { name: 'Main navigation' })).not.toBeInTheDocument();
+});
+
+test.each(['/dashboard', '/logActivity', '/statistics', '/journal'])(
+  'redirects unauthenticated visits to %s to login',
+  async (path) => {
+    window.history.replaceState(null, '', path);
+
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/login');
+  }
+);
 
 test('navigates to the dashboard after a successful login', async () => {
   window.history.replaceState(null, '', '/login');

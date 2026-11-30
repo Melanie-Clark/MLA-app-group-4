@@ -55,7 +55,7 @@ function App() {
     <div className="App">
       <Router>
         {isLoggedIn
-          ? <AppLayout currentUser={currentUser} onLogout={handleLogout}>{routeContent}</AppLayout>
+          ? <AppLayout currentUser={currentUser} handleLogout={handleLogout}>{routeContent}</AppLayout>
           : routeContent}
         <Footer />
       </Router>

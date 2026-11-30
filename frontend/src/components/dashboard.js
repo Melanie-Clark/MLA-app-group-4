@@ -95,7 +95,7 @@ const createBreakdown = (activities) => {
   };
 };
 
-const Dashboard = ({ currentUser, onLogout, children }) => {
+const Dashboard = ({ currentUser, children }) => {
   const [recentExercises, setRecentExercises] = useState([]);
   const [recentExercisesError, setRecentExercisesError] = useState('');
   const [isLoadingRecentExercises, setIsLoadingRecentExercises] = useState(false);
@@ -197,6 +197,7 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
               </Box>
 
               <Box className="dashboard-overview-grid">
+                {/* Recent activity section */}
                 <Paper className="dashboard-recent-activity" elevation={0}>
                   <Box className="dashboard-recent-header">
                     <Typography component="h2" variant="h6" className="dashboard-recent-title">
@@ -262,9 +263,17 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
                   )}
                 </Paper>
 
+                {/* Activity breakdown section */}
                 <Paper className="dashboard-activity-breakdown" elevation={0}>
                   <Typography component="h2" variant="h6" className="dashboard-recent-title">
                     Activity breakdown
+                  </Typography>
+                  <Typography
+                    component="p"
+                    variant="body2"
+                    color="text.secondary"
+                  >
+                    % of activity sessions by exercise type
                   </Typography>
                   {activityBreakdownError && (
                     <Alert severity="error" sx={{ mt: 2 }}>{activityBreakdownError}</Alert>
@@ -284,6 +293,7 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
                       >
                         <Box className="dashboard-breakdown-chart-hole" />
                       </Box>
+                      {/* Activity breakdown legend */}
                       <Box component="ul" className="dashboard-breakdown-legend">
                         {breakdown.segments.map((segment) => (
                           <Box
