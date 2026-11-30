@@ -8,12 +8,10 @@ import {
     Typography,
 } from '@mui/material';
 import { ExpandMore, Logout } from '@mui/icons-material';
-import LogoutConfirmationDialog from './LogoutConfirmationDialog';
 import './Header.css';
 
-const Header = ({ currentUser, onLogout }) => {
+const Header = ({ currentUser, handleRequestLogout }) => {
     const [accountMenuAnchor, setAccountMenuAnchor] = useState(null);
-    const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
     const accountMenuOpen = Boolean(accountMenuAnchor);
 
     return (
@@ -45,7 +43,7 @@ const Header = ({ currentUser, onLogout }) => {
                     <MenuItem
                         onClick={() => {
                             setAccountMenuAnchor(null);
-                            setLogoutDialogOpen(true);
+                            handleRequestLogout();
                         }}
                     >
                         <Logout fontSize="small" sx={{ mr: 1 }} />
@@ -54,14 +52,6 @@ const Header = ({ currentUser, onLogout }) => {
                 </Menu>
             </Box>
 
-            <LogoutConfirmationDialog
-                open={logoutDialogOpen}
-                onCancel={() => setLogoutDialogOpen(false)}
-                onConfirm={() => {
-                    setLogoutDialogOpen(false);
-                    onLogout();
-                }}
-            />
         </>
     );
 };
