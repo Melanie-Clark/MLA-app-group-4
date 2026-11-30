@@ -208,4 +208,5 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 17/11/26 | Team meeting  | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
 | 24/11/26 | Team meeting and minutes | 30 |  Aysha, Mel, Roksana | Y | |
+| 30/11/26 | Meeting with Mel, reviewing and merging 2 tickets  | 30mins |   Mel, Roksana | Y | |
 
