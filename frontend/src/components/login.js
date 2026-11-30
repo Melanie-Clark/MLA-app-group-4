@@ -31,7 +31,7 @@ export default function Login({ onLogin }) {
       });
 
       if (response.status === 200) {
-        onLogin?.(username);
+        onLogin?.(response.data?.username || username, response.data?.token);
         navigate('/dashboard', { replace: true });
       } else {
         setError('Invalid credentials');
@@ -127,9 +127,9 @@ export default function Login({ onLogin }) {
         key={signupOpen ? 'open' : 'closed'}
         open={signupOpen}
         onClose={() => setSignupOpen(false)}
-        onSignup={(registeredUsername) => {
+        onSignup={(registeredUsername, token) => {
           setSignupOpen(false);
-          onLogin?.(registeredUsername);
+          onLogin?.(registeredUsername, token);
           navigate('/dashboard', { replace: true });
         }}
       />

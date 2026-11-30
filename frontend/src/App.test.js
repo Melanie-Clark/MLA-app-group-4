@@ -102,3 +102,20 @@ test('navigates to the dashboard after a successful login', async () => {
   await expectEmptyActivities();
   expect(window.location.pathname).toBe('/dashboard');
 });
+
+test('stores the analytics token returned by login', async () => {
+  window.history.replaceState(null, '', '/login');
+  axios.post.mockResolvedValue({
+    status: 200,
+    data: { message: 'User authenticated', username: 'tester', token: 'jwt-token' },
+  });
+
+  render(<App />);
+
+  fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'tester' } });
+  fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+
+  expect(await screen.findByRole('heading', { name: /tester/ })).toBeInTheDocument();
+  expect(sessionStorage.getItem('authToken')).toBe('jwt-token');
+});
