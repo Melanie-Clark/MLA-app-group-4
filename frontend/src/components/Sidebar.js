@@ -12,7 +12,7 @@ import logo from '../img/CFG_logo.png';
 import './Sidebar.css';
 
 const navigationItems = [
-  { label: 'Home', path: '/dashboard', end: true, Icon: DashboardOutlined },
+  { label: 'Dashboard', path: '/dashboard', end: true, Icon: DashboardOutlined },
   { label: 'Log Activity', path: '/logActivity', Icon: DirectionsRun },
   { label: 'Statistics', path: '/statistics', Icon: BarChartOutlined },
   { label: 'Journal', path: '/journal', Icon: MenuBookOutlined },

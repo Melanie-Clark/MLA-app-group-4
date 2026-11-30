@@ -64,7 +64,7 @@ test('shows the signed-in user and dashboard navigation', async () => {
   expect(screen.getByText('Hi, Ada')).toBeInTheDocument();
   expect(screen.getByText('Today')).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/dashboard');
+  expect(screen.getByRole('link', { name: 'Dashboard', exact: true })).toHaveAttribute('href', '/dashboard');
   expect(screen.getByRole('link', { name: 'Log Activity', exact: true })).toHaveAttribute('href', '/logActivity');
   await expectEmptyActivities();
 });

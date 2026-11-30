@@ -175,6 +175,14 @@ const Dashboard = ({ currentUser, onLogout, children }) => {
             <>
               <Box className="dashboard-welcome">
                 <Box>
+                  <Typography
+                    component="h1"
+                    variant="h3"
+                    fontWeight={600}
+                    className="dashboard-heading"
+                  >
+                    Dashboard
+                  </Typography>
                   <Typography component="h1" variant="h3">
                     {getGreeting()}, {currentUser}
                   </Typography>
