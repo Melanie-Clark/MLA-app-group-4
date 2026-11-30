@@ -38,8 +38,11 @@ const Sidebar = ({ handleRequestLogout }) => {
           </Button>
         ))}
       </Stack>
-      <Button onClick={handleRequestLogout}>
-        <Logout fontSize="small" sx={{ mr: 1 }} />
+      <Button 
+        onClick={handleRequestLogout}
+        className="sidebar-nav-link sidebar-logout-button"
+        startIcon={<Logout />}
+      >
         Logout
       </Button>
 
