@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { trackExercise } from '../api';
+import { logActivity } from '../api';
 import {
   Alert,
   Box,
@@ -21,7 +21,7 @@ import {
 } from '@mui/icons-material';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import './trackExercise.css';
+import './logActivity.css';
 
 const activities = [
   { value: 'Gym', label: 'Strength', detail: 'Weightlifting', Icon: FitnessCenter, color: '#e9459b' },
@@ -34,7 +34,7 @@ const activities = [
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
 
-const TrackExercise = ({ currentUser }) => {
+const LogActivity = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
@@ -99,7 +99,7 @@ const TrackExercise = ({ currentUser }) => {
     };
 
     try {
-      await trackExercise(dataToSubmit);
+      await logActivity(dataToSubmit);
       setState({
         exerciseType: '',
         description: '',
@@ -128,22 +128,22 @@ const TrackExercise = ({ currentUser }) => {
 
   return (
     <>
-      <Box className="track-exercise-page">
-        <Box className="track-exercise-heading">
+      <Box className="log-activity-page">
+        <Box className="log-activity-heading">
           <Typography component="h1" variant="h3" fontWeight={600}>
-            Track Exercise
+            Log Activity
           </Typography>
           <Typography color="text.secondary">
             Log your daily activities and track your progress.
           </Typography>
         </Box>
 
-        <Paper component="form" onSubmit={onSubmit} className="track-exercise-form" elevation={0}>
-          <Typography component="h2" variant="h6" fontWeight={600} className="track-exercise-section-title">
+        <Paper component="form" onSubmit={onSubmit} className="log-activity-form" elevation={0}>
+          <Typography component="h2" variant="h6" fontWeight={600} className="log-activity-section-title">
             Select Activity
           </Typography>
 
-          <Box className="track-exercise-activities" role="group" aria-label="Select activity">
+          <Box className="log-activity-activities" role="group" aria-label="Select activity">
             {activities.map(({ value, label, detail, Icon, color }) => {
               const isSelected = state.exerciseType === value;
               return (
@@ -153,10 +153,10 @@ const TrackExercise = ({ currentUser }) => {
                   aria-pressed={isSelected}
                   aria-label={`${label} ${detail}`}
                   onClick={() => selectExerciseType(value)}
-                  className={`track-exercise-activity${isSelected ? ' selected' : ''}`}
+                  className={`log-activity${isSelected ? ' selected' : ''}`}
                   sx={{ '--activity-color': color }}
                 >
-                  <Icon className="track-exercise-activity-icon" />
+                  <Icon className="log-activity-icon" />
                   <Typography component="span" fontWeight={600}>{label}</Typography>
                   <Typography component="span" variant="body2" color="text.secondary">
                     {detail}
@@ -181,7 +181,7 @@ const TrackExercise = ({ currentUser }) => {
             />
           </Collapse>
 
-          <Grid container spacing={2} className="track-exercise-fields">
+          <Grid container spacing={2} className="log-activity-fields">
             <Grid size={{ xs: 12, md: 6 }}>
               <DatePicker
                 selected={state.date}
@@ -200,7 +200,7 @@ const TrackExercise = ({ currentUser }) => {
                         endAdornment: (
                           <InputAdornment position="end">
                             <CalendarToday
-                              className="track-exercise-date-icon"
+                              className="log-activity-date-icon"
                               fontSize="small"
                               aria-hidden="true"
                             />
@@ -261,12 +261,12 @@ const TrackExercise = ({ currentUser }) => {
           {message && <Alert severity="success" sx={{ mt: 2 }}>{message}</Alert>}
           {errorMessage && <Alert severity="error" sx={{ mt: 2 }}>{errorMessage}</Alert>}
 
-          <Box className="track-exercise-actions">
+          <Box className="log-activity-actions">
             <Button
               type="submit"
               variant="contained"
               disabled={isSubmitting}
-              className="track-exercise-save"
+              className="log-activity-save"
             >
               {isSubmitting ? 'Saving...' : 'Save Activity'}
             </Button>
@@ -277,4 +277,4 @@ const TrackExercise = ({ currentUser }) => {
   );
 };
 
-export default TrackExercise;
+export default LogActivity;

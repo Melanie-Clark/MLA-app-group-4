@@ -17,9 +17,9 @@ test('renders navigation links and marks the current route active', () => {
     'href',
     '/dashboard'
   );
-  expect(within(navigation).getByRole('link', { name: 'Track' })).toHaveAttribute(
+  expect(within(navigation).getByRole('link', { name: 'Log Activity' })).toHaveAttribute(
     'href',
-    '/trackExercise'
+    '/logActivity'
   );
   expect(
     within(navigation).getByRole('link', { name: 'Statistics' })
