@@ -108,9 +108,13 @@ export default function Login({ onLogin }) {
             sx={{
               fontSize: '14px',
               color: '#666',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '4px'
             }}
           >
-            Don't have an account?{' '}
+            Don't have an account?
             <Link
               component="button"
               type="button"
