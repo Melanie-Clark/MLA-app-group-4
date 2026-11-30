@@ -95,7 +95,7 @@ const createBreakdown = (activities) => {
   };
 };
 
-const Dashboard = ({ currentUser, onLogout, children }) => {
+const Dashboard = ({ currentUser, children }) => {
   const [recentExercises, setRecentExercises] = useState([]);
   const [recentExercisesError, setRecentExercisesError] = useState('');
   const [isLoadingRecentExercises, setIsLoadingRecentExercises] = useState(false);
