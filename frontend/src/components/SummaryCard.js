@@ -6,7 +6,7 @@ const SummaryCard = ({ title, value, icon, supportingText, iconColor = '#EC4099'
             elevation={0}
             sx={{
                 height: '100%',
-                borderRadius: 3,
+                borderRadius: '12px',
                 border: '1px solid #f0f0f0',
                 boxShadow: '0px 4px 12px rgba(0, 0, 0, 0.03)',
                 display: 'flex',
