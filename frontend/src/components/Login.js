@@ -11,7 +11,7 @@ import {
   Alert,
 } from '@mui/material';
 import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './AuthLayout';
-import Signup from './signup';
+import Signup from './Signup';
 
 export default function Login({ onLogin }) {
   const navigate = useNavigate();
