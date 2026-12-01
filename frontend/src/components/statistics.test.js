@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import axios from 'axios';
-import Statistics from './statistics';
+import Statistics from './Statistics';
 
 jest.mock('axios', () => ({
   __esModule: true,
