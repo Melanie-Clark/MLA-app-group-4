@@ -203,7 +203,7 @@
 | 28/11/26 | Renamed Home and all occurrences to Dashboard & project review/DMs re-thinking edit/delete usability | 90 | Mel (Roksana)| Y | |
 | 29/11/26 | Logo navigation, app usability review leading to new tickets/updates | 120 | Mel | Y | |
 | 30/11/26 | Refactored logout and added to sidebar. Meeting with Roksana. Trello/Project review and code review | 270 | Mel (Roksana) | Y | |
-| 01/12/26 | Refactoring filenames for consistency. Summary card templates added to dashboard. Success message update. Updated dashboard activity tickets, team communication (DM's/Group). Team meeting for final project deadlines/descoping. | 300 | Mel (Meeting: Mel, Roksana, Mary-Ann, Lolu) | Y | |
+| 01/12/26 | Refactoring filenames for consistency. Summary card templates added to dashboard. Success message update. Updated dashboard activity tickets, team communication (DM's/Group). Team meeting for final project deadlines/descoping. Meeting minutes | 315 | Mel (Meeting: Mel, Roksana, Mary-Ann, Lolu) | Y | |
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
