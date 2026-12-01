@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises } from '../api';
-import Dashboard from './dashboard';
+import Dashboard from './Dashboard';
 
 jest.mock('../api', () => ({
   getActivityBreakdown: jest.fn(),

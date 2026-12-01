@@ -10,8 +10,8 @@ import {
   Link,
   Alert,
 } from '@mui/material';
-import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './authLayout';
-import Signup from './signup';
+import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './AuthLayout';
+import Signup from './Signup';
 
 export default function Login({ onLogin }) {
   const navigate = useNavigate();
