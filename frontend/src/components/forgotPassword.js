@@ -10,7 +10,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './authLayout';
+import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './AuthLayout';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');

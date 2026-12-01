@@ -10,7 +10,7 @@ import {
   Link,
   Alert,
 } from '@mui/material';
-import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './authLayout';
+import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './AuthLayout';
 import Signup from './signup';
 
 export default function Login({ onLogin }) {
