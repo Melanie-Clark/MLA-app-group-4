@@ -4,6 +4,7 @@ import com.authservice.auth.model.PasswordResetToken;
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.PasswordResetTokenRepository;
 import com.authservice.auth.repository.UserRepository;
+import com.authservice.auth.security.JwtService;
 import com.authservice.auth.service.EmailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -48,6 +50,9 @@ public class AuthController {
 
     @Autowired
     private EmailService emailService;
+
+    @Autowired
+    private JwtService jwtService;
 
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
@@ -88,7 +93,12 @@ public class AuthController {
         User existingUser = userRepository.findByUsername(user.getUsername());
 
         if (existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
-            return ResponseEntity.ok("User authenticated");
+            Map<String, Object> body = new HashMap<>();
+            body.put("message", "User authenticated");
+            body.put("username", existingUser.getUsername());
+            body.put("token", jwtService.generateToken(existingUser.getUsername()));
+            body.put("expiresIn", jwtService.getValiditySeconds());
+            return ResponseEntity.ok(body);
         } else {
             return ResponseEntity.status(401).body("Invalid credentials");
         }
