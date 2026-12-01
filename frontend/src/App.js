@@ -7,7 +7,7 @@ import LogActivity from './components/logActivity';
 import Statistics from './components/statistics';
 import Footer from './components/Footer';
 import Login from './components/login';
-import ForgotPassword from './components/forgotPassword';
+import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/resetPassword';
 import Journal from './components/journal';
 import Dashboard from './components/Dashboard';
