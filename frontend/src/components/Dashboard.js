@@ -11,10 +11,13 @@ import {
   FitnessCenter,
   MoreHoriz,
   Pool,
+  AccessTime,
+  LocalFireDepartment,
 } from '@mui/icons-material';
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises } from '../api';
+import SummaryCard from './SummaryCard';
 import './Dashboard.css';
 
 const getGreeting = () => {
@@ -196,6 +199,47 @@ const Dashboard = ({ currentUser, children }) => {
                 </Paper>
               </Box>
 
+              {/* Summary statistics */}
+              <Box className="dashboard-summary-statistics">
+                <SummaryCard
+                  // value={workoutWeeklyCount === null ? 0 : workoutWeeklyCount}
+                  icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: 32 }} />}
+                  supportingText="Workouts this week"
+                />
+                {/*
+                {workoutCountError && (
+                  // <Alert severity="error" sx={{ mt: 1 }}>{workoutCountError}</Alert>
+                  // title, value
+                )}*/} 
+              </Box>
+
+              <Box className="dashboard-summary-statistics">
+                <SummaryCard
+                  // value={workoutWeeklyTime === null ? 0 : workoutWeeklyTime}
+                  icon={<AccessTime aria-hidden="true" sx={{ fontSize: 32 }} />}
+                  supportingText="Total exercise time this week"
+                />
+                {/*
+                {workoutWeeklyTimeError && (
+                  // <Alert severity="error" sx={{ mt: 1 }}>{workoutWeeklyTimeError}</Alert>
+                  // title, value
+                )}*/} 
+              </Box>
+
+              <Box className="dashboard-summary-statistics">
+                <SummaryCard
+                  // value={dayStreak === null ? 0 : dayStreak}
+                  icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: 32 }} />}
+                  supportingText="Day Streak"
+                />
+                {/*
+                {dayStreakError && (
+                  // <Alert severity="error" sx={{ mt: 1 }}>{dayStreakError}</Alert>
+                  // title, value
+                )}*/} 
+              </Box>
+              
+              {/* Dashboard overview grid */}
               <Box className="dashboard-overview-grid">
                 {/* Recent activity section */}
                 <Paper className="dashboard-recent-activity" elevation={0}>
