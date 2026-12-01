@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -21,18 +21,22 @@ function App() {
     sessionStorage.getItem('currentUser') || ''
   );
 
-  const handleLogout = () => {
+  const handleLogout = useCallback(() => {
     setIsLoggedIn(false);
     setCurrentUser('');
     sessionStorage.removeItem('isLoggedIn');
     sessionStorage.removeItem('currentUser');
-  };
+    sessionStorage.removeItem('authToken');
+  }, []);
 
-  const handleLogin = (username) => {
+  const handleLogin = (username, token) => {
     setIsLoggedIn(true);
     setCurrentUser(username);
     sessionStorage.setItem('isLoggedIn', 'true');
     sessionStorage.setItem('currentUser', username);
+    if (token) {
+      sessionStorage.setItem('authToken', token);
+    }
   };
 
   const routeContent = (
@@ -44,7 +48,7 @@ function App() {
         <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/logActivity" element={isLoggedIn ? <LogActivity currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
-        <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} /> : <Navigate to="/login" />} />
+        <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
         <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
         <Route path="/" element={<Navigate to={isLoggedIn ? '/dashboard' : '/login'} replace />} />
       </Routes>

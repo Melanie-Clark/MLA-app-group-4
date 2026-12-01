@@ -2,6 +2,7 @@ package com.authservice.auth.controller;
 
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.UserRepository;
+import com.authservice.auth.security.JwtService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -11,6 +12,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Map;
 import static org.mockito.Mockito.verify;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -24,6 +27,9 @@ class AuthControllerTest {
 
     @Mock
     private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private JwtService jwtService;
 
     @InjectMocks
     private AuthController authController;
@@ -65,13 +71,19 @@ class AuthControllerTest {
 
         when(userRepository.findByUsername("testuser")).thenReturn(storedUser);
         when(passwordEncoder.matches("correct-password", "hashed-password")).thenReturn(true);
+        when(jwtService.generateToken("testuser")).thenReturn("signed-token");
+        when(jwtService.getValiditySeconds()).thenReturn(3600L);
 
         // Act
         ResponseEntity<?> response = authController.authenticateUser(loginAttempt);
 
         // Assert
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        assertEquals("User authenticated", response.getBody());
+        Map<?, ?> body = (Map<?, ?>) response.getBody();
+        assertEquals("User authenticated", body.get("message"));
+        assertEquals("testuser", body.get("username"));
+        assertEquals("signed-token", body.get("token"));
+        assertEquals(3600L, body.get("expiresIn"));
     }
 
     @Test
