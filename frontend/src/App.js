@@ -4,7 +4,7 @@ import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import AppLayout from './components/AppLayout';
 import LogActivity from './components/LogActivity';
-import Statistics from './components/statistics';
+import Statistics from './components/Statistics';
 import Footer from './components/Footer';
 import Login from './components/Login';
 import ForgotPassword from './components/ForgotPassword';

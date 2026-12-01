@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
-import './statistics.css';
+import './Statistics.css';
 
 const Statistics = ({ currentUser }) => {
   const [data, setData] = useState([]);
