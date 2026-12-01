@@ -108,7 +108,14 @@ const LogActivity = ({ currentUser }) => {
       setHours(0);
       setMinutes(0);
       setCustomActivityType('');
-      setMessage('Activity logged successfully! Well done!');
+      setMessage(
+        <>
+          <strong>Activity saved successfully! Well done!</strong>
+          <br />
+          Your {exerciseType} workout has been added to your journal.
+          <br />
+        </>
+      );
     } catch (error) {
       console.error('There was an error logging your activity!', error);
       setErrorMessage(
@@ -258,7 +265,13 @@ const LogActivity = ({ currentUser }) => {
             </Grid>
           </Grid>
 
-          {message && <Alert severity="success" sx={{ mt: 2 }}>{message}</Alert>}
+          {message && (
+            <Alert severity="success" sx={{ mt: 2 }}>
+              {message}
+              <a href="/journal">View in journal</a>
+            </Alert>
+          )}
+
           {errorMessage && <Alert severity="error" sx={{ mt: 2 }}>{errorMessage}</Alert>}
 
           <Box className="log-activity-actions">
