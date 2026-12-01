@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import AppLayout from './components/AppLayout';
-import LogActivity from './components/logActivity';
+import LogActivity from './components/LogActivity';
 import Statistics from './components/statistics';
 import Footer from './components/Footer';
 import Login from './components/login';

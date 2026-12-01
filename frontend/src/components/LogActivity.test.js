@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { logActivity } from '../api';
-import LogActivity from './logActivity';
+import LogActivity from './LogActivity';
 
 jest.mock('../api', () => ({
   logActivity: jest.fn(),

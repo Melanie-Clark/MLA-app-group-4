@@ -21,7 +21,7 @@ import {
 } from '@mui/icons-material';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import './logActivity.css';
+import './LogActivity.css';
 
 const activities = [
   { value: 'Gym', label: 'Strength', detail: 'Weightlifting', Icon: FitnessCenter, color: '#e9459b' },
