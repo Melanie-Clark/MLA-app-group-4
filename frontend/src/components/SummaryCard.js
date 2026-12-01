@@ -1,4 +1,3 @@
-import React from 'react';
 import { Card, CardContent, Typography, Box } from '@mui/material';
 
 const SummaryCard = ({ title, value, icon, supportingText, iconColor = '#EC4099' }) => {

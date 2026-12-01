@@ -1,7 +1,6 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import SummaryCard from './summaryCard';
+import SummaryCard from './SummaryCard';
 
 describe('SummaryCard Component', () => {
   it('renders the value and supporting text correctly', () => {
