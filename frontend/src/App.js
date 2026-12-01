@@ -10,7 +10,7 @@ import Login from './components/login';
 import ForgotPassword from './components/forgotPassword';
 import ResetPassword from './components/resetPassword';
 import Journal from './components/journal';
-import Dashboard from './components/dashboard';
+import Dashboard from './components/Dashboard';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(

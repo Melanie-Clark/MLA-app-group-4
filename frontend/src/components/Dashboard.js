@@ -15,7 +15,7 @@ import {
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises } from '../api';
-import './dashboard.css';
+import './Dashboard.css';
 
 const getGreeting = () => {
   const hour = new Date().getHours();
