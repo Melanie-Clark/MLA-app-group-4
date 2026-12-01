@@ -9,7 +9,7 @@ import Footer from './components/Footer';
 import Login from './components/login';
 import ForgotPassword from './components/ForgotPassword';
 import ResetPassword from './components/resetPassword';
-import Journal from './components/journal';
+import Journal from './components/Journal';
 import Dashboard from './components/Dashboard';
 
 function App() {
