@@ -44,6 +44,10 @@ test('submits the selected activity using the existing activity type and duratio
     duration: 75,
   });
   expect(submittedActivity.date).toBeInstanceOf(Date);
+
+  expect(await screen.findByText('Activity saved successfully! Well done!')).toBeInTheDocument();
+  expect(screen.getByText(/Your Gym workout has been added to your journal/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'View in journal' })).toHaveAttribute('href', '/journal');
 });
 
 test('opens a custom activity field and submits the entered activity type', async () => {
@@ -67,4 +71,5 @@ test('opens a custom activity field and submits the entered activity type', asyn
     exerciseType: 'Yoga',
     duration: 30,
   });
+  expect(await screen.findByText(/Your Yoga workout has been added to your journal/)).toBeInTheDocument();
 });
