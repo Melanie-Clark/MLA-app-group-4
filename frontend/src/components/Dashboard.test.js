@@ -1,11 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { getActivityBreakdown, getRecentExercises } from '../api';
+import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
 import Dashboard from './Dashboard';
 
 jest.mock('../api', () => ({
   getActivityBreakdown: jest.fn(),
   getRecentExercises: jest.fn(),
+  getWeeklyExercises: jest.fn(),
 }));
 
 beforeEach(() => {
@@ -45,6 +46,7 @@ test('shows the signed-in user recent activities and activity breakdown', async 
       },
     ],
   });
+  getWeeklyExercises.mockResolvedValue({ data: [] });
   getActivityBreakdown.mockResolvedValue({
     data: [
       { _id: 'Gym', count: 2 },
@@ -78,4 +80,70 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   expect(screen.getAllByText('25%')).toHaveLength(2);
   expect(getRecentExercises).toHaveBeenCalledWith('Ada');
   expect(getActivityBreakdown).toHaveBeenCalledWith('Ada');
+});
+
+test('populates summary cards using only activities from the current week', async () => {
+  const today = new Date();
+  const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay());
+  const nextWeekStart = new Date(weekStart);
+  nextWeekStart.setDate(nextWeekStart.getDate() + 7);
+  const weeklyActivities = Array.from({ length: today.getDay() + 1 }, (_, index) => {
+    const date = new Date(weekStart);
+    date.setDate(date.getDate() + index);
+    return { date: date.toISOString(), duration: 10 };
+  });
+  const previousWeekDate = new Date(weekStart);
+  previousWeekDate.setDate(previousWeekDate.getDate() - 1);
+  getWeeklyExercises.mockResolvedValue({
+    data: [...weeklyActivities, { date: previousWeekDate.toISOString(), duration: 120 }],
+  });
+  getRecentExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({ data: [] });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  expect(await screen.findByText(`${(today.getDay() + 1) * 10} mins`)).toBeInTheDocument();
+  expect(screen.getByText(`${today.getDay() + 1} days`)).toBeInTheDocument();
+  expect(screen.getByText(String(today.getDay() + 1))).toBeInTheDocument();
+  expect(getWeeklyExercises).toHaveBeenCalledWith(
+    'Ada',
+    weekStart.toISOString(),
+    nextWeekStart.toISOString()
+  );
+});
+
+test('formats weekly activity time above two hours as hours and minutes', async () => {
+  getWeeklyExercises.mockResolvedValue({
+    data: [{ date: new Date().toISOString(), duration: 181 }],
+  });
+  getRecentExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({ data: [] });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  expect(await screen.findByText('3 hours 1 min')).toBeInTheDocument();
+});
+
+test('formats exactly 60 minutes as one hour', async () => {
+  getWeeklyExercises.mockResolvedValue({
+    data: [{ date: new Date().toISOString(), duration: 60 }],
+  });
+  getRecentExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({ data: [] });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  expect(await screen.findByText('1 hour')).toBeInTheDocument();
 });
