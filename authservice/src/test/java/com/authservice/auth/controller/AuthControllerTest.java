@@ -17,7 +17,7 @@ import java.util.Map;
 import static org.mockito.Mockito.verify;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AuthControllerTest {
@@ -145,5 +145,131 @@ class AuthControllerTest {
         assertEquals("User registered successfully!", response.getBody());
         assertEquals("hashed-password", signupRequest.getPassword());
         verify(userRepository).save(signupRequest);
+    }
+
+    @Test
+    @DisplayName("signup returns 400 when username is shorter than 3 characters")
+    void signupFailsWithUsernameTooShort() {
+        // Arrange
+        User signupRequest = new User();
+        signupRequest.setUsername("ab");
+        signupRequest.setEmail("newuser@example.com");
+        signupRequest.setPassword("newPassword12345");
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals("Username is required", response.getBody());
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("signup returns 400 when username is longer than 30 characters")
+    void signupFailsWithUsernameTooLong() {
+        // Arrange
+        User signupRequest = new User();
+        signupRequest.setUsername("abcdefghijabcdefghijabcdefghijk");
+        signupRequest.setEmail("newuser@example.com");
+        signupRequest.setPassword("newPassword12345");
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals("Username must be between 3 and 30 characters", response.getBody());
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("signup returns 400 when username is missing")
+    void signupFailsWithUsernameMissing() {
+        // Arrange
+        User signupRequest = new User();
+        signupRequest.setUsername(null);
+        signupRequest.setEmail("newuser@example.com");
+        signupRequest.setPassword("newPassword12345");
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals("Username cannot be empty", response.getBody());
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("signup returns 200 when username is exactly 3 characters")
+    void signupSucceedsWithShortestAllowedUsername() {
+        // Arrange
+        User signupRequest = new User();
+        signupRequest.setUsername("abc");
+        signupRequest.setEmail("newuser@example.com");
+        signupRequest.setPassword("newPassword12345");
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("User registered successfully!", response.getBody());
+        verify(userRepository).save(signupRequest);
+    }
+
+    @Test
+    @DisplayName("signup returns 200 when username is exactly 30 characters")
+    void signupSucceedsWithLongestAllowedUsername() {
+        // Arrange
+        User signupRequest = new User();
+        signupRequest.setUsername("abcdefghijabcdefghijabcdefghij");
+        signupRequest.setEmail("newuser@example.com");
+        signupRequest.setPassword("newPassword12345");
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        assertEquals("User registered successfully!", response.getBody());
+        verify(userRepository).save(signupRequest);
+    }
+
+    @Test
+    @DisplayName("signup returns 400 when password is shorter than 16 characters")
+    void signupFailsWithPasswordTooShort() {
+        // Arrange
+        User signupRequest = new User();
+        signupRequest.setUsername("newuser");
+        signupRequest.setEmail("newuser@example.com");
+        signupRequest.setPassword("abcdefghijabcde"); // 15 characters
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals("Password must be between 16 and 64 characters", response.getBody());
+        verify(userRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("signup returns 400 when password is longer than 64 characters")
+    void signupFailsWithPasswordTooLong() {
+        // Arrange
+        User signupRequest = new User();
+        signupRequest.setUsername("newuser");
+        signupRequest.setEmail("newuser@example.com");
+        signupRequest.setPassword("abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcde"); // 65 characters
+
+        // Act
+        ResponseEntity<?> response = authController.registerUser(signupRequest);
+
+        // Assert
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals("Password must be between 16 and 64 characters", response.getBody());
+        verify(userRepository, never()).save(any());
     }
 }
