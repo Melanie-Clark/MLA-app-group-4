@@ -161,7 +161,7 @@ class AuthControllerTest {
 
         // Assert
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        assertEquals("Username is required", response.getBody());
+        assertEquals("Username must be between 3 and 30 characters", response.getBody());
         verify(userRepository, never()).save(any());
     }
 
@@ -197,7 +197,7 @@ class AuthControllerTest {
 
         // Assert
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        assertEquals("Username cannot be empty", response.getBody());
+        assertEquals("Username is required", response.getBody());
         verify(userRepository, never()).save(any());
     }
 
