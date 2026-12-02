@@ -21,6 +21,30 @@ router.get('/', async (req, res) => {
     }
   });
 
+router.get('/weekly', async (req, res) => {
+  const username = typeof req.query.username === 'string'
+    ? req.query.username.trim()
+    : '';
+  const start = typeof req.query.start === 'string' ? new Date(req.query.start) : null;
+  const end = typeof req.query.end === 'string' ? new Date(req.query.end) : null;
+
+  if (!username || !start || !end || !Number.isFinite(start.getTime())
+    || !Number.isFinite(end.getTime()) || end <= start) {
+    res.status(400).json({ error: 'Username and a valid date range are required.' });
+    return;
+  }
+
+  try {
+    const exercises = await Exercise.find({
+      username,
+      date: { $gte: start, $lt: end },
+    });
+    res.json(exercises.map(({ date, duration }) => ({ date, duration })));
+  } catch (error) {
+    res.status(400).json({ error: 'Error: ' + error.message });
+  }
+});
+
 router.get('/breakdown', async (req, res) => {
   const username = typeof req.query.username === 'string'
     ? req.query.username.trim()

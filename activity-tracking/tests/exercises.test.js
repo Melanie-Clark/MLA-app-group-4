@@ -48,6 +48,32 @@ describe('GET /exercises', () => {
     expect(limit).toHaveBeenCalledWith(3);
   });
 
+  test('returns only the requested user’s exercises within the supplied week', async () => {
+    const start = '2026-11-29T00:00:00.000Z';
+    const end = '2026-12-06T00:00:00.000Z';
+    const exercises = [
+      { date: new Date('2026-12-02T12:00:00.000Z'), duration: 45 },
+    ];
+    Exercise.find.mockResolvedValue(exercises);
+
+    const response = await request(app)
+      .get(`/exercises/weekly?username=Ada&start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual([{ date: '2026-12-02T12:00:00.000Z', duration: 45 }]);
+    expect(Exercise.find).toHaveBeenCalledWith({
+      username: 'Ada',
+      date: { $gte: new Date(start), $lt: new Date(end) },
+    });
+  });
+
+  test('requires a valid user and date range for weekly exercises', async () => {
+    const response = await request(app).get('/exercises/weekly?username=Ada&start=nope&end=also-nope');
+
+    expect(response.status).toBe(400);
+    expect(Exercise.find).not.toHaveBeenCalled();
+  });
+
   test('returns activity type counts for the requested user', async () => {
     const breakdown = [
       { _id: 'Gym', count: 2 },
