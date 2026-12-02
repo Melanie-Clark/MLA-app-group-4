@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { logActivity } from '../api';
 import {
   Alert,
@@ -10,6 +10,7 @@ import {
   Paper,
   TextField,
   Typography,
+  IconButton,
 } from '@mui/material';
 import {
   CalendarToday,
@@ -47,6 +48,7 @@ const LogActivity = ({ currentUser }) => {
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
 
+  const datePickerRef = useRef(null);
   const totalDuration = (hours * 60) + minutes;
 
   const clearFeedback = () => {
@@ -198,19 +200,36 @@ const LogActivity = ({ currentUser }) => {
                 }}
                 dateFormat="EEE dd MMM yyyy"
                 maxDate={new Date()}
+                onChangeRaw={(e) => e.preventDefault()} 
                 customInput={
                   <TextField
                     fullWidth
                     label="Date"
+                     sx={{
+                      '& .MuiInputBase-input': {
+                        cursor: 'pointer',
+                        color: '#333',
+                      },
+                    }}
                     slotProps={{
                       input: {
+                        readOnly: true,
                         endAdornment: (
                           <InputAdornment position="end">
+                            <IconButton
+                              onClick={() => datePickerRef.current?.setOpen(true)}
+                              size="small"
+                              sx={{
+                                '&:hover': { backgroundColor: '#F8BBD0' },
+                                '&:focus': { backgroundColor: '#F8BBD0' },
+                              }}
+                            >
                             <CalendarToday
                               className="log-activity-date-icon"
                               fontSize="small"
                               aria-hidden="true"
                             />
+                            </IconButton>
                           </InputAdornment>
                         ),
                       },
