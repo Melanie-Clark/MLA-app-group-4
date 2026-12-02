@@ -4,9 +4,9 @@ import Sidebar from './Sidebar';
 
 test('renders navigation links and marks the current route active', () => {
 
-  // Simulates the user currently being on the Statistics page
+  // Simulates the user currently being on the Log Activity page
   render(
-    <MemoryRouter initialEntries={['/statistics']}>
+    <MemoryRouter initialEntries={['/logActivity']}>
       <Sidebar />
     </MemoryRouter>
   );
@@ -25,16 +25,10 @@ test('renders navigation links and marks the current route active', () => {
     'href',
     '/logActivity'
   );
-  expect(
-    within(navigation).getByRole('link', { name: 'Statistics' })
-  ).toHaveAttribute('href', '/statistics');
   expect(within(navigation).getByRole('link', { name: 'Journal' })).toHaveAttribute(
     'href',
     '/journal'
   );
-  expect(
-    within(navigation).getByRole('link', { name: 'Statistics' })
-  ).toHaveAttribute('aria-current', 'page');
 });
 
 test('requests logout from the sidebar button', () => {

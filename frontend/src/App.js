@@ -4,7 +4,6 @@ import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import AppLayout from './components/AppLayout';
 import LogActivity from './components/LogActivity';
-import Statistics from './components/Statistics';
 import Footer from './components/Footer';
 import Login from './components/Login';
 import ForgotPassword from './components/ForgotPassword';
@@ -48,7 +47,6 @@ function App() {
         <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/logActivity" element={isLoggedIn ? <LogActivity currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
-        <Route path="/statistics" element={isLoggedIn ? <Statistics currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
         <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
         <Route path="/" element={<Navigate to={isLoggedIn ? '/dashboard' : '/login'} replace />} />
       </Routes>
