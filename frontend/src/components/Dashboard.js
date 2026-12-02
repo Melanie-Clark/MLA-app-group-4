@@ -16,7 +16,7 @@ import {
 } from '@mui/icons-material';
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { getActivityBreakdown, getRecentExercises } from '../api';
+import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
 import SummaryCard from './SummaryCard';
 import './Dashboard.css';
 
@@ -49,6 +49,42 @@ const formatActivityDate = (date) => {
   return {
     weekday: new Intl.DateTimeFormat('en-GB', { weekday: 'short' }).format(parsedDate),
     date: new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short' }).format(parsedDate),
+  };
+};
+
+const getCurrentWeekRange = (date = new Date()) => {
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  start.setDate(start.getDate() - start.getDay());
+  const end = new Date(start);
+  end.setDate(end.getDate() + 7);
+  return { start, end };
+};
+
+const createWeeklySummary = (exercises, date = new Date()) => {
+  const { start, end } = getCurrentWeekRange(date);
+  const currentWeekExercises = exercises.filter(({ date: exerciseDate }) => {
+    const parsedDate = new Date(exerciseDate);
+    return parsedDate >= start && parsedDate < end;
+  });
+  const activeDays = new Set(
+    currentWeekExercises.map(({ date: exerciseDate }) => new Date(exerciseDate).toDateString())
+  );
+  const today = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const streakEnd = activeDays.has(today.toDateString())
+    ? today
+    : new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+  let dayStreak = 0;
+  const streakDate = new Date(streakEnd);
+
+  while (streakDate >= start && activeDays.has(streakDate.toDateString())) {
+    dayStreak += 1;
+    streakDate.setDate(streakDate.getDate() - 1);
+  }
+
+  return {
+    workoutCount: currentWeekExercises.length,
+    totalDuration: currentWeekExercises.reduce((total, { duration }) => total + duration, 0),
+    dayStreak,
   };
 };
 
@@ -105,6 +141,9 @@ const Dashboard = ({ currentUser, children }) => {
   const [activityBreakdown, setActivityBreakdown] = useState([]);
   const [activityBreakdownError, setActivityBreakdownError] = useState('');
   const [isLoadingActivityBreakdown, setIsLoadingActivityBreakdown] = useState(false);
+  const [weeklyExercises, setWeeklyExercises] = useState([]);
+  const [weeklySummaryError, setWeeklySummaryError] = useState('');
+  const [isLoadingWeeklySummary, setIsLoadingWeeklySummary] = useState(false);
   const today = new Intl.DateTimeFormat('en-GB', {
     weekday: 'short',
     day: '2-digit',
@@ -112,6 +151,7 @@ const Dashboard = ({ currentUser, children }) => {
     year: 'numeric',
   }).format(new Date());
   const breakdown = createBreakdown(activityBreakdown);
+  const weeklySummary = createWeeklySummary(weeklyExercises);
 
   useEffect(() => {
     if (children || !currentUser) return undefined;
@@ -123,6 +163,9 @@ const Dashboard = ({ currentUser, children }) => {
     setActivityBreakdownError('');
     setActivityBreakdown([]);
     setIsLoadingActivityBreakdown(true);
+    setWeeklySummaryError('');
+    setWeeklyExercises([]);
+    setIsLoadingWeeklySummary(true);
 
     const loadRecentExercises = async () => {
       try {
@@ -163,8 +206,28 @@ const Dashboard = ({ currentUser, children }) => {
       }
     };
 
+    const loadWeeklySummary = async () => {
+      const { start, end } = getCurrentWeekRange();
+      try {
+        const response = await getWeeklyExercises(currentUser, start.toISOString(), end.toISOString());
+        if (isMounted) {
+          setWeeklyExercises(response.data);
+        }
+      } catch (error) {
+        console.error('Failed to load this week’s activity summary', error);
+        if (isMounted) {
+          setWeeklySummaryError('Unable to load this week’s summary. Please try again later.');
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoadingWeeklySummary(false);
+        }
+      }
+    };
+
     loadRecentExercises();
     loadActivityBreakdown();
+    loadWeeklySummary();
     return () => {
       isMounted = false;
     };
@@ -202,42 +265,36 @@ const Dashboard = ({ currentUser, children }) => {
               {/* Summary statistics */}
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
-                  // value={workoutWeeklyCount === null ? 0 : workoutWeeklyCount}
+                  value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : weeklySummary.workoutCount}
                   icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: 32 }} />}
                   supportingText="Workouts this week"
                 />
-                {/*
-                {workoutCountError && (
-                  // <Alert severity="error" sx={{ mt: 1 }}>{workoutCountError}</Alert>
-                  // title, value
-                )}*/} 
               </Box>
 
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
-                  // value={workoutWeeklyTime === null ? 0 : workoutWeeklyTime}
+                  value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : `${weeklySummary.totalDuration} mins`}
                   icon={<AccessTime aria-hidden="true" sx={{ fontSize: 32 }} />}
                   supportingText="Total exercise time this week"
                 />
-                {/*
-                {workoutWeeklyTimeError && (
-                  // <Alert severity="error" sx={{ mt: 1 }}>{workoutWeeklyTimeError}</Alert>
-                  // title, value
-                )}*/} 
               </Box>
 
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
-                  // value={dayStreak === null ? 0 : dayStreak}
+                  value={isLoadingWeeklySummary
+                    ? '...'
+                    : weeklySummaryError
+                      ? '—'
+                      : `${weeklySummary.dayStreak} ${weeklySummary.dayStreak === 1 ? 'day' : 'days'}`}
                   icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: 32 }} />}
                   supportingText="Day Streak"
                 />
-                {/*
-                {dayStreakError && (
-                  // <Alert severity="error" sx={{ mt: 1 }}>{dayStreakError}</Alert>
-                  // title, value
-                )}*/} 
               </Box>
+              {weeklySummaryError && (
+                <Alert severity="error" sx={{ gridColumn: '1 / -1', mt: 1 }}>
+                  {weeklySummaryError}
+                </Alert>
+              )}
               
               {/* Dashboard overview grid */}
               <Box className="dashboard-overview-grid">
