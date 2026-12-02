@@ -98,6 +98,17 @@ const createBreakdown = (activities) => {
   };
 };
 
+const formatDuration = (totalMinutes) => {
+  if (!totalMinutes || totalMinutes <= 0) return '0 hours 00 mins';
+
+  const hours = Math.floor(totalMinutes / 60);
+  const mins = totalMinutes % 60;
+  const hourLabel = hours === 1 ? 'hour' : 'hours';
+  const paddedMins = mins.toString().padStart(2, '0');
+
+  return `${hours} ${hourLabel} ${paddedMins} mins`;
+};
+
 const Dashboard = ({ currentUser, children }) => {
   const [recentExercises, setRecentExercises] = useState([]);
   const [recentExercisesError, setRecentExercisesError] = useState('');
@@ -298,7 +309,7 @@ const Dashboard = ({ currentUser, children }) => {
                               </Typography>
                             </Box>
                             <Typography className="dashboard-activity-duration" variant="body2" fontWeight={600}>
-                              {exercise.duration} mins
+                              {formatDuration(exercise.duration)}
                             </Typography>
                           </Box>
                         );
