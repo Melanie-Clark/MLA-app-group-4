@@ -88,6 +88,20 @@ const createWeeklySummary = (exercises, date = new Date()) => {
   };
 };
 
+const formatWeeklyDuration = (duration) => {
+  if (duration < 60) {
+    return `${duration} mins`;
+  }
+
+  const hours = Math.floor(duration / 60);
+  const minutes = duration % 60;
+  const formattedHours = `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+
+  return minutes
+    ? `${formattedHours} ${minutes} ${minutes === 1 ? 'min' : 'mins'}`
+    : formattedHours;
+};
+
 const createBreakdown = (activities) => {
   const counts = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
   let otherCount = 0;
@@ -273,7 +287,7 @@ const Dashboard = ({ currentUser, children }) => {
 
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
-                  value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : `${weeklySummary.totalDuration} mins`}
+                  value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : formatWeeklyDuration(weeklySummary.totalDuration)}
                   icon={<AccessTime aria-hidden="true" sx={{ fontSize: 32 }} />}
                   supportingText="Total exercise time this week"
                 />
