@@ -200,15 +200,15 @@ const Dashboard = ({ currentUser, children }) => {
                   >
                     Dashboard
                   </Typography>
+                      <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                        Here&apos;s your activity overview:
+                      </Typography>
                   </Box>
                    <Box sx={{ flex: 1, textAlign: 'center' }}>
-                  <Typography component="h1" variant="h3">
-                    {getGreeting()}, {currentUser}
-                  </Typography>
-                  <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-                    Here&apos;s your activity overview:
-                  </Typography>
-                </Box>
+                      <Typography component="h1" variant="h3">
+                        {getGreeting()}, {currentUser}
+                      </Typography>
+                  </Box>
                 <Paper className="dashboard-date" elevation={0}>
                   <Typography variant="caption" color="text.secondary">Today</Typography>
                   <Typography variant="body2" fontWeight={600}>{today}</Typography>
