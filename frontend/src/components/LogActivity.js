@@ -209,11 +209,13 @@ const LogActivity = ({ currentUser }) => {
                       '& .MuiInputBase-input': {
                         cursor: 'pointer',
                         color: '#333',
+                        caretColor: 'transparent',
                       },
                     }}
                     slotProps={{
                       input: {
                         readOnly: true,
+                        tabIndex: -1,
                         endAdornment: (
                           <InputAdornment position="end">
                             <IconButton
