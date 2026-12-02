@@ -99,14 +99,17 @@ const createBreakdown = (activities) => {
 };
 
 const formatDuration = (totalMinutes) => {
-  if (!totalMinutes || totalMinutes <= 0) return '0 hours 00 mins';
+  if (!totalMinutes || totalMinutes <= 0) return '0 mins';
 
   const hours = Math.floor(totalMinutes / 60);
   const mins = totalMinutes % 60;
-  const hourLabel = hours === 1 ? 'hour' : 'hours';
-  const paddedMins = mins.toString().padStart(2, '0');
 
-  return `${hours} ${hourLabel} ${paddedMins} mins`;
+  if (hours === 0) {
+    return `${mins} mins`;
+  }
+
+  const hourLabel = hours === 1 ? 'hour' : 'hours';
+  return `${hours} ${hourLabel} ${mins} mins`;
 };
 
 const Dashboard = ({ currentUser, children }) => {
@@ -310,7 +313,8 @@ const Dashboard = ({ currentUser, children }) => {
                                 {exercise.description || '-'}
                               </Typography>
                             </Box>
-                            <Typography className="dashboard-activity-duration" variant="body2" fontWeight={600}>
+                            <Typography className="dashboard-activity-duration" variant="body2" fontWeight={600}
+                            sx={{ fontVariant: 'tabular-nums' }}>
                               {formatDuration(exercise.duration)}
                             </Typography>
                           </Box>
