@@ -197,6 +197,8 @@ const Dashboard = ({ currentUser, children }) => {
                   >
                     Dashboard
                   </Typography>
+                  </Box>
+                   <Box sx={{ flex: 1, textAlign: 'center' }}>
                   <Typography component="h1" variant="h3">
                     {getGreeting()}, {currentUser}
                   </Typography>
