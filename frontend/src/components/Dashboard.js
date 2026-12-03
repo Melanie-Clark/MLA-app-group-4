@@ -190,7 +190,7 @@ const Dashboard = ({ currentUser, children }) => {
         <Box className="dashboard-content">
           {children || (
             <>
-              <Box className="dashboard-welcome">
+              <Box className="dashboard-welcome" sx={{ alignItems: 'stretch' }}>
                 <Box>
                   <Typography
                     component="h1"
@@ -204,12 +204,22 @@ const Dashboard = ({ currentUser, children }) => {
                         Here&apos;s your activity overview:
                       </Typography>
                   </Box>
-                   <Box sx={{ flex: 1, textAlign: 'center' }}>
+                    <Box 
+                      sx={{ 
+                        flex: 1, 
+                        display: 'flex', 
+                        flexDirection: 'column', 
+                        justifyContent: 'center', 
+                        alignItems: 'center', 
+                        textAlign: 'center',
+                        height: '100%'
+                      }}
+                      >
                       <Typography component="h1" variant="h3">
                         {getGreeting()}, {currentUser}
                       </Typography>
                   </Box>
-                <Paper className="dashboard-date" elevation={0}>
+                <Paper className="dashboard-date" elevation={0} sx={{alignSelf: 'flex-start'}}>
                   <Typography variant="caption" color="text.secondary">Today</Typography>
                   <Typography variant="body2" fontWeight={600}>{today}</Typography>
                 </Paper>
