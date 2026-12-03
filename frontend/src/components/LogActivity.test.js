@@ -59,7 +59,7 @@ test('opens a custom activity field and submits the entered activity type', asyn
     </MemoryRouter>
   );
 
-  fireEvent.click(screen.getByRole('button', { name: 'Other Custom' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Other' }));
   const customActivityField = await screen.findByLabelText('Custom activity type');
   fireEvent.change(customActivityField, { target: { value: 'Yoga' } });
   chooseDuration('Duration (minutes)', 30, 59);
