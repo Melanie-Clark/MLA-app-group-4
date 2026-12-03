@@ -209,4 +209,8 @@
 | 17/11/26 | Team meeting  | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
 | 24/11/26 | Team meeting and minutes | 30 |  Aysha, Mel, Roksana | Y | |
 | 30/11/26 | Meeting with Mel, reviewing and merging 2 tickets  | 30mins |   Mel, Roksana | Y | |
+| 1/12/26 | Team Meeting, reviewing tickets discussing final week  | 30mins |   Mel, Roksana, MaryAnn, Lolu | Y | |
+| 2/12/26 | Coding - updating dashboard page adding summary stats to dashboard cards  | 30mins |   Roksana | Y | |
+| 3/12/26 | lightning talk prep and coding - centering and adding journal placeholder page  | 60mins |   Roksana | Y | |
+
 
