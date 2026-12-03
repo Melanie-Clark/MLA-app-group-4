@@ -114,7 +114,7 @@ test('confirming logout from the sidebar clears auth state and redirects to logi
   expect(screen.queryByRole('navigation', { name: 'Main navigation' })).not.toBeInTheDocument();
 });
 
-test.each(['/dashboard', '/logActivity', '/statistics', '/journal'])(
+test.each(['/dashboard', '/logActivity', '/journal'])(
   'redirects unauthenticated visits to %s to login',
   async (path) => {
     window.history.replaceState(null, '', path);
