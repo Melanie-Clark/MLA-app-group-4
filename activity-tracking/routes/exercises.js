@@ -57,7 +57,7 @@ router.get('/breakdown', async (req, res) => {
   try {
     const breakdown = await Exercise.aggregate([
       { $match: { username } },
-      { $group: { _id: '$exerciseType', count: { $sum: 1 } } },
+      { $group: { _id: '$exerciseType', count: { $sum: 1 }, duration: { $sum: '$duration' } } },
     ]);
     res.json(breakdown);
   } catch (error) {

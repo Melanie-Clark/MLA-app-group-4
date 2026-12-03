@@ -4,6 +4,9 @@ import {
   Button,
   Paper,
   Typography,
+  Tooltip,
+  ToggleButton,
+  ToggleButtonGroup,
 } from '@mui/material';
 import {
   DirectionsRun,
@@ -14,6 +17,7 @@ import {
   AccessTime,
   LocalFireDepartment,
 } from '@mui/icons-material';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
@@ -104,18 +108,23 @@ const formatWeeklyDuration = (duration) => {
 
 const createBreakdown = (activities) => {
   const counts = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
+  const durations = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
   let otherCount = 0;
+  let otherDuration = 0;
 
-  activities.forEach(({ _id, count }) => {
+  activities.forEach(({ _id, count, duration }) => {
     if (counts.has(_id)) {
       counts.set(_id, count);
+      durations.set(_id, (durations.get(_id) || 0) + (duration || 0));
     } else {
       otherCount += count;
+      otherDuration += duration;
     }
   });
 
   if (otherCount > 0) {
     counts.set('Other', otherCount);
+    durations.set('Other', otherDuration);
   }
 
   const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
@@ -126,10 +135,12 @@ const createBreakdown = (activities) => {
   let cumulativePercentage = 0;
   const segments = types.map((type) => {
     const count = counts.get(type.value) || 0;
+    const duration = durations.get(type.value) || 0;
     const percentage = total ? (count / total) * 100 : 0;
     const segment = {
       ...type,
-      count,
+      total:count,
+      duration: duration,
       percentage: Math.round(percentage),
       start: cumulativePercentage,
       end: cumulativePercentage + percentage,
@@ -158,6 +169,7 @@ const Dashboard = ({ currentUser, children }) => {
   const [weeklyExercises, setWeeklyExercises] = useState([]);
   const [weeklySummaryError, setWeeklySummaryError] = useState('');
   const [isLoadingWeeklySummary, setIsLoadingWeeklySummary] = useState(false);
+  const [chartView, setChartView] = useState('sessions');
   const today = new Intl.DateTimeFormat('en-GB', {
     weekday: 'short',
     day: '2-digit',
@@ -380,16 +392,61 @@ const Dashboard = ({ currentUser, children }) => {
 
                 {/* Activity breakdown section */}
                 <Paper className="dashboard-activity-breakdown" elevation={0}>
-                  <Typography component="h2" variant="h6" className="dashboard-recent-title">
-                    Activity breakdown
-                  </Typography>
-                  <Typography
-                    component="p"
-                    variant="body2"
-                    color="text.secondary"
-                  >
-                    % of activity sessions by exercise type
-                  </Typography>
+                  
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
+                    <Box>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <Typography component="h2" variant="h6" className="dashboard-recent-title">
+                          Activities recorded by type
+                        </Typography>
+                        <Tooltip title="Data reflects all activities logged to your account (All Time)" arrow>
+                          <InfoOutlinedIcon color="action" fontSize="small" sx={{ cursor: 'pointer' }} />
+                        </Tooltip>
+                      </Box>
+                      <Typography component="p" variant="body2" color="text.secondary">
+                        {chartView === 'sessions' ? 'Activity sessions by type' : 'Activity time by type'}
+                      </Typography>
+                    </Box>
+
+                    <ToggleButtonGroup
+                  value={chartView}
+                  exclusive
+                  onChange={(e, newView) => {
+                    if (newView !== null) setChartView(newView);
+                  }}
+                  size="small"
+                  sx={{
+                    backgroundColor: '#f5f5f5',
+                    borderRadius: '24px',
+                    padding: '2px',
+                    border: '1px solid #e0e0e0',
+                    display: 'flex',
+                    '& .MuiToggleButton-root': {
+                      textTransform: 'none',
+                      px: 3,
+                      py: 0.5,
+                      border: 'none',
+                      borderRadius: '24px !important',
+                      color: 'text.secondary',
+                      fontWeight: 500,
+                      '&:hover': {
+                        backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                      },
+                    },
+                    '& .MuiToggleButton-root.Mui-selected': {
+                      backgroundColor: '#0066ff',
+                      color: 'white',
+                      '&:hover': {
+                        backgroundColor: '#005ce6',
+                      },
+                    },
+                  }}
+                >
+                  <ToggleButton value="sessions">Sessions</ToggleButton>
+                  <ToggleButton value="time">Time</ToggleButton>
+                </ToggleButtonGroup>
+                </Box>
+
                   {activityBreakdownError && (
                     <Alert severity="error" sx={{ mt: 2 }}>{activityBreakdownError}</Alert>
                   )}
@@ -398,32 +455,96 @@ const Dashboard = ({ currentUser, children }) => {
                       Loading activity breakdown...
                     </Typography>
                   )}
+                  
                   {!activityBreakdownError && !isLoadingActivityBreakdown && (
-                    <Box className="dashboard-breakdown-content">
+                    <Box className="dashboard-breakdown-content" sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: 'center', gap: 6, mt: 2, px: { md: 2 } }}>
                       <Box
                         className="dashboard-breakdown-chart"
                         role="img"
                         aria-label="Activity breakdown chart"
-                        sx={{ background: breakdown.gradient }}
+                        sx={{ 
+                          background: breakdown.gradient, 
+                          flexShrink: 0,
+                          position: 'relative',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }}
                       >
-                        <Box className="dashboard-breakdown-chart-hole" />
+                        <Box 
+                          className="dashboard-breakdown-chart-hole"
+                          sx={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            backgroundColor: 'white'
+                          }}
+                        >
+                        <Typography variant="h4" fontWeight={700} sx={{ lineHeight: 1, fontSize: { xs: '1.5rem', sm: '2rem' } }}>
+                            {chartView === 'sessions' 
+                              ? breakdown.segments.reduce((acc, curr) => acc + (curr.total || 0), 0)
+                              : formatWeeklyDuration(breakdown.segments.reduce((acc, curr) => acc + (curr.duration || 0), 0)).replace(' hours ', 'h ').replace(' hour ', 'h ').replace(' mins', 'm')
+                            }
+                          </Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5 }}>
+                            {chartView === 'sessions' ? 'Sessions' : 'Total Time'}
+                          </Typography>
+                        </Box>
                       </Box>
-                      {/* Activity breakdown legend */}
-                      <Box component="ul" className="dashboard-breakdown-legend">
+                      <Box sx={{ flex: 1, width: '100%', pl: { md: 4 } }}>
+                        <Box sx={{ mb: 2 }}>
+                          <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                            Activity Types
+                          </Typography>
+                        </Box>
                         {breakdown.segments.map((segment) => (
-                          <Box
-                            component="li"
-                            key={segment.value}
-                            className="dashboard-breakdown-legend-item"
+                          <Box 
+                            key={segment.value} 
+                            sx={{ 
+                              display: 'flex', 
+                              alignItems: 'center', 
+                              justifyContent: 'space-between', 
+                              mb: 2.5,
+                              width: '100%',
+                              maxWidth: '600px' 
+                            }}
                           >
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1 }}>
                             <Box
-                              className="dashboard-breakdown-legend-dot"
-                              sx={{ backgroundColor: segment.color }}
+                              sx={{
+                                width: 12,
+                                height: 12,
+                                borderRadius: '50%',
+                                backgroundColor: segment.color,
+                                flexShrink: 0
+                              }}
                             />
-                            <Typography variant="caption">{segment.label}</Typography>
-                            <Typography variant="caption" fontWeight={600}>
-                              {segment.percentage}%
+                            <Typography variant="body2" fontWeight={500} color="text.primary">
+                              {segment.label}
                             </Typography>
+                          </Box>
+                            <Box sx={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                              <Typography 
+                                variant="body2" 
+                                color="text.secondary" 
+                                sx={{ width: '40px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
+                              >
+                                {segment.percentage}%
+                              </Typography>
+
+                              <Typography 
+                                variant="body2" 
+                                fontWeight={600} 
+                                color="text.primary" 
+                                sx={{ minWidth: '90px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
+                              >
+                                {chartView === 'sessions' 
+                                  ? (segment.total !== undefined ? segment.total : 0) 
+                                  : formatWeeklyDuration(segment.duration || 0)
+                                }
+                              </Typography>
+                            </Box>
                           </Box>
                         ))}
                       </Box>
