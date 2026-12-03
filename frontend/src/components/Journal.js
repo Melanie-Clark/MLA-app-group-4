@@ -1,33 +1,43 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import { getWeeklyStats } from '../api';
 import { Button } from 'react-bootstrap';
 import moment from 'moment';
 import './Journal.css';
 
-const Journal = ({ currentUser }) => {
+const Journal = ({ currentUser, onLogout }) => {
   const [startDate, setStartDate] = useState(moment().startOf('week').toDate());
   const [endDate, setEndDate] = useState(moment().endOf('week').toDate());
   const [exercises, setExercises] = useState([]);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     const fetchExercises = async () => {
       try {
-        const url = `http://localhost:5050/stats/weekly/?user=${currentUser}&start=${moment(startDate).format('YYYY-MM-DD')}&end=${moment(endDate).format('YYYY-MM-DD')}`;
-        const response = await axios.get(url);
-        console.log('API Response:', response.data);
+        const response = await getWeeklyStats(
+          moment(startDate).format('YYYY-MM-DD'),
+          moment(endDate).format('YYYY-MM-DD')
+        );
+        setError('');
         if (response.data.stats && Array.isArray(response.data.stats)) {
           setExercises(response.data.stats);
         } else {
           console.error('Unexpected response structure:', response.data);
           setExercises([]);
         }
-      } catch (error) {
-        console.error('Failed to fetch exercises', error);
+      } catch (err) {
+        setExercises([]);
+        if (err.response?.status === 401) {
+          // No token (session from before tokens existed), or it is invalid/expired - log in again
+          onLogout?.();
+        } else {
+          console.error('Failed to fetch exercises', err);
+          setError('Unable to load your journal right now.');
+        }
       }
     };
 
     fetchExercises();
-  }, [currentUser, startDate, endDate]);
+  }, [currentUser, startDate, endDate, onLogout]);
 
   const goToPreviousWeek = () => {
     setStartDate(moment(startDate).subtract(1, 'weeks').startOf('week').toDate());
@@ -49,7 +59,9 @@ const Journal = ({ currentUser }) => {
         <Button className="button-small" onClick={goToNextWeek}>Next &rarr;</Button>
         </div>
       <ul>
-        {exercises && exercises.length > 0 ? (
+        {error ? (
+          <li role="alert">{error}</li>
+        ) : exercises && exercises.length > 0 ? (
           exercises.map((exercise, index) => (
             <li key={index} className="exercise-journal-data">
               {exercise.exerciseType} - {exercise.totalDuration} minutes

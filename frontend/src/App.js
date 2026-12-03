@@ -47,7 +47,7 @@ function App() {
         <Route path="/forgot-password" element={isLoggedIn ? <Navigate to="/" /> : <ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/logActivity" element={isLoggedIn ? <LogActivity currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
-        <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} /> : <Navigate to="/login" />} />
+        <Route path="/journal" element={isLoggedIn ? <Journal currentUser={currentUser} onLogout={handleLogout} /> : <Navigate to="/login" />} />
         <Route path="/" element={<Navigate to={isLoggedIn ? '/dashboard' : '/login'} replace />} />
       </Routes>
     </div>
