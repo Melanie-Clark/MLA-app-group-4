@@ -175,9 +175,11 @@
 | | | | | | |
 
 ### 👤 Individual 2: [Ana]
-| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| Date     | Specific Activity / Task Completed                                              | Time Spent | Team Members Involved                    | Completed? (Y/N) | Notes / Next Steps |
+|:---------|:--------------------------------------------------------------------------------|:-----------|:-----------------------------------------|:-----------------| :--- |
+| 17/11/26 | Team meeting and minutes                                                        | 45 min     | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y                | |
+| 29/11/26 | ANALYTICS-004 — Secure analytics endpoints and enforce user-level authorisation | 3 hours    | Myself                                   | Y                |  |
+| 30/11/26 | PR reviews and testing functionality                                            | 1 hour     | Myself                                   | Y                | |
 
 ### 👤 Individual 3: [Aysha]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
