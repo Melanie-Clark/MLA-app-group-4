@@ -9,7 +9,7 @@ import {
   DirectionsRun,
   DirectionsBike,
   FitnessCenter,
-  MoreHoriz,
+  Grain,
   Pool,
   AccessTime,
   LocalFireDepartment,
@@ -41,7 +41,7 @@ const getActivityIcon = (exerciseType) => {
     Cycling: { Icon: DirectionsBike, color: '#00a878' },
     Swimming: { Icon: Pool, color: '#ff9800' },
   };
-  return activities[exerciseType] || { Icon: MoreHoriz, color: '#757575' };
+  return activities[exerciseType] || { Icon: Grain, color: '#757575' };
 };
 
 const formatActivityDate = (date) => {

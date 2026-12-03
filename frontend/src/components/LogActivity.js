@@ -17,7 +17,7 @@ import {
   DirectionsBike,
   Pool,
   FitnessCenter,
-  MoreHoriz,
+  Grain,
 } from '@mui/icons-material';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -28,7 +28,7 @@ const activities = [
   { value: 'Running', label: 'Running', Icon: DirectionsRun, color: '#4285f4' },
   { value: 'Cycling', label: 'Cycling', Icon: DirectionsBike, color: '#00a878' },
   { value: 'Swimming', label: 'Swimming', Icon: Pool, color: '#ff9800' },
-  { value: 'Other', label: 'Other', Icon: MoreHoriz, color: '#757575' },
+  { value: 'Other', label: 'Other', Icon: Grain, color: '#757575' },
 ];
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
