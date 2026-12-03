@@ -24,7 +24,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import './LogActivity.css';
 
 const activities = [
-  { value: 'Gym', label: 'Strength', detail: 'Weightlifting', Icon: FitnessCenter, color: '#e9459b' },
+  { value: 'Gym', label: 'Gym', detail: 'Weightlifting', Icon: FitnessCenter, color: '#e9459b' },
   { value: 'Running', label: 'Running', detail: 'Outdoor', Icon: DirectionsRun, color: '#4285f4' },
   { value: 'Cycling', label: 'Cycling', detail: 'Road bike', Icon: DirectionsBike, color: '#00a878' },
   { value: 'Swimming', label: 'Swimming', detail: 'Laps', Icon: Pool, color: '#ff9800' },

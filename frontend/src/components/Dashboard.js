@@ -28,9 +28,9 @@ const getGreeting = () => {
 };
 
 const activityBreakdownTypes = [
-  { value: 'Gym', label: 'Strength', color: '#e9459b' },
+  { value: 'Gym', label: 'Gym', color: '#e9459b' },
   { value: 'Running', label: 'Running', color: '#4285f4' },
-  { value: 'Cycling', label: 'Cycle', color: '#00a878' },
+  { value: 'Cycling', label: 'Cycling', color: '#00a878' },
   { value: 'Swimming', label: 'Swimming', color: '#ff9800' },
 ];
 
