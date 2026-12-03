@@ -212,5 +212,7 @@
 | 1/12/26 | Team Meeting, reviewing tickets discussing final week  | 30mins |   Mel, Roksana, MaryAnn, Lolu | Y | |
 | 2/12/26 | Coding - updating dashboard page adding summary stats to dashboard cards  | 30mins |   Roksana | Y | |
 | 3/12/26 | lightning talk prep and coding - centering and adding journal placeholder page  | 60mins |   Roksana | Y | |
+| 3/12/26 | Team meeting and fix CICD pipelines  | 60mins |   Roksana (Meeting: Mel & Maryann) | Y | |
+
 
 
