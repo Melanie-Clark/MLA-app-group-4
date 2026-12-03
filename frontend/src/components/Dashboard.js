@@ -12,7 +12,7 @@ import {
   DirectionsRun,
   DirectionsBike,
   FitnessCenter,
-  MoreHoriz,
+  Grain,
   Pool,
   AccessTime,
   LocalFireDepartment,
@@ -32,9 +32,9 @@ const getGreeting = () => {
 };
 
 const activityBreakdownTypes = [
-  { value: 'Gym', label: 'Strength', color: '#e9459b' },
+  { value: 'Gym', label: 'Gym', color: '#e9459b' },
   { value: 'Running', label: 'Running', color: '#4285f4' },
-  { value: 'Cycling', label: 'Cycle', color: '#00a878' },
+  { value: 'Cycling', label: 'Cycling', color: '#00a878' },
   { value: 'Swimming', label: 'Swimming', color: '#ff9800' },
 ];
 
@@ -45,7 +45,7 @@ const getActivityIcon = (exerciseType) => {
     Cycling: { Icon: DirectionsBike, color: '#00a878' },
     Swimming: { Icon: Pool, color: '#ff9800' },
   };
-  return activities[exerciseType] || { Icon: MoreHoriz, color: '#757575' };
+  return activities[exerciseType] || { Icon: Grain, color: '#757575' };
 };
 
 const formatActivityDate = (date) => {

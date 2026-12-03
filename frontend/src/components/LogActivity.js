@@ -18,18 +18,18 @@ import {
   DirectionsBike,
   Pool,
   FitnessCenter,
-  MoreHoriz,
+  Grain,
 } from '@mui/icons-material';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import './LogActivity.css';
 
 const activities = [
-  { value: 'Gym', label: 'Strength', detail: 'Weightlifting', Icon: FitnessCenter, color: '#e9459b' },
-  { value: 'Running', label: 'Running', detail: 'Outdoor', Icon: DirectionsRun, color: '#4285f4' },
-  { value: 'Cycling', label: 'Cycling', detail: 'Road bike', Icon: DirectionsBike, color: '#00a878' },
-  { value: 'Swimming', label: 'Swimming', detail: 'Laps', Icon: Pool, color: '#ff9800' },
-  { value: 'Other', label: 'Other', detail: 'Custom', Icon: MoreHoriz, color: '#757575' },
+  { value: 'Gym', label: 'Gym', Icon: FitnessCenter, color: '#e9459b' },
+  { value: 'Running', label: 'Running', Icon: DirectionsRun, color: '#4285f4' },
+  { value: 'Cycling', label: 'Cycling', Icon: DirectionsBike, color: '#00a878' },
+  { value: 'Swimming', label: 'Swimming', Icon: Pool, color: '#ff9800' },
+  { value: 'Other', label: 'Other', Icon: Grain, color: '#757575' },
 ];
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
@@ -153,23 +153,20 @@ const LogActivity = ({ currentUser }) => {
           </Typography>
 
           <Box className="log-activity-activities" role="group" aria-label="Select activity">
-            {activities.map(({ value, label, detail, Icon, color }) => {
+            {activities.map(({ value, label, Icon, color }) => {
               const isSelected = state.exerciseType === value;
               return (
                 <Button
                   key={value}
                   type="button"
                   aria-pressed={isSelected}
-                  aria-label={`${label} ${detail}`}
+                  aria-label={`${label}`}
                   onClick={() => selectExerciseType(value)}
                   className={`log-activity${isSelected ? ' selected' : ''}`}
                   sx={{ '--activity-color': color }}
                 >
                   <Icon className="log-activity-icon" />
                   <Typography component="span" fontWeight={600}>{label}</Typography>
-                  <Typography component="span" variant="body2" color="text.secondary">
-                    {detail}
-                  </Typography>
                 </Button>
               );
             })}

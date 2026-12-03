@@ -27,7 +27,7 @@ test('submits the selected activity using the existing activity type and duratio
   expect(container.querySelector('.log-activity-date-icon')).toBeInTheDocument();
   expect(screen.getByLabelText('Date')).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Strength Weightlifting' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Gym' }));
   fireEvent.change(screen.getByLabelText('Description'), {
     target: { value: 'Lower body session' },
   });
@@ -59,7 +59,7 @@ test('opens a custom activity field and submits the entered activity type', asyn
     </MemoryRouter>
   );
 
-  fireEvent.click(screen.getByRole('button', { name: 'Other Custom' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Other' }));
   const customActivityField = await screen.findByLabelText('Custom activity type');
   fireEvent.change(customActivityField, { target: { value: 'Yoga' } });
   chooseDuration('Duration (minutes)', 30, 59);
