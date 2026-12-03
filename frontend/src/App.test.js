@@ -47,6 +47,7 @@ jest.mock('./api', () => ({
   logActivity: jest.fn(),
   getRecentExercises: jest.fn(() => new Promise(() => {})),
   getActivityBreakdown: jest.fn(() => new Promise(() => {})),
+  getWeeklyExercises: jest.fn(() => new Promise(() => {})),
   getWeeklyStats: jest.fn(() => new Promise(() => {})),
 }));
 

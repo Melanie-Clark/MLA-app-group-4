@@ -49,9 +49,9 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   getWeeklyExercises.mockResolvedValue({ data: [] });
   getActivityBreakdown.mockResolvedValue({
     data: [
-      { _id: 'Gym', count: 2 },
-      { _id: 'Running', count: 1 },
-      { _id: 'Yoga', count: 1 },
+      { _id: 'Gym', count: 2, duration: 90 },
+      { _id: 'Running', count: 1, duration: 30 },
+      { _id: 'Yoga', count: 1, duration: 45 },
     ],
   });
 
@@ -72,9 +72,9 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   expect(screen.queryByText('Older activity')).not.toBeInTheDocument();
 
   expect(
-    await screen.findByRole('heading', { name: 'Activity breakdown' })
+    await screen.findByRole('heading', { name: 'Activities recorded by type' })
   ).toBeInTheDocument();
-  expect(screen.getByText('% of activity sessions by exercise type')).toBeInTheDocument();
+  expect(screen.getByText('Activity sessions by type')).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Activity breakdown chart' })).toBeInTheDocument();
   expect(screen.getByText('50%')).toBeInTheDocument();
   expect(screen.getAllByText('25%')).toHaveLength(2);
@@ -90,7 +90,8 @@ test('populates summary cards using only activities from the current week', asyn
   const weeklyActivities = Array.from({ length: today.getDay() + 1 }, (_, index) => {
     const date = new Date(weekStart);
     date.setDate(date.getDate() + index);
-    return { date: date.toISOString(), duration: 10 };
+    // 5 mins/day keeps the weekly total under 60 on any weekday, so it always renders as "N mins"
+    return { date: date.toISOString(), duration: 5 };
   });
   const previousWeekDate = new Date(weekStart);
   previousWeekDate.setDate(previousWeekDate.getDate() - 1);
@@ -106,8 +107,9 @@ test('populates summary cards using only activities from the current week', asyn
     </MemoryRouter>
   );
 
-  expect(await screen.findByText(`${(today.getDay() + 1) * 10} mins`)).toBeInTheDocument();
-  expect(screen.getByText(`${today.getDay() + 1} days`)).toBeInTheDocument();
+  expect(await screen.findByText(`${(today.getDay() + 1) * 5} mins`)).toBeInTheDocument();
+  const streak = today.getDay() + 1;
+  expect(screen.getByText(`${streak} ${streak === 1 ? 'day' : 'days'}`)).toBeInTheDocument();
   expect(screen.getByText(String(today.getDay() + 1))).toBeInTheDocument();
   expect(getWeeklyExercises).toHaveBeenCalledWith(
     'Ada',

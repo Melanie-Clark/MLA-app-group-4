@@ -74,10 +74,10 @@ describe('GET /exercises', () => {
     expect(Exercise.find).not.toHaveBeenCalled();
   });
 
-  test('returns activity type counts for the requested user', async () => {
+  test('returns activity type counts and total durations for the requested user', async () => {
     const breakdown = [
-      { _id: 'Gym', count: 2 },
-      { _id: 'Yoga', count: 1 },
+      { _id: 'Gym', count: 2, duration: 90 },
+      { _id: 'Yoga', count: 1, duration: 30 },
     ];
     Exercise.aggregate.mockResolvedValue(breakdown);
 
@@ -87,7 +87,7 @@ describe('GET /exercises', () => {
     expect(response.body).toEqual(breakdown);
     expect(Exercise.aggregate).toHaveBeenCalledWith([
       { $match: { username: 'Ada' } },
-      { $group: { _id: '$exerciseType', count: { $sum: 1 } } },
+      { $group: { _id: '$exerciseType', count: { $sum: 1 }, duration: { $sum: '$duration' } } },
     ]);
   });
 
