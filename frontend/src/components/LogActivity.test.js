@@ -27,7 +27,7 @@ test('submits the selected activity using the existing activity type and duratio
   expect(container.querySelector('.log-activity-date-icon')).toBeInTheDocument();
   expect(screen.getByLabelText('Date')).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Gym Weightlifting' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Gym' }));
   fireEvent.change(screen.getByLabelText('Description'), {
     target: { value: 'Lower body session' },
   });
