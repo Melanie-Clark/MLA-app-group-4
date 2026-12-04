@@ -119,7 +119,7 @@ const getDoughnutTotalFontSize = (value) => {
   return undefined;
 };
 
-const createBreakdown = (activities) => {
+const createBreakdown = (activities, chartView) => {
   const counts = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
   const durations = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
   let otherCount = 0;
@@ -140,7 +140,9 @@ const createBreakdown = (activities) => {
     durations.set('Other', otherDuration);
   }
 
-  const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
+  const totalSessions = [...counts.values()].reduce((sum, count) => sum + count, 0);
+  const totalDuration = [...durations.values()].reduce((sum, duration) => sum + duration, 0);
+  const total = chartView === 'time' ? totalDuration : totalSessions;
   const types = [
     ...activityBreakdownTypes,
     ...(otherCount > 0 ? [{ value: 'Other', label: 'Other', color: '#757575' }] : []),
@@ -149,7 +151,8 @@ const createBreakdown = (activities) => {
   const segments = types.map((type) => {
     const count = counts.get(type.value) || 0;
     const duration = durations.get(type.value) || 0;
-    const percentage = total ? (count / total) * 100 : 0;
+    const value = chartView === 'time' ? duration : count;
+    const percentage = total ? (value / total) * 100 : 0;
     const segment = {
       ...type,
       total: count,
@@ -203,7 +206,7 @@ const Dashboard = ({ currentUser, children }) => {
     month: 'short',
     year: 'numeric',
   }).format(new Date());
-  const breakdown = createBreakdown(activityBreakdown);
+  const breakdown = createBreakdown(activityBreakdown, chartView);
   const weeklySummary = createWeeklySummary(weeklyExercises);
   const breakdownTimeTotal = formatWeeklyDuration(
     breakdown.segments.reduce((total, segment) => total + (segment.duration || 0), 0)
