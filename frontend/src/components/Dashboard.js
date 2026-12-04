@@ -115,7 +115,7 @@ const getDoughnutTotalFontSize = (value) => {
 
   if (characterCount >= 11) return '0.75rem';
   if (characterCount >= 9) return '0.875rem';
-  if (characterCount >= 7) return '1rem';
+  if (characterCount >= 7) return '1.25rem';
   return undefined;
 };
 
@@ -620,9 +620,13 @@ const Dashboard = ({ currentUser, children }) => {
                           variant="h4"
                           fontWeight={700}
                           sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
                             lineHeight: 1,
                             width: '100%',
                             minWidth: 0,
+                            minHeight: '2rem',
                             textAlign: 'center',
                             whiteSpace: 'nowrap',
                             fontSize: breakdownTotalFontSize || { xs: '1.5rem', sm: '2rem' },
