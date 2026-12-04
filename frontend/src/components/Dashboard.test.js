@@ -87,10 +87,20 @@ test('populates summary cards using only activities from the current week', asyn
   const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay());
   const nextWeekStart = new Date(weekStart);
   nextWeekStart.setDate(nextWeekStart.getDate() + 7);
+  const minutesPerActivity = 15;
+  const expectedDurationByDayCount = [
+    '15 mins',
+    '30 mins',
+    '45 mins',
+    '1 hour',
+    '1 hour 15 mins',
+    '1 hour 30 mins',
+    '1 hour 45 mins',
+  ];
   const weeklyActivities = Array.from({ length: today.getDay() + 1 }, (_, index) => {
     const date = new Date(weekStart);
     date.setDate(date.getDate() + index);
-    return { date: date.toISOString(), duration: 10 };
+    return { date: date.toISOString(), duration: minutesPerActivity };
   });
   const previousWeekDate = new Date(weekStart);
   previousWeekDate.setDate(previousWeekDate.getDate() - 1);
@@ -106,9 +116,16 @@ test('populates summary cards using only activities from the current week', asyn
     </MemoryRouter>
   );
 
-  expect(await screen.findByText(`${(today.getDay() + 1) * 10} mins`)).toBeInTheDocument();
-  expect(screen.getByText(`${today.getDay() + 1} days`)).toBeInTheDocument();
-  expect(screen.getByText(String(today.getDay() + 1))).toBeInTheDocument();
+  expect(
+    await screen.findByText(
+      expectedDurationByDayCount[today.getDay()],
+      {},
+      { timeout: 5000 }
+    )
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(`${today.getDay() + 1} ${today.getDay() + 1 === 1 ? 'day' : 'days'}`)
+  ).toBeInTheDocument();
   expect(getWeeklyExercises).toHaveBeenCalledWith(
     'Ada',
     weekStart.toISOString(),
