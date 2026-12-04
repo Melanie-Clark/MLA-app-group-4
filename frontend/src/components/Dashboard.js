@@ -195,6 +195,12 @@ const Dashboard = ({ currentUser, children }) => {
   }).format(new Date());
   const breakdown = createBreakdown(activityBreakdown);
   const weeklySummary = createWeeklySummary(weeklyExercises);
+  const maxBreakdownHourDigits = Math.max(
+    1,
+    ...breakdown.segments.map(({ duration }) => (
+      String(Math.floor((duration || 0) / 60)).length
+    ))
+  );
 
   useEffect(() => {
     if (children || !currentUser) return undefined;
@@ -589,19 +595,24 @@ const Dashboard = ({ currentUser, children }) => {
                             Activity Types
                           </Typography>
                         </Box>
-                        {breakdown.segments.map((segment) => (
-                          <Box
-                            key={segment.value}
-                            sx={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'space-between',
-                              mb: 2.5,
-                              width: '100%',
-                              maxWidth: '600px'
-                            }}
-                          >
-                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1 }}>
+                        {breakdown.segments.map((segment) => {
+                          const duration = segment.duration || 0;
+                          const hours = Math.floor(duration / 60);
+                          const minutes = duration % 60;
+
+                          return (
+                            <Box
+                              key={segment.value}
+                              sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                mb: 2.5,
+                                width: '100%',
+                                maxWidth: '600px'
+                              }}
+                            >
+                              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1 }}>
                               <Box
                                 sx={{
                                   width: 12,
@@ -625,19 +636,47 @@ const Dashboard = ({ currentUser, children }) => {
                               </Typography>
 
                               <Typography
+                                component="span"
                                 variant="body2"
                                 fontWeight={600}
                                 color="text.primary"
-                                sx={{ minWidth: '90px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
+                                sx={{
+                                  minWidth: '90px',
+                                  display: chartView === 'time' ? 'grid' : 'block',
+                                  gridTemplateColumns: chartView === 'time'
+                                    ? `${maxBreakdownHourDigits}ch 1ch 0.5ch 2ch 1ch`
+                                    : undefined,
+                                  alignItems: 'baseline',
+                                  justifyContent: 'start',
+                                  textAlign: chartView === 'time' ? 'left' : 'right',
+                                  fontVariantNumeric: 'tabular-nums',
+                                  whiteSpace: 'nowrap',
+                                }}
                               >
                                 {chartView === 'sessions'
                                   ? (segment.total !== undefined ? segment.total : 0)
-                                  : formatWeeklyDuration(segment.duration || 0)
+                                  : (
+                                    <>
+                                      <Box component="span" sx={{ textAlign: 'right' }}>
+                                        {hours || ''}
+                                      </Box>
+                                      <Box component="span">
+                                        {hours ? 'h' : ''}
+                                      </Box>
+                                      <Box component="span" aria-hidden="true" />
+                                      {' '}
+                                      <Box component="span" sx={{ textAlign: 'right' }}>
+                                        {String(minutes).padStart(2, '0')}
+                                      </Box>
+                                      <Box component="span">m</Box>
+                                    </>
+                                  )
                                 }
                               </Typography>
                             </Box>
                           </Box>
-                        ))}
+                          );
+                        })}
                       </Box>
                     </Box>
                   )}
