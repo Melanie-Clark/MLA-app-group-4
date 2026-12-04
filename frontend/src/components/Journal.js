@@ -21,6 +21,7 @@ import {
   EditOutlined,
   DeleteOutlined,
 } from '@mui/icons-material';
+import { MISSING_DESCRIPTION } from '../shared/constants';
 import './Journal.css';
 
 const activities = {
@@ -223,7 +224,7 @@ const Journal = ({ currentUser }) => {
                     variant="body2"
                     color="text.secondary"
                   >
-                    {exercise.description || '-'}
+                    {exercise.description || MISSING_DESCRIPTION}
                   </Typography>
                 </Box>
 

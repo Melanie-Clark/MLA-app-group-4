@@ -22,6 +22,7 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
+import { MISSING_DESCRIPTION } from '../constants/display';
 import SummaryCard from './SummaryCard';
 import './Dashboard.css';
 
@@ -485,7 +486,7 @@ const Dashboard = ({ currentUser, children }) => {
                             <Box className="dashboard-activity-details">
                               <Typography variant="body2" fontWeight={600}>{activityName}</Typography>
                               <Typography variant="caption" color="text.secondary">
-                                {exercise.description || '-'}
+                                {exercise.description || MISSING_DESCRIPTION}
                               </Typography>
                             </Box>
                             <Typography className="dashboard-activity-duration" variant="body2" fontWeight={600}
