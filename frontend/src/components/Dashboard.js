@@ -505,10 +505,11 @@ const Dashboard = ({ currentUser, children }) => {
                             flexDirection: 'column',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            backgroundColor: 'white'
+                            backgroundColor: 'white',
+                            textAlign: 'center'
                           }}
                         >
-                        <Typography variant="h4" fontWeight={700} sx={{ lineHeight: 1, fontSize: { xs: '1.5rem', sm: '2rem' } }}>
+                        <Typography variant="h4" fontWeight={700} sx={{ lineHeight: 1, width: '100%', textAlign: 'center', fontSize: { xs: '1.5rem', sm: '2rem' } }}>
                             {chartView === 'sessions' 
                               ? breakdown.segments.reduce((acc, curr) => acc + (curr.total || 0), 0)
                               : formatWeeklyDuration(breakdown.segments.reduce((acc, curr) => acc + (curr.duration || 0), 0)).replace(' hours ', 'h ').replace(' hour ', 'h ').replace(' mins', 'm')
