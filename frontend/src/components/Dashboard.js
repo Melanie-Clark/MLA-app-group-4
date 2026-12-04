@@ -636,8 +636,18 @@ const Dashboard = ({ currentUser, children }) => {
                         </Box>
                       </Box>
                       <Box sx={{ flex: 1, width: '100%', pl: { md: 4 } }}>
-                        <Box sx={{ mb: 2 }}>
+                        <Box
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            mb: 2,
+                            width: '100%',
+                            maxWidth: '600px',
+                          }}
+                        >
                           <Typography
+                            component="span"
                             variant="caption"
                             color="text.secondary"
                             fontWeight={600}
@@ -648,6 +658,36 @@ const Dashboard = ({ currentUser, children }) => {
                           >
                             Activity Types
                           </Typography>
+                          <Box sx={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                            <Typography
+                              component="span"
+                              variant="caption"
+                              color="text.secondary"
+                              fontWeight={600}
+                              sx={{
+                                textTransform: 'uppercase',
+                                letterSpacing: 0.5,
+                                width: '40px',
+                                textAlign: 'right',
+                              }}
+                            >
+                              %
+                            </Typography>
+                            <Typography
+                              component="span"
+                              variant="caption"
+                              color="text.secondary"
+                              fontWeight={600}
+                              sx={{
+                                textTransform: 'uppercase',
+                                letterSpacing: 0.5,
+                                minWidth: '90px',
+                                textAlign: 'right',
+                              }}
+                            >
+                              {chartView === 'sessions' ? 'Sessions' : 'Time'}
+                            </Typography>
+                          </Box>
                         </Box>
                         {breakdown.segments.map((segment) => {
                           const duration = segment.duration || 0;
@@ -701,8 +741,8 @@ const Dashboard = ({ currentUser, children }) => {
                                     ? `${maxBreakdownHourDigits}ch 1ch 0.5ch 2ch 1ch`
                                     : undefined,
                                   alignItems: 'baseline',
-                                  justifyContent: 'start',
-                                  textAlign: chartView === 'time' ? 'left' : 'right',
+                                  justifyContent: chartView === 'time' ? 'end' : 'start',
+                                  textAlign: 'right',
                                   fontVariantNumeric: 'tabular-nums',
                                   whiteSpace: 'nowrap',
                                 }}
