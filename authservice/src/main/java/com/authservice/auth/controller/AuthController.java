@@ -4,6 +4,7 @@ import com.authservice.auth.model.PasswordResetToken;
 import com.authservice.auth.model.User;
 import com.authservice.auth.repository.PasswordResetTokenRepository;
 import com.authservice.auth.repository.UserRepository;
+import com.authservice.auth.security.JwtService;
 import com.authservice.auth.service.EmailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -32,6 +34,8 @@ public class AuthController {
     // Keep in sync with frontend/src/constants/validations.js
     private static final int PASSWORD_MIN_LENGTH = 16;
     private static final int PASSWORD_MAX_LENGTH = 64;
+    private static final int USERNAME_MIN_LENGTH = 3;
+    private static final int USERNAME_MAX_LENGTH = 30;
 
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
@@ -47,8 +51,16 @@ public class AuthController {
     @Autowired
     private EmailService emailService;
 
+    @Autowired
+    private JwtService jwtService;
+
     @PostMapping("/signup")
     public ResponseEntity<?> registerUser(@RequestBody User user) {
+        String usernameError = validateUsername(user.getUsername());
+        if (usernameError != null) {
+            return ResponseEntity.badRequest().body(usernameError);
+        }
+
         if (userRepository.existsByUsername(user.getUsername())) {
             return ResponseEntity.badRequest().body("User already exists - please log in");
         }
@@ -81,7 +93,12 @@ public class AuthController {
         User existingUser = userRepository.findByUsername(user.getUsername());
 
         if (existingUser != null && passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
-            return ResponseEntity.ok("User authenticated");
+            Map<String, Object> body = new HashMap<>();
+            body.put("message", "User authenticated");
+            body.put("username", existingUser.getUsername());
+            body.put("token", jwtService.generateToken(existingUser.getUsername()));
+            body.put("expiresIn", jwtService.getValiditySeconds());
+            return ResponseEntity.ok(body);
         } else {
             return ResponseEntity.status(401).body("Invalid credentials");
         }
@@ -154,6 +171,18 @@ public class AuthController {
         return latestToken != null
                 && latestToken.getCreatedAt() != null
                 && latestToken.getCreatedAt().isAfter(Instant.now().minus(RESET_EMAIL_COOLDOWN));
+    }
+
+    private String validateUsername(String username) {
+        if (username == null || username.trim().isEmpty()) {
+            return "Username is required";
+        }
+
+        if (username.length() < USERNAME_MIN_LENGTH || username.length() > USERNAME_MAX_LENGTH) {
+            return "Username must be between " + USERNAME_MIN_LENGTH + " and " + USERNAME_MAX_LENGTH + " characters";
+        }
+
+        return null;
     }
 
     private String validatePassword(String password) {

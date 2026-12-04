@@ -14,9 +14,12 @@ const api = axios.create({
     baseURL
 });
 
-export const trackExercise = payload => api.post(`/exercises/add`, payload);
+export const logActivity = payload => api.post(`/exercises/add`, payload);
 export const getRecentExercises = username => api.get('/exercises', {
     params: { username },
+});
+export const getWeeklyExercises = (username, start, end) => api.get('/exercises/weekly', {
+    params: { username, start, end },
 });
 export const getActivityBreakdown = username => api.get('/exercises/breakdown', {
     params: { username },

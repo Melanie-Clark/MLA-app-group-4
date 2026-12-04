@@ -10,8 +10,8 @@ import {
   Link,
   Alert,
 } from '@mui/material';
-import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './authLayout';
-import Signup from './signup';
+import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './AuthLayout';
+import Signup from './Signup';
 
 export default function Login({ onLogin }) {
   const navigate = useNavigate();
@@ -31,7 +31,7 @@ export default function Login({ onLogin }) {
       });
 
       if (response.status === 200) {
-        onLogin?.(username);
+        onLogin?.(response.data?.username || username, response.data?.token);
         navigate('/dashboard', { replace: true });
       } else {
         setError('Invalid credentials');
@@ -108,9 +108,13 @@ export default function Login({ onLogin }) {
             sx={{
               fontSize: '14px',
               color: '#666',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '4px'
             }}
           >
-            Don't have an account?{' '}
+            Don't have an account?
             <Link
               component="button"
               type="button"
@@ -127,9 +131,9 @@ export default function Login({ onLogin }) {
         key={signupOpen ? 'open' : 'closed'}
         open={signupOpen}
         onClose={() => setSignupOpen(false)}
-        onSignup={(registeredUsername) => {
+        onSignup={(registeredUsername, token) => {
           setSignupOpen(false);
-          onLogin?.(registeredUsername);
+          onLogin?.(registeredUsername, token);
           navigate('/dashboard', { replace: true });
         }}
       />

@@ -1,80 +1,29 @@
 .dashboard {
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
+  display: block;
   min-height: 100vh;
   background: #f4f4f5;
   color: #242424;
   text-align: left;
 }
 
-.dashboard-sidebar {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 20px 14px;
-  background: #fff;
-}
-
-.dashboard-logo {
-  display: block;
-  width: 42px;
-  height: 54px;
-  object-fit: contain;
-  margin: 0 auto 2px;
-}
-
-.dashboard-nav-link {
-  justify-content: flex-start !important;
-  min-height: 40px;
-  color: #555 !important;
-  font-size: 0.875rem !important;
-  font-weight: 400 !important;
-  padding: 8px 10px !important;
-}
-
-.dashboard-nav-link.active {
-  color: #d94391 !important;
-  background: #f9e8f1 !important;
-}
-
-.dashboard-nav-link .MuiButton-startIcon {
-  margin-right: 8px;
-}
-
 .dashboard-main {
   min-width: 0;
-}
-
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  padding: 8px 24px;
-  background: #fff;
-}
-
-.dashboard-account-button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: inherit !important;
 }
 
 .dashboard-account-button .MuiButton-endIcon {
   margin-left: 0;
 }
 
-.dashboard-avatar {
-  width: 26px !important;
-  height: 26px !important;
-  background: #da5597 !important;
-  font-size: 0.8rem !important;
+.dashboard-content {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 24px;
+  padding: 24px;
 }
 
-.dashboard-content {
-  padding: 24px;
+.dashboard-welcome,
+.dashboard-overview-grid {
+  grid-column: 1 / -1;
 }
 
 .dashboard-welcome {
@@ -84,6 +33,10 @@
   gap: 16px;
 }
 
+.dashboard .dashboard-heading {
+  font-size: 1.75rem;
+}
+
 .dashboard-date {
   min-width: 132px;
   padding: 10px 12px;
@@ -91,6 +44,12 @@
 
 .dashboard-date .MuiTypography-root {
   display: block;
+}
+
+.dashboard-summary-statistics {
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
 }
 
 .dashboard-overview-grid {
@@ -228,6 +187,10 @@
 }
 
 @media (max-width: 900px) {
+  .dashboard-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .dashboard-overview-grid {
     grid-template-columns: 1fr;
   }
@@ -256,37 +219,12 @@
 }
 
 @media (max-width: 600px) {
-  .dashboard {
+  .dashboard-content {
     grid-template-columns: 1fr;
   }
 
-  .dashboard-sidebar {
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .dashboard-logo {
-    width: 32px;
-    height: 40px;
-    margin-bottom: 0;
-  }
-
-  .dashboard-sidebar nav {
-    flex-direction: row;
-    justify-content: space-around;
-  }
-
-  .dashboard-nav-link {
-    min-width: 0 !important;
-    padding: 6px !important;
-  }
-
-  .dashboard-nav-link .MuiButton-startIcon {
-    margin: 0;
-  }
-
-  .dashboard-nav-link .MuiButton-startIcon + span {
-    display: none;
+  .dashboard {
+    grid-template-columns: 1fr;
   }
 
   .dashboard-welcome {

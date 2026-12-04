@@ -1,9 +1,19 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import axios from 'axios';
-import { MemoryRouter } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises } from './api';
 import App from './App';
-import NavbarComponent from './components/navbar';
+
+const EMPTY_ACTIVITIES_MESSAGE =
+  'No activities yet. Log your first activity to see it here.';
+
+const signInSession = (username) => {
+  sessionStorage.setItem('isLoggedIn', 'true');
+  sessionStorage.setItem('currentUser', username);
+};
+
+const expectEmptyActivities = async () => {
+  expect(await screen.findByText(EMPTY_ACTIVITIES_MESSAGE)).toBeInTheDocument();
+};
 
 beforeEach(() => {
   getRecentExercises.mockResolvedValue({ data: [] });
@@ -34,7 +44,7 @@ jest.mock('axios', () => ({
 }));
 
 jest.mock('./api', () => ({
-  trackExercise: jest.fn(),
+  logActivity: jest.fn(),
   getRecentExercises: jest.fn(() => new Promise(() => {})),
   getActivityBreakdown: jest.fn(() => new Promise(() => {})),
 }));
@@ -46,8 +56,7 @@ test('renders MLA Fitness App title', () => {
 });
 
 test('shows the signed-in user and dashboard navigation', async () => {
-  sessionStorage.setItem('isLoggedIn', 'true');
-  sessionStorage.setItem('currentUser', 'Ada');
+  signInSession('Ada');
 
   render(<App />);
 
@@ -55,20 +64,17 @@ test('shows the signed-in user and dashboard navigation', async () => {
   expect(screen.getByText('Hi, Ada')).toBeInTheDocument();
   expect(screen.getByText('Today')).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('href', '/dashboard');
-  expect(screen.getByRole('link', { name: 'Track', exact: true })).toHaveAttribute('href', '/trackExercise');
-  expect(await screen.findByText('No activities yet. Track your first activity to see it here.'))
-    .toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Dashboard', exact: true })).toHaveAttribute('href', '/dashboard');
+  expect(screen.getByRole('link', { name: 'Log Activity', exact: true })).toHaveAttribute('href', '/logActivity');
+  await expectEmptyActivities();
 });
 
 test('opens logout confirmation from the username dropdown', async () => {
-  sessionStorage.setItem('isLoggedIn', 'true');
-  sessionStorage.setItem('currentUser', 'tester');
+  signInSession('tester');
 
   render(<App />);
 
-  expect(await screen.findByText('No activities yet. Track your first activity to see it here.'))
-    .toBeInTheDocument();
+  await expectEmptyActivities();
   fireEvent.click(screen.getByRole('button', { name: 'tester account menu' }));
   fireEvent.click(screen.getByRole('menuitem', { name: 'Logout' }));
 
@@ -76,23 +82,49 @@ test('opens logout confirmation from the username dropdown', async () => {
   expect(screen.getByText('Are you sure you want to log out?')).toBeInTheDocument();
 });
 
-test('confirms logout from the application navigation', () => {
-  const onLogout = jest.fn();
+test('cancelling logout from the header preserves the session', async () => {
+  signInSession('tester');
 
-  render(
-    <MemoryRouter initialEntries={['/statistics']}>
-      <NavbarComponent onLogout={onLogout} />
-    </MemoryRouter>
-  );
+  render(<App />);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Logout' }));
-  expect(screen.getByRole('heading', { name: 'Log out?' })).toBeInTheDocument();
+  await expectEmptyActivities();
+  fireEvent.click(screen.getByRole('button', { name: 'tester account menu' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Logout' }));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }));
 
-  fireEvent.click(
-    within(screen.getByRole('dialog')).getByRole('button', { name: 'Logout' })
-  );
-  expect(onLogout).toHaveBeenCalledTimes(1);
+  expect(screen.getByText('Hi, tester')).toBeInTheDocument();
+  expect(sessionStorage.getItem('isLoggedIn')).toBe('true');
+  expect(sessionStorage.getItem('currentUser')).toBe('tester');
+  expect(window.location.pathname).toBe('/dashboard');
 });
+
+test('confirming logout from the sidebar clears auth state and redirects to login', async () => {
+  signInSession('tester');
+
+  render(<App />);
+
+  await expectEmptyActivities();
+  fireEvent.click(screen.getByRole('button', { name: 'Logout' }));
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Logout' }));
+
+  expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
+  expect(sessionStorage.getItem('isLoggedIn')).toBeNull();
+  expect(sessionStorage.getItem('currentUser')).toBeNull();
+  expect(window.location.pathname).toBe('/login');
+  expect(screen.queryByRole('navigation', { name: 'Main navigation' })).not.toBeInTheDocument();
+});
+
+test.each(['/dashboard', '/logActivity', '/journal'])(
+  'redirects unauthenticated visits to %s to login',
+  async (path) => {
+    window.history.replaceState(null, '', path);
+
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/login');
+  }
+);
 
 test('navigates to the dashboard after a successful login', async () => {
   window.history.replaceState(null, '', '/login');
@@ -111,7 +143,23 @@ test('navigates to the dashboard after a successful login', async () => {
   expect(
     await screen.findByRole('heading', { name: /tester/ })
   ).toBeInTheDocument();
-  expect(await screen.findByText('No activities yet. Track your first activity to see it here.'))
-    .toBeInTheDocument();
+  await expectEmptyActivities();
   expect(window.location.pathname).toBe('/dashboard');
+});
+
+test('stores the analytics token returned by login', async () => {
+  window.history.replaceState(null, '', '/login');
+  axios.post.mockResolvedValue({
+    status: 200,
+    data: { message: 'User authenticated', username: 'tester', token: 'jwt-token' },
+  });
+
+  render(<App />);
+
+  fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'tester' } });
+  fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+
+  expect(await screen.findByRole('heading', { name: /tester/ })).toBeInTheDocument();
+  expect(sessionStorage.getItem('authToken')).toBe('jwt-token');
 });
