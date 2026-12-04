@@ -7,6 +7,7 @@ import {
   Tooltip,
   ToggleButton,
   ToggleButtonGroup,
+  IconButton,
 } from '@mui/material';
 import {
   DirectionsRun,
@@ -322,6 +323,21 @@ const Dashboard = ({ currentUser, children }) => {
                   value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : weeklySummary.workoutCount}
                   icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
                   supportingText="Workouts this week"
+                  supportingTextAction={
+                    <Tooltip
+                      title="Workouts this week (Sunday - Saturday)"
+                      arrow
+                      placement="top"
+                    >
+                      <IconButton aria-label="Weekly workout information"
+                        sx={{
+                          p: 0,
+                          top: '-3px',
+                        }}>
+                        <InfoOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  }
                 />
               </Box>
 
@@ -330,6 +346,21 @@ const Dashboard = ({ currentUser, children }) => {
                   value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : formatWeeklyDuration(weeklySummary.totalDuration)}
                   icon={<AccessTime aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
                   supportingText="Total exercise time this week"
+                  supportingTextAction={
+                    <Tooltip
+                      title="Total exercise time this week (Sunday - Saturday)"
+                      arrow
+                      placement="top"
+                    >
+                      <IconButton aria-label="Weekly exercise time information"
+                        sx={{
+                          p: 0,
+                          top: '-3px',
+                        }}>
+                        <InfoOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  }
                 />
               </Box>
 
@@ -341,7 +372,22 @@ const Dashboard = ({ currentUser, children }) => {
                       ? '—'
                       : `${weeklySummary.dayStreak} ${weeklySummary.dayStreak === 1 ? 'day' : 'days'}`}
                   icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
-                  supportingText="Day Streak"
+                  supportingText="Day streak"
+                  supportingTextAction={
+                    <Tooltip
+                      title="Consecutive days of activity this week (Sunday - Saturday)"
+                      arrow
+                      placement="top"
+                    >
+                      <IconButton aria-label="Day streak information"
+                        sx={{
+                          p: 0,
+                          top: '-3px',
+                        }}>
+                        <InfoOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  }
                 />
               </Box>
               {weeklySummaryError && (
@@ -428,10 +474,25 @@ const Dashboard = ({ currentUser, children }) => {
                         <Typography component="h2" variant="h6" className="dashboard-recent-title">
                           Activities recorded by type
                         </Typography>
-                        <Tooltip title="Data reflects all activities logged to your account (All Time)" arrow>
-                          <InfoOutlinedIcon color="action" fontSize="small" sx={{ cursor: 'pointer' }} />
+                        <Tooltip
+                          title="All activities to date"
+                          arrow
+                          placement="top"
+                        >
+                          <IconButton
+                            aria-label="Activity breakdown information"
+                            sx={{
+                              p: 0,
+                              ml: -0.5,
+                              position: 'relative',
+                              top: '-3px',
+                            }}
+                          >
+                            <InfoOutlinedIcon fontSize="small" />
+                          </IconButton>
                         </Tooltip>
                       </Box>
+
                       <Typography component="p" variant="body2" color="text.secondary">
                         {chartView === 'sessions' ? 'Activity sessions by type' : 'Activity time by type'}
                       </Typography>
@@ -584,7 +645,7 @@ const Dashboard = ({ currentUser, children }) => {
             </>
           )}
         </Box>
-      </Box>
+      </Box >
     </Box >
   );
 };
