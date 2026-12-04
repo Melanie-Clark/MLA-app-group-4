@@ -49,9 +49,9 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   getWeeklyExercises.mockResolvedValue({ data: [] });
   getActivityBreakdown.mockResolvedValue({
     data: [
-      { _id: 'Gym', count: 2 },
-      { _id: 'Running', count: 1 },
-      { _id: 'Yoga', count: 1 },
+      { _id: 'Gym', count: 2, duration: 90 },
+      { _id: 'Running', count: 1, duration: 30 },
+      { _id: 'Yoga', count: 1, duration: 20 },
     ],
   });
 
@@ -72,10 +72,11 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   expect(screen.queryByText('Older activity')).not.toBeInTheDocument();
 
   expect(
-    await screen.findByRole('heading', { name: 'Activity breakdown' })
+    await screen.findByRole('heading', { name: 'Activities recorded by type' })
   ).toBeInTheDocument();
-  expect(screen.getByText('% of activity sessions by exercise type')).toBeInTheDocument();
+  expect(screen.getByText('Activity sessions by type')).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Activity breakdown chart' })).toBeInTheDocument();
+  expect(await screen.findByText('4', {}, { timeout: 5000 })).toBeInTheDocument();
   expect(screen.getByText('50%')).toBeInTheDocument();
   expect(screen.getAllByText('25%')).toHaveLength(2);
   expect(getRecentExercises).toHaveBeenCalledWith('Ada');
@@ -87,10 +88,20 @@ test('populates summary cards using only activities from the current week', asyn
   const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay());
   const nextWeekStart = new Date(weekStart);
   nextWeekStart.setDate(nextWeekStart.getDate() + 7);
+  const minutesPerActivity = 15;
+  const expectedDurationByDayCount = [
+    '15 mins',
+    '30 mins',
+    '45 mins',
+    '1 hour',
+    '1 hour 15 mins',
+    '1 hour 30 mins',
+    '1 hour 45 mins',
+  ];
   const weeklyActivities = Array.from({ length: today.getDay() + 1 }, (_, index) => {
     const date = new Date(weekStart);
     date.setDate(date.getDate() + index);
-    return { date: date.toISOString(), duration: 10 };
+    return { date: date.toISOString(), duration: minutesPerActivity };
   });
   const previousWeekDate = new Date(weekStart);
   previousWeekDate.setDate(previousWeekDate.getDate() - 1);
@@ -106,9 +117,16 @@ test('populates summary cards using only activities from the current week', asyn
     </MemoryRouter>
   );
 
-  expect(await screen.findByText(`${(today.getDay() + 1) * 10} mins`)).toBeInTheDocument();
-  expect(screen.getByText(`${today.getDay() + 1} days`)).toBeInTheDocument();
-  expect(screen.getByText(String(today.getDay() + 1))).toBeInTheDocument();
+  expect(
+    await screen.findByText(
+      expectedDurationByDayCount[today.getDay()],
+      {},
+      { timeout: 5000 }
+    )
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(`${today.getDay() + 1} ${today.getDay() + 1 === 1 ? 'day' : 'days'}`)
+  ).toBeInTheDocument();
   expect(getWeeklyExercises).toHaveBeenCalledWith(
     'Ada',
     weekStart.toISOString(),

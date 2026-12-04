@@ -74,10 +74,10 @@ describe('GET /exercises', () => {
     expect(Exercise.find).not.toHaveBeenCalled();
   });
 
-  test('returns activity type counts for the requested user', async () => {
+  test('returns activity type counts and durations for the requested user', async () => {
     const breakdown = [
-      { _id: 'Gym', count: 2 },
-      { _id: 'Yoga', count: 1 },
+      { _id: 'Gym', count: 2, duration: 90 },
+      { _id: 'Yoga', count: 1, duration: 30 },
     ];
     Exercise.aggregate.mockResolvedValue(breakdown);
 
@@ -87,7 +87,13 @@ describe('GET /exercises', () => {
     expect(response.body).toEqual(breakdown);
     expect(Exercise.aggregate).toHaveBeenCalledWith([
       { $match: { username: 'Ada' } },
-      { $group: { _id: '$exerciseType', count: { $sum: 1 } } },
+      {
+        $group: {
+          _id: '$exerciseType',
+          count: { $sum: 1 },
+          duration: { $sum: '$duration' },
+        },
+      },
     ]);
   });
 
@@ -98,25 +104,25 @@ describe('GET /exercises', () => {
     expect(Exercise.aggregate).not.toHaveBeenCalled();
   });
 
-// Test POST: Add a new exercise
-//   test('POST /exercises/add should create a new exercise', async () => {
-//     const newExerciseData = {
-//       username: 'jane_doe',
-//       exerciseType: 'Cycling',
-//       description: 'Evening ride',
-//       duration: '45',
-//       date: '2026-06-01'
-//     };
+  // Test POST: Add a new exercise
+  //   test('POST /exercises/add should create a new exercise', async () => {
+  //     const newExerciseData = {
+  //       username: 'jane_doe',
+  //       exerciseType: 'Cycling',
+  //       description: 'Evening ride',
+  //       duration: '45',
+  //       date: '2026-06-01'
+  //     };
 
-//     // Mock the .save() method on the Mongoose model instance
-//     Exercise.prototype.save = jest.fn().mockResolvedValue(true);
+  //     // Mock the .save() method on the Mongoose model instance
+  //     Exercise.prototype.save = jest.fn().mockResolvedValue(true);
 
-//     const response = await request(app)
-//       .post('/exercises/add')
-//       .send(newExerciseData);
+  //     const response = await request(app)
+  //       .post('/exercises/add')
+  //       .send(newExerciseData);
 
-//     expect(response.status).toBe(200);
-//     expect(response.body).toEqual({ message: 'Exercise added!' });
-//   });
+  //     expect(response.status).toBe(200);
+  //     expect(response.body).toEqual({ message: 'Exercise added!' });
+  //   });
 
 });
