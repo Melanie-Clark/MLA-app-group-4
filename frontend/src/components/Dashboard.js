@@ -38,6 +38,8 @@ const activityBreakdownTypes = [
   { value: 'Swimming', label: 'Swimming', color: '#ff9800' },
 ];
 
+const summaryCardIconFontSize = 24;
+
 const getActivityIcon = (exerciseType) => {
   const activities = {
     Gym: { Icon: FitnessCenter, color: '#e9459b' },
@@ -318,7 +320,7 @@ const Dashboard = ({ currentUser, children }) => {
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
                   value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : weeklySummary.workoutCount}
-                  icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: 32 }} />}
+                  icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
                   supportingText="Workouts this week"
                 />
               </Box>
@@ -326,7 +328,7 @@ const Dashboard = ({ currentUser, children }) => {
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
                   value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : formatWeeklyDuration(weeklySummary.totalDuration)}
-                  icon={<AccessTime aria-hidden="true" sx={{ fontSize: 32 }} />}
+                  icon={<AccessTime aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
                   supportingText="Total exercise time this week"
                 />
               </Box>
@@ -338,7 +340,7 @@ const Dashboard = ({ currentUser, children }) => {
                     : weeklySummaryError
                       ? '—'
                       : `${weeklySummary.dayStreak} ${weeklySummary.dayStreak === 1 ? 'day' : 'days'}`}
-                  icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: 32 }} />}
+                  icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
                   supportingText="Day Streak"
                 />
               </Box>
