@@ -52,7 +52,13 @@ describe('GET /exercises', () => {
     const start = '2026-11-29T00:00:00.000Z';
     const end = '2026-12-06T00:00:00.000Z';
     const exercises = [
-      { date: new Date('2026-12-02T12:00:00.000Z'), duration: 45 },
+      {
+        _id: 'activity-1',
+        date: new Date('2026-12-02T12:00:00.000Z'),
+        duration: 45,
+        exerciseType: 'Gym',
+        description: 'Lower body session',
+      },
     ];
     Exercise.find.mockResolvedValue(exercises);
 
@@ -60,7 +66,13 @@ describe('GET /exercises', () => {
       .get(`/exercises/weekly?username=Ada&start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`);
 
     expect(response.status).toBe(200);
-    expect(response.body).toEqual([{ date: '2026-12-02T12:00:00.000Z', duration: 45 }]);
+    expect(response.body).toEqual([{
+      _id: 'activity-1',
+      date: '2026-12-02T12:00:00.000Z',
+      duration: 45,
+      exerciseType: 'Gym',
+      description: 'Lower body session',
+    }]);
     expect(Exercise.find).toHaveBeenCalledWith({
       username: 'Ada',
       date: { $gte: new Date(start), $lt: new Date(end) },

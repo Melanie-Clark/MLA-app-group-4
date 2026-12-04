@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import moment from 'moment';
+import { NavLink } from 'react-router-dom';
 import {
   Alert,
   Box,
@@ -19,8 +19,10 @@ import {
   FitnessCenter,
   MoreHoriz,
   EditOutlined,
-  DeleteOutlined,
+  MonitorHeart,
+  VisibilityOutlined,
 } from '@mui/icons-material';
+import { getWeeklyExercises } from '../api';
 import './Journal.css';
 
 const activities = {
@@ -65,17 +67,18 @@ const Journal = ({ currentUser }) => {
       setExercises([]);
 
       try {
-        const url =
-          `http://localhost:5050/stats/weekly/?user=${encodeURIComponent(currentUser)}` +
-          `&start=${moment(startDate).format('YYYY-MM-DD')}` +
-          `&end=${moment(startDate).endOf('isoWeek').format('YYYY-MM-DD')}`;
-
-        const response = await axios.get(url);
+        const weekStart = moment(startDate).startOf('isoWeek');
+        const weekEnd = weekStart.clone().add(1, 'week');
+        const response = await getWeeklyExercises(
+          currentUser,
+          weekStart.toISOString(),
+          weekEnd.toISOString()
+        );
 
         if (!isActive) return;
 
-        if (Array.isArray(response.data.stats)) {
-          setExercises(response.data.stats);
+        if (Array.isArray(response.data)) {
+          setExercises(response.data);
         } else {
           setErrorMessage('Unable to load journal entries.');
         }
@@ -170,9 +173,23 @@ const Journal = ({ currentUser }) => {
         <Alert severity="error">{errorMessage}</Alert>
       ) : sortedExercises.length === 0 ? (
         <Paper className="journal-empty-state" elevation={0}>
-          <Typography color="text.secondary">
-            No exercises found for this period.
+          <Box className="journal-empty-icon">
+            <MonitorHeart aria-hidden="true" />
+          </Box>
+          <Typography component="h2" variant="h5" fontWeight={600}>
+            No workouts recorded this week
           </Typography>
+          <Typography color="text.secondary">
+            Log your first workout to start tracking your progress.
+          </Typography>
+          <Button
+            component={NavLink}
+            to="/logActivity"
+            variant="contained"
+            className="journal-track-activity"
+          >
+            Track an activity
+          </Button>
         </Paper>
       ) : (
         <Box className="journal-exercise-list">
@@ -245,11 +262,11 @@ const Journal = ({ currentUser }) => {
                   </IconButton>
 
                   <IconButton
-                    aria-label={`Delete ${label}`}
+                    aria-label={`View ${label}`}
                     disabled
-                    title="Delete functionality coming soon"
+                    title="View functionality coming soon"
                   >
-                    <DeleteOutlined fontSize="small" />
+                    <VisibilityOutlined fontSize="small" />
                   </IconButton>
                 </Box>
               </Paper>
