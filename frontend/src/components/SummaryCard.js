@@ -1,6 +1,6 @@
 import { Card, CardContent, Typography, Box } from '@mui/material';
 
-const SummaryCard = ({ title, value, icon, supportingText, iconColor = '#EC4099' }) => {
+const SummaryCard = ({ title, value, icon, supportingText, supportingTextAction, iconColor = '#EC4099' }) => {
     return (
         <Card
             elevation={0}
@@ -30,9 +30,16 @@ const SummaryCard = ({ title, value, icon, supportingText, iconColor = '#EC4099'
                     <Typography variant="h5" component="div" sx={{ fontWeight: 700, lineHeight: 1.2, mb: 0.5, wordBreak: 'break-word' }}>
                         {value}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.85rem' }}>
-                        {supportingText || title}
-                    </Typography>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                        <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{ fontSize: '0.85rem' }}
+                        >
+                            {supportingText || title}
+                        </Typography>
+                        {supportingTextAction}
+                    </Box>
                 </Box>
             </CardContent>
         </Card>
