@@ -109,6 +109,16 @@ const formatWeeklyDuration = (duration) => {
     : formattedHours;
 };
 
+const getDoughnutTotalFontSize = (value) => {
+  // Adjusts the total font size to fit inside the doughnut chart
+  const characterCount = String(value).length;
+
+  if (characterCount >= 11) return '0.75rem';
+  if (characterCount >= 9) return '0.875rem';
+  if (characterCount >= 7) return '1rem';
+  return undefined;
+};
+
 const createBreakdown = (activities) => {
   const counts = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
   const durations = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
@@ -195,6 +205,15 @@ const Dashboard = ({ currentUser, children }) => {
   }).format(new Date());
   const breakdown = createBreakdown(activityBreakdown);
   const weeklySummary = createWeeklySummary(weeklyExercises);
+  const breakdownTimeTotal = formatWeeklyDuration(
+    breakdown.segments.reduce((total, segment) => total + (segment.duration || 0), 0)
+  )
+    .replace(' hours ', 'h ')
+    .replace(' hour ', 'h ')
+    .replace(' mins', 'm');
+  const breakdownTotalFontSize = chartView === 'time'
+    ? getDoughnutTotalFontSize(breakdownTimeTotal)
+    : undefined;
   const maxBreakdownHourDigits = Math.max(
     1,
     ...breakdown.segments.map(({ duration }) => (
@@ -600,21 +619,15 @@ const Dashboard = ({ currentUser, children }) => {
                           sx={{
                             lineHeight: 1,
                             width: '100%',
+                            minWidth: 0,
                             textAlign: 'center',
-                            fontSize: { xs: '1.5rem', sm: '2rem' },
+                            whiteSpace: 'nowrap',
+                            fontSize: breakdownTotalFontSize || { xs: '1.5rem', sm: '2rem' },
                           }}
                         >
                             {chartView === 'sessions' 
                               ? breakdown.segments.reduce((acc, curr) => acc + (curr.total || 0), 0)
-                              : formatWeeklyDuration(
-                                breakdown.segments.reduce(
-                                  (acc, curr) => acc + (curr.duration || 0),
-                                  0
-                                )
-                              )
-                                .replace(' hours ', 'h ')
-                                .replace(' hour ', 'h ')
-                                .replace(' mins', 'm')
+                              : breakdownTimeTotal
                             }
                           </Typography>
                           <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5 }}>

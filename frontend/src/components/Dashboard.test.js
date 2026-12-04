@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
 import Dashboard from './Dashboard';
@@ -164,4 +164,42 @@ test('formats exactly 60 minutes as one hour', async () => {
   );
 
   expect(await screen.findByText('1 hour')).toBeInTheDocument();
+});
+
+test('keeps hours aligned and shows zero minutes in the activity breakdown legend', async () => {
+  getRecentExercises.mockResolvedValue({ data: [] });
+  getWeeklyExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({
+    data: [
+      { _id: 'Gym', count: 1, duration: 120 },
+      { _id: 'Running', count: 1, duration: 6030 },
+      { _id: 'Cycling', count: 1, duration: 61 },
+      { _id: 'Swimming', count: 1, duration: 1 },
+    ],
+  });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  const chart = await screen.findByRole('img', { name: 'Activity breakdown chart' });
+  fireEvent.click(screen.getByRole('button', { name: 'Time' }));
+
+  const centeredTime = await within(chart).findByText('103h 32m');
+  expect(centeredTime).toHaveStyle({ fontSize: '1rem' });
+
+  const durationFor = (text) => screen.findByText(
+    (_, element) => element.tagName === 'SPAN' && element.textContent.trim() === text
+  );
+  const twoHourDuration = await durationFor('2h 00m');
+  const hundredHourDuration = await durationFor('100h 30m');
+  const oneHourDuration = await durationFor('1h 01m');
+  const minuteDuration = await durationFor('01m');
+
+  expect(twoHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(hundredHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(oneHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(minuteDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
 });
