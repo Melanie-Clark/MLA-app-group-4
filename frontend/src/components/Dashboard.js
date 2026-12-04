@@ -372,7 +372,7 @@ const Dashboard = ({ currentUser, children }) => {
                       ? '—'
                       : `${weeklySummary.dayStreak} ${weeklySummary.dayStreak === 1 ? 'day' : 'days'}`}
                   icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
-                  supportingText="Day streak"
+                  supportingText="Day streak this week"
                   supportingTextAction={
                     <Tooltip
                       title="Consecutive days of activity this week (Sunday - Saturday)"
