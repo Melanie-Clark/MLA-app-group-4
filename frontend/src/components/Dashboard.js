@@ -349,7 +349,13 @@ const Dashboard = ({ currentUser, children }) => {
 
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
-                  value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : formatWeeklyDuration(weeklySummary.totalDuration)}
+                  value={
+                    isLoadingWeeklySummary
+                      ? '...'
+                      : weeklySummaryError
+                        ? '—'
+                        : formatWeeklyDuration(weeklySummary.totalDuration)
+                  }
                   icon={<AccessTime aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
                   supportingText="Total exercise time this week"
                   supportingTextAction={
@@ -553,7 +559,17 @@ const Dashboard = ({ currentUser, children }) => {
                   )}
 
                   {!activityBreakdownError && !isLoadingActivityBreakdown && (
-                    <Box className="dashboard-breakdown-content" sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: 'center', gap: 6, mt: 2, px: { md: 2 } }}>
+                    <Box
+                      className="dashboard-breakdown-content"
+                      sx={{
+                        display: 'flex',
+                        flexDirection: { xs: 'column', md: 'row' },
+                        alignItems: 'center',
+                        gap: 6,
+                        mt: 2,
+                        px: { md: 2 },
+                      }}
+                    >
                       <Box
                         className="dashboard-breakdown-chart"
                         role="img"
@@ -578,10 +594,27 @@ const Dashboard = ({ currentUser, children }) => {
                             textAlign: 'center'
                           }}
                         >
-                        <Typography variant="h4" fontWeight={700} sx={{ lineHeight: 1, width: '100%', textAlign: 'center', fontSize: { xs: '1.5rem', sm: '2rem' } }}>
+                        <Typography
+                          variant="h4"
+                          fontWeight={700}
+                          sx={{
+                            lineHeight: 1,
+                            width: '100%',
+                            textAlign: 'center',
+                            fontSize: { xs: '1.5rem', sm: '2rem' },
+                          }}
+                        >
                             {chartView === 'sessions' 
                               ? breakdown.segments.reduce((acc, curr) => acc + (curr.total || 0), 0)
-                              : formatWeeklyDuration(breakdown.segments.reduce((acc, curr) => acc + (curr.duration || 0), 0)).replace(' hours ', 'h ').replace(' hour ', 'h ').replace(' mins', 'm')
+                              : formatWeeklyDuration(
+                                breakdown.segments.reduce(
+                                  (acc, curr) => acc + (curr.duration || 0),
+                                  0
+                                )
+                              )
+                                .replace(' hours ', 'h ')
+                                .replace(' hour ', 'h ')
+                                .replace(' mins', 'm')
                             }
                           </Typography>
                           <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -591,7 +624,15 @@ const Dashboard = ({ currentUser, children }) => {
                       </Box>
                       <Box sx={{ flex: 1, width: '100%', pl: { md: 4 } }}>
                         <Box sx={{ mb: 2 }}>
-                          <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            fontWeight={600}
+                            sx={{
+                              textTransform: 'uppercase',
+                              letterSpacing: 0.5,
+                            }}
+                          >
                             Activity Types
                           </Typography>
                         </Box>
