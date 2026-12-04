@@ -185,8 +185,19 @@ test('keeps hours aligned and shows zero minutes in the activity breakdown legen
   );
 
   const chart = await screen.findByRole('img', { name: 'Activity breakdown chart' });
+  expect(screen.getByText('Activity Types', { selector: 'span' })).toBeInTheDocument();
+  expect(screen.getByText('%', { selector: 'span' })).toBeInTheDocument();
+  expect(screen.getAllByText('Sessions', { selector: 'span' })).toHaveLength(2);
+  expect(screen.getAllByText('25%')).toHaveLength(4);
+
   fireEvent.click(screen.getByRole('button', { name: 'Time' }));
 
+  expect(screen.getByText('Time', { selector: 'span' })).toHaveStyle({ textAlign: 'right' });
+  expect(screen.queryAllByText('Sessions', { selector: 'span' })).toHaveLength(0);
+  expect(await screen.findByText('97%')).toBeInTheDocument();
+  expect(screen.getByText('2%')).toBeInTheDocument();
+  expect(screen.getByText('1%')).toBeInTheDocument();
+  expect(screen.getByText('0%')).toBeInTheDocument();
   const centeredTime = await within(chart).findByText('103h 32m');
   expect(centeredTime).toHaveStyle({ fontSize: '1rem' });
 
@@ -200,6 +211,7 @@ test('keeps hours aligned and shows zero minutes in the activity breakdown legen
 
   expect(twoHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
   expect(hundredHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(hundredHourDuration).toHaveStyle({ justifyContent: 'end' });
   expect(oneHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
   expect(minuteDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
 });
