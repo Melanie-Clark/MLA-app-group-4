@@ -49,9 +49,9 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   getWeeklyExercises.mockResolvedValue({ data: [] });
   getActivityBreakdown.mockResolvedValue({
     data: [
-      { _id: 'Gym', count: 2 },
-      { _id: 'Running', count: 1 },
-      { _id: 'Yoga', count: 1 },
+      { _id: 'Gym', count: 2, duration: 90 },
+      { _id: 'Running', count: 1, duration: 30 },
+      { _id: 'Yoga', count: 1, duration: 20 },
     ],
   });
 
@@ -72,10 +72,11 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   expect(screen.queryByText('Older activity')).not.toBeInTheDocument();
 
   expect(
-    await screen.findByRole('heading', { name: 'Activity breakdown' })
+    await screen.findByRole('heading', { name: 'Activities recorded by type' })
   ).toBeInTheDocument();
-  expect(screen.getByText('% of activity sessions by exercise type')).toBeInTheDocument();
+  expect(screen.getByText('Activity sessions by type')).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Activity breakdown chart' })).toBeInTheDocument();
+  expect(await screen.findByText('4', {}, { timeout: 5000 })).toBeInTheDocument();
   expect(screen.getByText('50%')).toBeInTheDocument();
   expect(screen.getAllByText('25%')).toHaveLength(2);
   expect(getRecentExercises).toHaveBeenCalledWith('Ada');
