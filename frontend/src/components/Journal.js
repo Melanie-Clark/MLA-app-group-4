@@ -223,7 +223,7 @@ const Journal = ({ currentUser }) => {
                     variant="body2"
                     color="text.secondary"
                   >
-                    {exercise.description || 'No description'}
+                    {exercise.description || '-'}
                   </Typography>
                 </Box>
 
