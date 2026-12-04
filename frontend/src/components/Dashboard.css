@@ -158,7 +158,9 @@
 
 .dashboard-breakdown-chart-hole {
   width: 68%;
-  height: 68%;
+  min-width: 0;
+  flex-shrink: 0;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: #fff;
 }

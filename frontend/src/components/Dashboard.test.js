@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
 import Dashboard from './Dashboard';
@@ -164,4 +164,55 @@ test('formats exactly 60 minutes as one hour', async () => {
   );
 
   expect(await screen.findByText('1 hour')).toBeInTheDocument();
+});
+
+test('keeps hours aligned and shows zero minutes in the activity breakdown legend', async () => {
+  getRecentExercises.mockResolvedValue({ data: [] });
+  getWeeklyExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({
+    data: [
+      { _id: 'Gym', count: 1, duration: 120 },
+      { _id: 'Running', count: 1, duration: 6030 },
+      { _id: 'Cycling', count: 1, duration: 61 },
+      { _id: 'Swimming', count: 1, duration: 1 },
+    ],
+  });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  const chart = await screen.findByRole('img', { name: 'Activity breakdown chart' });
+  expect(screen.getByText('Activity Types', { selector: 'span' })).toBeInTheDocument();
+  expect(screen.getByText('%', { selector: 'span' })).toBeInTheDocument();
+  expect(screen.getAllByText('Sessions', { selector: 'span' })).toHaveLength(2);
+  expect(screen.getAllByText('25%')).toHaveLength(4);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Time' }));
+
+  expect(screen.getByText('Time', { selector: 'span' })).toHaveStyle({ textAlign: 'right' });
+  expect(screen.queryAllByText('Sessions', { selector: 'span' })).toHaveLength(0);
+  expect(await screen.findByText('97%')).toBeInTheDocument();
+  expect(screen.getByText('2%')).toBeInTheDocument();
+  expect(screen.getByText('1%')).toBeInTheDocument();
+  expect(screen.getByText('0%')).toBeInTheDocument();
+  const centeredTime = await within(chart).findByText('103h 32m');
+  expect(centeredTime).toHaveStyle({ fontSize: '1.25rem' });
+  expect(centeredTime).toHaveStyle({ minHeight: '2rem' });
+
+  const durationFor = (text) => screen.findByText(
+    (_, element) => element.tagName === 'SPAN' && element.textContent.trim() === text
+  );
+  const twoHourDuration = await durationFor('2h 00m');
+  const hundredHourDuration = await durationFor('100h 30m');
+  const oneHourDuration = await durationFor('1h 01m');
+  const minuteDuration = await durationFor('01m');
+
+  expect(twoHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(hundredHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(hundredHourDuration).toHaveStyle({ justifyContent: 'end' });
+  expect(oneHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(minuteDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
 });
