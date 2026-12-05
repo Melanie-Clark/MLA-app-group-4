@@ -10,11 +10,8 @@ import {
   IconButton,
 } from '@mui/material';
 import {
-  DirectionsRun,
-  DirectionsBike,
   FitnessCenter,
   Grain,
-  Pool,
   AccessTime,
   LocalFireDepartment,
 } from '@mui/icons-material';
@@ -22,7 +19,8 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
-import { MISSING_DESCRIPTION } from '../constants/display';
+import { ACTIVITY_ICONS, getActivityLabel } from '../shared/activities';
+import { MISSING_DESCRIPTION } from '../shared/constants';
 import SummaryCard from './SummaryCard';
 import './Dashboard.css';
 
@@ -33,23 +31,14 @@ const getGreeting = () => {
   return 'Good evening';
 };
 
-const activityBreakdownTypes = [
-  { value: 'Gym', label: 'Gym', color: '#e9459b' },
-  { value: 'Running', label: 'Running', color: '#4285f4' },
-  { value: 'Cycling', label: 'Cycling', color: '#00a878' },
-  { value: 'Swimming', label: 'Swimming', color: '#ff9800' },
-];
+const activityBreakdownTypes = Object.entries(ACTIVITY_ICONS).map(
+  ([value, { color }]) => ({ value, label: getActivityLabel(value), color })
+);
 
-const summaryCardIconFontSize = 24;
+const summaryCardIconFontSize = 32;
 
 const getActivityIcon = (exerciseType) => {
-  const activities = {
-    Gym: { Icon: FitnessCenter, color: '#e9459b' },
-    Running: { Icon: DirectionsRun, color: '#4285f4' },
-    Cycling: { Icon: DirectionsBike, color: '#00a878' },
-    Swimming: { Icon: Pool, color: '#ff9800' },
-  };
-  return activities[exerciseType] || { Icon: Grain, color: '#757575' };
+  return ACTIVITY_ICONS[exerciseType] || { Icon: Grain, color: '#757575' };
 };
 
 const formatActivityDate = (date) => {
@@ -470,9 +459,7 @@ const Dashboard = ({ currentUser, children }) => {
                       {recentExercises.map((exercise) => {
                         const { weekday, date } = formatActivityDate(exercise.date);
                         const { Icon: ActivityIcon, color } = getActivityIcon(exercise.exerciseType);
-                        const activityName = exercise.exerciseType === 'Gym'
-                          ? 'Strength'
-                          : exercise.exerciseType;
+                        const activityName = getActivityLabel(exercise.exerciseType);
                         return (
                           <Box component="li" key={exercise._id} className="dashboard-activity-row">
                             <Box className="dashboard-activity-date">

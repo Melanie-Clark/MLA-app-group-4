@@ -13,39 +13,13 @@ import {
 import {
   ChevronLeft,
   ChevronRight,
-  DirectionsRun,
-  DirectionsBike,
-  Pool,
-  FitnessCenter,
   MoreHoriz,
   EditOutlined,
   DeleteOutlined,
 } from '@mui/icons-material';
+import { ACTIVITY_ICONS, getActivityLabel } from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
 import './Journal.css';
-
-const activities = {
-  Gym: {
-    label: 'Strength',
-    Icon: FitnessCenter,
-    color: '#e9459b',
-  },
-  Running: {
-    label: 'Running',
-    Icon: DirectionsRun,
-    color: '#4285f4',
-  },
-  Cycling: {
-    label: 'Cycling',
-    Icon: DirectionsBike,
-    color: '#00a878',
-  },
-  Swimming: {
-    label: 'Swimming',
-    Icon: Pool,
-    color: '#ff9800',
-  },
-};
 
 const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(
@@ -178,14 +152,11 @@ const Journal = ({ currentUser }) => {
       ) : (
         <Box className="journal-exercise-list">
           {sortedExercises.map((exercise, index) => {
-            const activity =
-              activities[exercise.exerciseType] || {
-                label: exercise.exerciseType || 'Other',
-                Icon: MoreHoriz,
-                color: '#757575',
-              };
-
-            const { label, Icon, color } = activity;
+            const { Icon, color } = ACTIVITY_ICONS[exercise.exerciseType] || {
+              Icon: MoreHoriz,
+              color: '#757575',
+            };
+            const label = getActivityLabel(exercise.exerciseType);
 
             return (
               <Paper
