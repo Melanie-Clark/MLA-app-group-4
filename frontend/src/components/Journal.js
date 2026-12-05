@@ -6,16 +6,13 @@ import {
   Box,
   Button,
   CircularProgress,
-  IconButton, // placeholder for future edit/delete functionality
   Paper,
   Typography,
 } from '@mui/material';
 import {
   ChevronLeft,
   ChevronRight,
-  EditOutlined, //placeholder for future edit functionality
   MonitorHeart,
-  DeleteOutlined, // placeholder for future delete functionality
 } from '@mui/icons-material';
 import { getWeeklyExercises } from '../api';
 import { getActivityDetails, getActivityLabel } from '../shared/activities';
