@@ -15,7 +15,7 @@ import {
   USERNAME_MIN_LENGTH, 
   USERNAME_MAX_LENGTH, 
   PASSWORD_MIN_LENGTH, 
-  PASSWORD_MAX_LENGTH } from '../constants/validations';
+  PASSWORD_MAX_LENGTH } from '../shared/validations';
 
 export default function Signup({ open, onClose, onSignup }) {
   const [formData, setFormData] = useState({
