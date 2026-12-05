@@ -35,7 +35,7 @@ test('loads exercises for the selected week and displays their details', async (
   expect(await screen.findByText('Gym')).toBeInTheDocument();
   expect(screen.getByText('Lower body session')).toBeInTheDocument();
   expect(screen.getByText('45 mins')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'View Gym' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Delete Gym' })).toBeDisabled();
 
   const weekStart = moment().startOf('isoWeek');
   expect(getWeeklyExercises).toHaveBeenCalledWith(
@@ -45,7 +45,7 @@ test('loads exercises for the selected week and displays their details', async (
   );
 });
 
-test('shows an empty state with a link to track an activity', async () => {
+test('shows an empty state with a link to log an activity', async () => {
   renderJournal();
 
   expect(await screen.findByRole('heading', {
@@ -53,7 +53,7 @@ test('shows an empty state with a link to track an activity', async () => {
   })).toBeInTheDocument();
   expect(screen.getByText('Log your first workout to start tracking your progress.'))
     .toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Track an activity' }))
+  expect(screen.getByRole('link', { name: 'Log an activity' }))
     .toHaveAttribute('href', '/logActivity');
 });
 
