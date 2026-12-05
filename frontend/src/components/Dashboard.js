@@ -291,24 +291,23 @@ const Dashboard = ({ currentUser, children }) => {
                     component="h1"
                     variant="h3"
                     fontWeight={600}
-                    className="dashboard-heading"
+                    className="dashboard-heading dashboard-title-heading"
                   >
                     Dashboard
                   </Typography>
-                  <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-                    Activity overview  
+                  <Typography color="text.secondary">
+                    Here's a quick look at your activity overview
                   </Typography>
                 </Box>
-                <Typography
-                  component="h2"
-                  variant="h3"
-                  fontWeight={600}
-                  className="dashboard-heading dashboard-greeting"
-                >
-                  {getGreeting()}, {currentUser}
-                </Typography>
-                <Paper className="dashboard-date" elevation={0} sx={{ alignSelf: 'flex-start' }}>
-                  <Typography variant="caption" color="text.secondary">Today</Typography>
+                <Paper className="dashboard-date" elevation={0}>
+                  <Typography
+                    component="h2"
+                    variant="caption"
+                    color="text.primary"
+                    className="dashboard-greeting-heading dashboard-greeting"
+                  >
+                    {getGreeting()}, {currentUser}
+                  </Typography>
                   <Typography variant="body2" fontWeight={600}>{today}</Typography>
                 </Paper>
               </Box>
@@ -405,9 +404,23 @@ const Dashboard = ({ currentUser, children }) => {
                 {/* Recent activity section */}
                 <Paper className="dashboard-recent-activity" elevation={0}>
                   <Box className="dashboard-recent-header">
-                    <Typography component="h2" variant="h6" className="dashboard-recent-title">
-                      Recent activity
-                    </Typography>
+                    <Box className="dashboard-recent-title-group">
+                      <Typography component="h2" variant="h6" className="dashboard-recent-title">
+                        Recent activity
+                      </Typography>
+                      <Tooltip
+                        title="Last 3 activities"
+                        arrow
+                        placement="top"
+                      >
+                        <IconButton
+                          aria-label="Recent activity information"
+                          className="dashboard-recent-info-button"
+                        >
+                          <InfoOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    </Box>
                     <NavLink
                       to="/journal"
                       className="dashboard-view-journal-link"
@@ -432,12 +445,12 @@ const Dashboard = ({ currentUser, children }) => {
                       <Box className="dashboard-recent-empty-copy">
                         <Typography
                           component="h3"
-                          variant="subtitle1"
+                          variant="subtitle2"
                           className="dashboard-recent-empty-title"
                         >
                           Your fitness journey starts here!
                         </Typography>
-                        <Typography color="text.secondary" variant="body2">
+                        <Typography color="text.secondary" variant="caption">
                           Log your first workout to track your progress.
                         </Typography>
                       </Box>

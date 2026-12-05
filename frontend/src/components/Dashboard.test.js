@@ -67,8 +67,10 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   });
   const dashboardHeader = greeting.closest('.dashboard-welcome');
   expect(dashboardHeader).not.toBeNull();
-  expect(greeting).toHaveClass('dashboard-heading');
-  expect(within(dashboardHeader).getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
+  expect(greeting).toHaveClass('dashboard-greeting-heading');
+  const dashboardTitle = within(dashboardHeader).getByRole('heading', { name: 'Dashboard' });
+  expect(dashboardTitle).toBeInTheDocument();
+  expect(dashboardTitle).toHaveClass('dashboard-title-heading');
 
   const recentActivities = await screen.findByRole('list', {
     name: 'Recent activities',
@@ -117,6 +119,23 @@ test('shows a shared placeholder when a recent activity has no description', asy
     name: 'Recent activities',
   });
   expect(within(recentActivities).getByText('-')).toBeInTheDocument();
+});
+
+test('shows an explanation tooltip for recent activity', async () => {
+  getRecentExercises.mockResolvedValue({ data: [] });
+  getWeeklyExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({ data: [] });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  fireEvent.mouseOver(screen.getByRole('button', { name: 'Recent activity information' }));
+
+  expect(await screen.findByRole('tooltip'))
+    .toHaveTextContent('Last 3 activities');
 });
 
 test('populates summary cards using only activities from the current week', async () => {
