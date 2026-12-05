@@ -39,7 +39,13 @@ router.get('/weekly', async (req, res) => {
       username,
       date: { $gte: start, $lt: end },
     });
-    res.json(exercises.map(({ date, duration }) => ({ date, duration })));
+    res.json(exercises.map(({ _id, date, duration, exerciseType, description }) => ({
+      _id,
+      date,
+      duration,
+      exerciseType,
+      description,
+    })));
   } catch (error) {
     res.status(400).json({ error: 'Error: ' + error.message });
   }

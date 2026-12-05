@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
 import Dashboard from './Dashboard';
@@ -49,9 +49,9 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   getWeeklyExercises.mockResolvedValue({ data: [] });
   getActivityBreakdown.mockResolvedValue({
     data: [
-      { _id: 'Gym', count: 2, duration: 90 },
-      { _id: 'Running', count: 1, duration: 30 },
-      { _id: 'Yoga', count: 1, duration: 45 },
+      { _id: 'Gym', count: 2, duration: 90, duration: 90 },
+      { _id: 'Running', count: 1, duration: 30, duration: 30 },
+      { _id: 'Yoga', count: 1, duration: 45, duration: 20 },
     ],
   });
 
@@ -76,6 +76,7 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   ).toBeInTheDocument();
   expect(screen.getByText('Activity sessions by type')).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Activity breakdown chart' })).toBeInTheDocument();
+  expect(await screen.findByText('4', {}, { timeout: 5000 })).toBeInTheDocument();
   expect(screen.getByText('50%')).toBeInTheDocument();
   expect(screen.getAllByText('25%')).toHaveLength(2);
   expect(getRecentExercises).toHaveBeenCalledWith('Ada');
@@ -87,11 +88,20 @@ test('populates summary cards using only activities from the current week', asyn
   const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay());
   const nextWeekStart = new Date(weekStart);
   nextWeekStart.setDate(nextWeekStart.getDate() + 7);
+  const minutesPerActivity = 15;
+  const expectedDurationByDayCount = [
+    '15 mins',
+    '30 mins',
+    '45 mins',
+    '1 hour',
+    '1 hour 15 mins',
+    '1 hour 30 mins',
+    '1 hour 45 mins',
+  ];
   const weeklyActivities = Array.from({ length: today.getDay() + 1 }, (_, index) => {
     const date = new Date(weekStart);
     date.setDate(date.getDate() + index);
-    // 5 mins/day keeps the weekly total under 60 on any weekday, so it always renders as "N mins"
-    return { date: date.toISOString(), duration: 5 };
+    return { date: date.toISOString(), duration: minutesPerActivity };
   });
   const previousWeekDate = new Date(weekStart);
   previousWeekDate.setDate(previousWeekDate.getDate() - 1);
@@ -107,10 +117,16 @@ test('populates summary cards using only activities from the current week', asyn
     </MemoryRouter>
   );
 
-  expect(await screen.findByText(`${(today.getDay() + 1) * 5} mins`)).toBeInTheDocument();
-  const streak = today.getDay() + 1;
-  expect(screen.getByText(`${streak} ${streak === 1 ? 'day' : 'days'}`)).toBeInTheDocument();
-  expect(screen.getByText(String(today.getDay() + 1))).toBeInTheDocument();
+  expect(
+    await screen.findByText(
+      expectedDurationByDayCount[today.getDay()],
+      {},
+      { timeout: 5000 }
+    )
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(`${today.getDay() + 1} ${today.getDay() + 1 === 1 ? 'day' : 'days'}`)
+  ).toBeInTheDocument();
   expect(getWeeklyExercises).toHaveBeenCalledWith(
     'Ada',
     weekStart.toISOString(),
@@ -148,4 +164,55 @@ test('formats exactly 60 minutes as one hour', async () => {
   );
 
   expect(await screen.findByText('1 hour')).toBeInTheDocument();
+});
+
+test('keeps hours aligned and shows zero minutes in the activity breakdown legend', async () => {
+  getRecentExercises.mockResolvedValue({ data: [] });
+  getWeeklyExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({
+    data: [
+      { _id: 'Gym', count: 1, duration: 120 },
+      { _id: 'Running', count: 1, duration: 6030 },
+      { _id: 'Cycling', count: 1, duration: 61 },
+      { _id: 'Swimming', count: 1, duration: 1 },
+    ],
+  });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  const chart = await screen.findByRole('img', { name: 'Activity breakdown chart' });
+  expect(screen.getByText('Activity Types', { selector: 'span' })).toBeInTheDocument();
+  expect(screen.getByText('%', { selector: 'span' })).toBeInTheDocument();
+  expect(screen.getAllByText('Sessions', { selector: 'span' })).toHaveLength(2);
+  expect(screen.getAllByText('25%')).toHaveLength(4);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Time' }));
+
+  expect(screen.getByText('Time', { selector: 'span' })).toHaveStyle({ textAlign: 'right' });
+  expect(screen.queryAllByText('Sessions', { selector: 'span' })).toHaveLength(0);
+  expect(await screen.findByText('97%')).toBeInTheDocument();
+  expect(screen.getByText('2%')).toBeInTheDocument();
+  expect(screen.getByText('1%')).toBeInTheDocument();
+  expect(screen.getByText('0%')).toBeInTheDocument();
+  const centeredTime = await within(chart).findByText('103h 32m');
+  expect(centeredTime).toHaveStyle({ fontSize: '1.25rem' });
+  expect(centeredTime).toHaveStyle({ minHeight: '2rem' });
+
+  const durationFor = (text) => screen.findByText(
+    (_, element) => element.tagName === 'SPAN' && element.textContent.trim() === text
+  );
+  const twoHourDuration = await durationFor('2h 00m');
+  const hundredHourDuration = await durationFor('100h 30m');
+  const oneHourDuration = await durationFor('1h 01m');
+  const minuteDuration = await durationFor('01m');
+
+  expect(twoHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(hundredHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(hundredHourDuration).toHaveStyle({ justifyContent: 'end' });
+  expect(oneHourDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
+  expect(minuteDuration).toHaveStyle({ gridTemplateColumns: '3ch 1ch 0.5ch 2ch 1ch' });
 });

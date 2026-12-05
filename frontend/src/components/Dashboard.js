@@ -7,6 +7,7 @@ import {
   Tooltip,
   ToggleButton,
   ToggleButtonGroup,
+  IconButton,
 } from '@mui/material';
 import {
   DirectionsRun,
@@ -37,6 +38,8 @@ const activityBreakdownTypes = [
   { value: 'Cycling', label: 'Cycling', color: '#00a878' },
   { value: 'Swimming', label: 'Swimming', color: '#ff9800' },
 ];
+
+const summaryCardIconFontSize = 24;
 
 const getActivityIcon = (exerciseType) => {
   const activities = {
@@ -106,7 +109,17 @@ const formatWeeklyDuration = (duration) => {
     : formattedHours;
 };
 
-const createBreakdown = (activities) => {
+const getDoughnutTotalFontSize = (value) => {
+  // Adjusts the total font size to fit inside the doughnut chart
+  const characterCount = String(value).length;
+
+  if (characterCount >= 11) return '0.75rem';
+  if (characterCount >= 9) return '0.875rem';
+  if (characterCount >= 7) return '1.25rem';
+  return undefined;
+};
+
+const createBreakdown = (activities, chartView) => {
   const counts = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
   const durations = new Map(activityBreakdownTypes.map(({ value }) => [value, 0]));
   let otherCount = 0;
@@ -127,7 +140,9 @@ const createBreakdown = (activities) => {
     durations.set('Other', otherDuration);
   }
 
-  const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
+  const totalSessions = [...counts.values()].reduce((sum, count) => sum + count, 0);
+  const totalDuration = [...durations.values()].reduce((sum, duration) => sum + duration, 0);
+  const total = chartView === 'time' ? totalDuration : totalSessions;
   const types = [
     ...activityBreakdownTypes,
     ...(otherCount > 0 ? [{ value: 'Other', label: 'Other', color: '#757575' }] : []),
@@ -136,10 +151,11 @@ const createBreakdown = (activities) => {
   const segments = types.map((type) => {
     const count = counts.get(type.value) || 0;
     const duration = durations.get(type.value) || 0;
-    const percentage = total ? (count / total) * 100 : 0;
+    const value = chartView === 'time' ? duration : count;
+    const percentage = total ? (value / total) * 100 : 0;
     const segment = {
       ...type,
-      total:count,
+      total: count,
       duration: duration,
       percentage: Math.round(percentage),
       start: cumulativePercentage,
@@ -190,8 +206,23 @@ const Dashboard = ({ currentUser, children }) => {
     month: 'short',
     year: 'numeric',
   }).format(new Date());
-  const breakdown = createBreakdown(activityBreakdown);
+  const breakdown = createBreakdown(activityBreakdown, chartView);
   const weeklySummary = createWeeklySummary(weeklyExercises);
+  const breakdownTimeTotal = formatWeeklyDuration(
+    breakdown.segments.reduce((total, segment) => total + (segment.duration || 0), 0)
+  )
+    .replace(' hours ', 'h ')
+    .replace(' hour ', 'h ')
+    .replace(' mins', 'm');
+  const breakdownTotalFontSize = chartView === 'time'
+    ? getDoughnutTotalFontSize(breakdownTimeTotal)
+    : undefined;
+  const maxBreakdownHourDigits = Math.max(
+    1,
+    ...breakdown.segments.map(({ duration }) => (
+      String(Math.floor((duration || 0) / 60)).length
+    ))
+  );
 
   useEffect(() => {
     if (children || !currentUser) return undefined;
@@ -289,26 +320,26 @@ const Dashboard = ({ currentUser, children }) => {
                   >
                     Dashboard
                   </Typography>
-                      <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-                        Here&apos;s your activity overview:
-                      </Typography>
-                  </Box>
-                    <Box 
-                      sx={{ 
-                        flex: 1, 
-                        display: 'flex', 
-                        flexDirection: 'column', 
-                        justifyContent: 'center', 
-                        alignItems: 'center', 
-                        textAlign: 'center',
-                        height: '100%'
-                      }}
-                      >
-                      <Typography component="h1" variant="h3">
-                        {getGreeting()}, {currentUser}
-                      </Typography>
-                  </Box>
-                <Paper className="dashboard-date" elevation={0} sx={{alignSelf: 'flex-start'}}>
+                  <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+                    Here&apos;s your activity overview:
+                  </Typography>
+                </Box>
+                <Box
+                  sx={{
+                    flex: 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    textAlign: 'center',
+                    height: '100%'
+                  }}
+                >
+                  <Typography component="h1" variant="h3">
+                    {getGreeting()}, {currentUser}
+                  </Typography>
+                </Box>
+                <Paper className="dashboard-date" elevation={0} sx={{ alignSelf: 'flex-start' }}>
                   <Typography variant="caption" color="text.secondary">Today</Typography>
                   <Typography variant="body2" fontWeight={600}>{today}</Typography>
                 </Paper>
@@ -318,16 +349,52 @@ const Dashboard = ({ currentUser, children }) => {
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
                   value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : weeklySummary.workoutCount}
-                  icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: 32 }} />}
+                  icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
                   supportingText="Workouts this week"
+                  supportingTextAction={
+                    <Tooltip
+                      title="Workouts this week (Sunday - Saturday)"
+                      arrow
+                      placement="top"
+                    >
+                      <IconButton aria-label="Weekly workout information"
+                        sx={{
+                          p: 0,
+                          top: '-3px',
+                        }}>
+                        <InfoOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  }
                 />
               </Box>
 
               <Box className="dashboard-summary-statistics">
                 <SummaryCard
-                  value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : formatWeeklyDuration(weeklySummary.totalDuration)}
-                  icon={<AccessTime aria-hidden="true" sx={{ fontSize: 32 }} />}
+                  value={
+                    isLoadingWeeklySummary
+                      ? '...'
+                      : weeklySummaryError
+                        ? '—'
+                        : formatWeeklyDuration(weeklySummary.totalDuration)
+                  }
+                  icon={<AccessTime aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
                   supportingText="Total exercise time this week"
+                  supportingTextAction={
+                    <Tooltip
+                      title="Total exercise time this week (Sunday - Saturday)"
+                      arrow
+                      placement="top"
+                    >
+                      <IconButton aria-label="Weekly exercise time information"
+                        sx={{
+                          p: 0,
+                          top: '-3px',
+                        }}>
+                        <InfoOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  }
                 />
               </Box>
 
@@ -338,8 +405,23 @@ const Dashboard = ({ currentUser, children }) => {
                     : weeklySummaryError
                       ? '—'
                       : `${weeklySummary.dayStreak} ${weeklySummary.dayStreak === 1 ? 'day' : 'days'}`}
-                  icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: 32 }} />}
-                  supportingText="Day Streak"
+                  icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
+                  supportingText="Day streak this week"
+                  supportingTextAction={
+                    <Tooltip
+                      title="Consecutive days of activity this week (Sunday - Saturday)"
+                      arrow
+                      placement="top"
+                    >
+                      <IconButton aria-label="Day streak information"
+                        sx={{
+                          p: 0,
+                          top: '-3px',
+                        }}>
+                        <InfoOutlinedIcon fontSize="small" />
+                      </IconButton>
+                    </Tooltip>
+                  }
                 />
               </Box>
               {weeklySummaryError && (
@@ -347,7 +429,7 @@ const Dashboard = ({ currentUser, children }) => {
                   {weeklySummaryError}
                 </Alert>
               )}
-              
+
               {/* Dashboard overview grid */}
               <Box className="dashboard-overview-grid">
                 {/* Recent activity section */}
@@ -407,7 +489,7 @@ const Dashboard = ({ currentUser, children }) => {
                               </Typography>
                             </Box>
                             <Typography className="dashboard-activity-duration" variant="body2" fontWeight={600}
-                            sx={{ fontVariant: 'tabular-nums' }}>
+                              sx={{ fontVariant: 'tabular-nums' }}>
                               {formatDuration(exercise.duration)}
                             </Typography>
                           </Box>
@@ -419,60 +501,75 @@ const Dashboard = ({ currentUser, children }) => {
 
                 {/* Activity breakdown section */}
                 <Paper className="dashboard-activity-breakdown" elevation={0}>
-                  
+
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 3 }}>
                     <Box>
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <Typography component="h2" variant="h6" className="dashboard-recent-title">
                           Activities recorded by type
                         </Typography>
-                        <Tooltip title="Data reflects all activities logged to your account (All Time)" arrow>
-                          <InfoOutlinedIcon color="action" fontSize="small" sx={{ cursor: 'pointer' }} />
+                        <Tooltip
+                          title="All activities to date"
+                          arrow
+                          placement="top"
+                        >
+                          <IconButton
+                            aria-label="Activity breakdown information"
+                            sx={{
+                              p: 0,
+                              ml: -0.5,
+                              position: 'relative',
+                              top: '-3px',
+                            }}
+                          >
+                            <InfoOutlinedIcon fontSize="small" />
+                          </IconButton>
                         </Tooltip>
                       </Box>
+
                       <Typography component="p" variant="body2" color="text.secondary">
                         {chartView === 'sessions' ? 'Activity sessions by type' : 'Activity time by type'}
                       </Typography>
                     </Box>
 
                     <ToggleButtonGroup
-                  value={chartView}
-                  exclusive
-                  onChange={(e, newView) => {
-                    if (newView !== null) setChartView(newView);
-                  }}
-                  size="small"
-                  sx={{
-                    backgroundColor: '#f5f5f5',
-                    borderRadius: '24px',
-                    padding: '2px',
-                    border: '1px solid #e0e0e0',
-                    display: 'flex',
-                    '& .MuiToggleButton-root': {
-                      textTransform: 'none',
-                      px: 3,
-                      py: 0.5,
-                      border: 'none',
-                      borderRadius: '24px !important',
-                      color: 'text.secondary',
-                      fontWeight: 500,
-                      '&:hover': {
-                        backgroundColor: 'rgba(0, 0, 0, 0.04)',
-                      },
-                    },
-                    '& .MuiToggleButton-root.Mui-selected': {
-                      backgroundColor: '#0066ff',
-                      color: 'white',
-                      '&:hover': {
-                        backgroundColor: '#005ce6',
-                      },
-                    },
-                  }}
-                >
-                  <ToggleButton value="sessions">Sessions</ToggleButton>
-                  <ToggleButton value="time">Time</ToggleButton>
-                </ToggleButtonGroup>
-                </Box>
+                      value={chartView}
+                      exclusive
+                      onChange={(e, newView) => {
+                        if (newView !== null) setChartView(newView);
+                      }}
+                      size="small"
+                      sx={{
+                        backgroundColor: '#f5f5f5',
+                        borderRadius: '24px',
+                        padding: '2px',
+                        border: '1px solid #e0e0e0',
+                        display: 'flex',
+                        '& .MuiToggleButton-root': {
+                          textTransform: 'none',
+                          px: 3,
+                          py: 0.5,
+                          border: 'none',
+                          borderRadius: '24px !important',
+                          color: 'text.secondary',
+                          fontWeight: 500,
+                          '&:hover': {
+                            backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                          },
+                        },
+                        '& .MuiToggleButton-root.Mui-selected': {
+                          backgroundColor: '#0066ff',
+                          color: 'white',
+                          '&:hover': {
+                            backgroundColor: '#005ce6',
+                          },
+                        },
+                      }}
+                    >
+                      <ToggleButton value="sessions">Sessions</ToggleButton>
+                      <ToggleButton value="time">Time</ToggleButton>
+                    </ToggleButtonGroup>
+                  </Box>
 
                   {activityBreakdownError && (
                     <Alert severity="error" sx={{ mt: 2 }}>{activityBreakdownError}</Alert>
@@ -482,15 +579,25 @@ const Dashboard = ({ currentUser, children }) => {
                       Loading activity breakdown...
                     </Typography>
                   )}
-                  
+
                   {!activityBreakdownError && !isLoadingActivityBreakdown && (
-                    <Box className="dashboard-breakdown-content" sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: 'center', gap: 6, mt: 2, px: { md: 2 } }}>
+                    <Box
+                      className="dashboard-breakdown-content"
+                      sx={{
+                        display: 'flex',
+                        flexDirection: { xs: 'column', md: 'row' },
+                        alignItems: 'center',
+                        gap: 6,
+                        mt: 2,
+                        px: { md: 2 },
+                      }}
+                    >
                       <Box
                         className="dashboard-breakdown-chart"
                         role="img"
                         aria-label="Activity breakdown chart"
-                        sx={{ 
-                          background: breakdown.gradient, 
+                        sx={{
+                          background: breakdown.gradient,
                           flexShrink: 0,
                           position: 'relative',
                           display: 'flex',
@@ -498,20 +605,36 @@ const Dashboard = ({ currentUser, children }) => {
                           justifyContent: 'center'
                         }}
                       >
-                        <Box 
+                        <Box
                           className="dashboard-breakdown-chart-hole"
                           sx={{
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            backgroundColor: 'white'
+                            backgroundColor: 'white',
+                            textAlign: 'center'
                           }}
                         >
-                        <Typography variant="h4" fontWeight={700} sx={{ lineHeight: 1, fontSize: { xs: '1.5rem', sm: '2rem' } }}>
+                        <Typography
+                          variant="h4"
+                          fontWeight={700}
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            lineHeight: 1,
+                            width: '100%',
+                            minWidth: 0,
+                            minHeight: '2rem',
+                            textAlign: 'center',
+                            whiteSpace: 'nowrap',
+                            fontSize: breakdownTotalFontSize || { xs: '1.5rem', sm: '2rem' },
+                          }}
+                        >
                             {chartView === 'sessions' 
                               ? breakdown.segments.reduce((acc, curr) => acc + (curr.total || 0), 0)
-                              : formatWeeklyDuration(breakdown.segments.reduce((acc, curr) => acc + (curr.duration || 0), 0)).replace(' hours ', 'h ').replace(' hour ', 'h ').replace(' mins', 'm')
+                              : breakdownTimeTotal
                             }
                           </Typography>
                           <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5 }}>
@@ -520,60 +643,141 @@ const Dashboard = ({ currentUser, children }) => {
                         </Box>
                       </Box>
                       <Box sx={{ flex: 1, width: '100%', pl: { md: 4 } }}>
-                        <Box sx={{ mb: 2 }}>
-                          <Typography variant="caption" color="text.secondary" fontWeight={600} sx={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>
-                            Activity Types
-                          </Typography>
-                        </Box>
-                        {breakdown.segments.map((segment) => (
-                          <Box 
-                            key={segment.value} 
-                            sx={{ 
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              justifyContent: 'space-between', 
-                              mb: 2.5,
-                              width: '100%',
-                              maxWidth: '600px' 
+                        <Box
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            mb: 2,
+                            width: '100%',
+                            maxWidth: '600px',
+                          }}
+                        >
+                          <Typography
+                            component="span"
+                            variant="caption"
+                            color="text.secondary"
+                            fontWeight={600}
+                            sx={{
+                              textTransform: 'uppercase',
+                              letterSpacing: 0.5,
                             }}
                           >
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1 }}>
-                            <Box
+                            Activity Types
+                          </Typography>
+                          <Box sx={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                            <Typography
+                              component="span"
+                              variant="caption"
+                              color="text.secondary"
+                              fontWeight={600}
                               sx={{
-                                width: 12,
-                                height: 12,
-                                borderRadius: '50%',
-                                backgroundColor: segment.color,
-                                flexShrink: 0
+                                textTransform: 'uppercase',
+                                letterSpacing: 0.5,
+                                width: '40px',
+                                textAlign: 'right',
                               }}
-                            />
-                            <Typography variant="body2" fontWeight={500} color="text.primary">
-                              {segment.label}
+                            >
+                              %
+                            </Typography>
+                            <Typography
+                              component="span"
+                              variant="caption"
+                              color="text.secondary"
+                              fontWeight={600}
+                              sx={{
+                                textTransform: 'uppercase',
+                                letterSpacing: 0.5,
+                                minWidth: '90px',
+                                textAlign: 'right',
+                              }}
+                            >
+                              {chartView === 'sessions' ? 'Sessions' : 'Time'}
                             </Typography>
                           </Box>
+                        </Box>
+                        {breakdown.segments.map((segment) => {
+                          const duration = segment.duration || 0;
+                          const hours = Math.floor(duration / 60);
+                          const minutes = duration % 60;
+
+                          return (
+                            <Box
+                              key={segment.value}
+                              sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                mb: 2.5,
+                                width: '100%',
+                                maxWidth: '600px'
+                              }}
+                            >
+                              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1 }}>
+                              <Box
+                                sx={{
+                                  width: 12,
+                                  height: 12,
+                                  borderRadius: '50%',
+                                  backgroundColor: segment.color,
+                                  flexShrink: 0
+                                }}
+                              />
+                              <Typography variant="body2" fontWeight={500} color="text.primary">
+                                {segment.label}
+                              </Typography>
+                            </Box>
                             <Box sx={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                              <Typography 
-                                variant="body2" 
-                                color="text.secondary" 
+                              <Typography
+                                variant="body2"
+                                color="text.secondary"
                                 sx={{ width: '40px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
                               >
                                 {segment.percentage}%
                               </Typography>
 
-                              <Typography 
-                                variant="body2" 
-                                fontWeight={600} 
-                                color="text.primary" 
-                                sx={{ minWidth: '90px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
+                              <Typography
+                                component="span"
+                                variant="body2"
+                                fontWeight={600}
+                                color="text.primary"
+                                sx={{
+                                  minWidth: '90px',
+                                  display: chartView === 'time' ? 'grid' : 'block',
+                                  gridTemplateColumns: chartView === 'time'
+                                    ? `${maxBreakdownHourDigits}ch 1ch 0.5ch 2ch 1ch`
+                                    : undefined,
+                                  alignItems: 'baseline',
+                                  justifyContent: chartView === 'time' ? 'end' : 'start',
+                                  textAlign: 'right',
+                                  fontVariantNumeric: 'tabular-nums',
+                                  whiteSpace: 'nowrap',
+                                }}
                               >
-                                {chartView === 'sessions' 
-                                  ? (segment.total !== undefined ? segment.total : 0) 
-                                  : formatWeeklyDuration(segment.duration || 0)
+                                {chartView === 'sessions'
+                                  ? (segment.total !== undefined ? segment.total : 0)
+                                  : (
+                                    <>
+                                      <Box component="span" sx={{ textAlign: 'right' }}>
+                                        {hours || ''}
+                                      </Box>
+                                      <Box component="span">
+                                        {hours ? 'h' : ''}
+                                      </Box>
+                                      <Box component="span" aria-hidden="true" />
+                                      {' '}
+                                      <Box component="span" sx={{ textAlign: 'right' }}>
+                                        {String(minutes).padStart(2, '0')}
+                                      </Box>
+                                      <Box component="span">m</Box>
+                                    </>
+                                  )
                                 }
                               </Typography>
                             </Box>
                           </Box>
-                        ))}
+                          );
+                        })}
                       </Box>
                     </Box>
                   )}
@@ -582,7 +786,7 @@ const Dashboard = ({ currentUser, children }) => {
             </>
           )}
         </Box>
-      </Box>
+      </Box >
     </Box >
   );
 };
