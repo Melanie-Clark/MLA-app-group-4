@@ -20,6 +20,7 @@ import {
 import { getWeeklyExercises } from '../api';
 import { getActivityDetails, getActivityLabel } from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
+import formatDuration from '../shared/formatDuration';
 import './Journal.css';
 
 const Journal = ({ currentUser }) => {
@@ -97,7 +98,7 @@ const Journal = ({ currentUser }) => {
   };
 
   const sortedExercises = [...exercises].sort((a, b) =>
-    moment(a.date).valueOf() - moment(b.date).valueOf()
+    moment(b.date).valueOf() - moment(a.date).valueOf()
   );
 
   return (
@@ -215,7 +216,7 @@ const Journal = ({ currentUser }) => {
                   fontWeight={600}
                   variant="body2"
                 >
-                  {exercise.totalDuration ?? exercise.duration ?? 0} mins
+                  {formatDuration(exercise.totalDuration ?? exercise.duration ?? 0)}
                 </Typography>
 
                 {/* Placeholder edit & delete buttons for future functionality
