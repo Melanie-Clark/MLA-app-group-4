@@ -83,6 +83,33 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   expect(getActivityBreakdown).toHaveBeenCalledWith('Ada');
 });
 
+test('shows a shared placeholder when a recent activity has no description', async () => {
+  getRecentExercises.mockResolvedValue({
+    data: [
+      {
+        _id: 'activity-no-description',
+        date: '2026-10-27T12:00:00.000Z',
+        exerciseType: 'Running',
+        description: '',
+        duration: 30,
+      },
+    ],
+  });
+  getWeeklyExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({ data: [] });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  const recentActivities = await screen.findByRole('list', {
+    name: 'Recent activities',
+  });
+  expect(within(recentActivities).getByText('-')).toBeInTheDocument();
+});
+
 test('populates summary cards using only activities from the current week', async () => {
   const today = new Date();
   const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay());
