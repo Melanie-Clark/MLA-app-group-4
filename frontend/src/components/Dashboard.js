@@ -291,24 +291,23 @@ const Dashboard = ({ currentUser, children }) => {
                     component="h1"
                     variant="h3"
                     fontWeight={600}
-                    className="dashboard-heading"
+                    className="dashboard-heading dashboard-title-heading"
                   >
                     Dashboard
                   </Typography>
-                  <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-                    Activity overview  
+                  <Typography color="text.secondary">
+                    Here's a quick look at your activity overview
                   </Typography>
                 </Box>
-                <Typography
-                  component="h2"
-                  variant="h3"
-                  fontWeight={600}
-                  className="dashboard-heading dashboard-greeting"
-                >
-                  {getGreeting()}, {currentUser}
-                </Typography>
-                <Paper className="dashboard-date" elevation={0} sx={{ alignSelf: 'flex-start' }}>
-                  <Typography variant="caption" color="text.secondary">Today</Typography>
+                <Paper className="dashboard-date" elevation={0}>
+                  <Typography
+                    component="h2"
+                    variant="caption"
+                    color="text.primary"
+                    className="dashboard-greeting-heading dashboard-greeting"
+                  >
+                    {getGreeting()}, {currentUser}
+                  </Typography>
                   <Typography variant="body2" fontWeight={600}>{today}</Typography>
                 </Paper>
               </Box>

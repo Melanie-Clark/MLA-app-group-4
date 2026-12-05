@@ -67,8 +67,10 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   });
   const dashboardHeader = greeting.closest('.dashboard-welcome');
   expect(dashboardHeader).not.toBeNull();
-  expect(greeting).toHaveClass('dashboard-heading');
-  expect(within(dashboardHeader).getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
+  expect(greeting).toHaveClass('dashboard-greeting-heading');
+  const dashboardTitle = within(dashboardHeader).getByRole('heading', { name: 'Dashboard' });
+  expect(dashboardTitle).toBeInTheDocument();
+  expect(dashboardTitle).toHaveClass('dashboard-title-heading');
 
   const recentActivities = await screen.findByRole('list', {
     name: 'Recent activities',
