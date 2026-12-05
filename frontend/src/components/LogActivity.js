@@ -139,7 +139,7 @@ const LogActivity = ({ currentUser }) => {
             Log Activity
           </Typography>
           <Typography color="text.secondary">
-            Log your daily activities and track your progress.
+            Log your daily activities and track your progress
           </Typography>
         </Box>
 

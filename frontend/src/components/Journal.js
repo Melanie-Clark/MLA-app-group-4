@@ -108,7 +108,7 @@ const Journal = ({ currentUser }) => {
           Weekly exercise journal
         </Typography>
         <Typography color="text.secondary">
-          View, edit or delete your workouts.
+          View your workouts
         </Typography>
       </Box>
 

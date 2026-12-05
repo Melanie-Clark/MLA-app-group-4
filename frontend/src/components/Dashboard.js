@@ -299,7 +299,7 @@ const Dashboard = ({ currentUser, children }) => {
                     Dashboard
                   </Typography>
                   <Typography color="text.secondary" sx={{ mt: 0.5 }}>
-                    Here&apos;s your activity overview:
+                    Activity overview  
                   </Typography>
                 </Box>
                 <Typography
