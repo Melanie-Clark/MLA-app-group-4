@@ -27,17 +27,31 @@
 }
 
 .dashboard-welcome {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "title greeting date";
+  column-gap: 24px;
+  align-items: start;
+}
+
+.dashboard-title {
+  grid-area: title;
 }
 
 .dashboard .dashboard-heading {
   font-size: 1.75rem;
 }
 
+.dashboard-greeting {
+  grid-area: greeting;
+  justify-self: center;
+  margin: 0;
+  text-align: center;
+}
+
 .dashboard-date {
+  grid-area: date;
+  justify-self: end;
   min-width: 132px;
   padding: 10px 12px;
 }
@@ -46,10 +60,32 @@
   display: block;
 }
 
+.dashboard-summary-grid {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "workouts duration streak";
+  column-gap: 24px;
+  row-gap: 12px;
+  align-items: stretch;
+  margin-top: 24px;
+}
+
 .dashboard-summary-statistics {
   width: 100%;
   min-width: 0;
-  margin-top: 24px;
+}
+
+.dashboard-workouts-summary {
+  grid-area: workouts;
+}
+
+.dashboard-duration-summary {
+  grid-area: duration;
+}
+
+.dashboard-streak-summary {
+  grid-area: streak;
 }
 
 .dashboard-overview-grid {
@@ -193,6 +229,20 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .dashboard-welcome {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "title greeting"
+      "title date";
+  }
+
+  .dashboard-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "workouts duration"
+      "streak .";
+  }
+
   .dashboard-overview-grid {
     grid-template-columns: 1fr;
   }
@@ -225,11 +275,33 @@
     grid-template-columns: 1fr;
   }
 
-  .dashboard {
+  .dashboard-welcome {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "greeting"
+      "date";
+    row-gap: 12px;
   }
 
-  .dashboard-welcome {
-    flex-direction: column;
+  .dashboard-summary-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "workouts"
+      "duration"
+      "streak";
+  }
+
+  .dashboard-greeting {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .dashboard-date {
+    justify-self: start;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
   }
 }

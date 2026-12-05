@@ -61,6 +61,14 @@ test('shows the signed-in user recent activities and activity breakdown', async 
     </MemoryRouter>
   );
 
+  const greeting = screen.getByRole('heading', {
+    name: /Good (morning|afternoon|evening), Ada/,
+  });
+  const dashboardHeader = greeting.closest('.dashboard-welcome');
+  expect(dashboardHeader).not.toBeNull();
+  expect(greeting).toHaveClass('dashboard-heading');
+  expect(within(dashboardHeader).getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
+
   const recentActivities = await screen.findByRole('list', {
     name: 'Recent activities',
   });
