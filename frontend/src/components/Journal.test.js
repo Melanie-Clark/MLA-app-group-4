@@ -45,6 +45,22 @@ test('loads exercises for the selected week and displays their details', async (
   );
 });
 
+test('formats journal exercise durations in hours and minutes when appropriate', async () => {
+  getWeeklyExercises.mockResolvedValue({
+    data: [
+      { _id: 'activity-1', duration: 300, exerciseType: 'Gym' },
+      { _id: 'activity-2', duration: 120, exerciseType: 'Running' },
+      { _id: 'activity-3', duration: 60, exerciseType: 'Yoga' },
+    ],
+  });
+
+  renderJournal();
+
+  expect(await screen.findByText('5 hours 0 mins')).toBeInTheDocument();
+  expect(screen.getByText('2 hours 0 mins')).toBeInTheDocument();
+  expect(screen.getByText('1 hour 0 mins')).toBeInTheDocument();
+});
+
 test('shows an empty state with a link to log an activity', async () => {
   renderJournal();
 

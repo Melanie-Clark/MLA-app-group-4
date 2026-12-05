@@ -20,6 +20,7 @@ import {
 import { getWeeklyExercises } from '../api';
 import { getActivityDetails, getActivityLabel } from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
+import formatDuration from '../shared/formatDuration';
 import './Journal.css';
 
 const Journal = ({ currentUser }) => {
@@ -215,7 +216,7 @@ const Journal = ({ currentUser }) => {
                   fontWeight={600}
                   variant="body2"
                 >
-                  {exercise.totalDuration ?? exercise.duration ?? 0} mins
+                  {formatDuration(exercise.totalDuration ?? exercise.duration ?? 0)}
                 </Typography>
 
                 <Box className="journal-exercise-actions">
