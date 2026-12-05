@@ -13,40 +13,14 @@ import {
 import {
   ChevronLeft,
   ChevronRight,
-  DirectionsRun,
-  DirectionsBike,
-  Pool,
-  FitnessCenter,
-  MoreHoriz,
   EditOutlined,
   MonitorHeart,
-  VisibilityOutlined,
+  DeleteOutlined,
 } from '@mui/icons-material';
 import { getWeeklyExercises } from '../api';
+import { getActivityDetails, getActivityLabel } from '../shared/activities';
+import { MISSING_DESCRIPTION } from '../shared/constants';
 import './Journal.css';
-
-const activities = {
-  Gym: {
-    label: 'Strength',
-    Icon: FitnessCenter,
-    color: '#e9459b',
-  },
-  Running: {
-    label: 'Running',
-    Icon: DirectionsRun,
-    color: '#4285f4',
-  },
-  Cycling: {
-    label: 'Cycling',
-    Icon: DirectionsBike,
-    color: '#00a878',
-  },
-  Swimming: {
-    label: 'Swimming',
-    Icon: Pool,
-    color: '#ff9800',
-  },
-};
 
 const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(moment().startOf('isoWeek').toDate());
@@ -186,20 +160,14 @@ const Journal = ({ currentUser }) => {
             variant="contained"
             className="journal-track-activity"
           >
-            Track an activity
+            Log an activity
           </Button>
         </Paper>
       ) : (
         <Box className="journal-exercise-list">
           {sortedExercises.map((exercise, index) => {
-            const activity =
-              activities[exercise.exerciseType] || {
-                label: exercise.exerciseType || 'Other',
-                Icon: MoreHoriz,
-                color: '#757575',
-              };
-
-            const { label, Icon, color } = activity;
+            const { Icon, color } = getActivityDetails(exercise.exerciseType);
+            const label = getActivityLabel(exercise.exerciseType);
 
             return (
               <Paper
@@ -238,7 +206,7 @@ const Journal = ({ currentUser }) => {
                     variant="body2"
                     color="text.secondary"
                   >
-                    {exercise.description || 'No description'}
+                    {exercise.description || MISSING_DESCRIPTION}
                   </Typography>
                 </Box>
 
@@ -260,11 +228,11 @@ const Journal = ({ currentUser }) => {
                   </IconButton>
 
                   <IconButton
-                    aria-label={`View ${label}`}
+                    aria-label={`Delete ${label}`}
                     disabled
-                    title="View functionality coming soon"
+                    title="Delete functionality coming soon"
                   >
-                    <VisibilityOutlined fontSize="small" />
+                    <DeleteOutlined fontSize="small" />
                   </IconButton>
                 </Box>
               </Paper>
