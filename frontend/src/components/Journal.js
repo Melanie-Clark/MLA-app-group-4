@@ -15,7 +15,7 @@ import {
   ChevronRight,
   EditOutlined,
   MonitorHeart,
-  VisibilityOutlined,
+  DeleteOutlined,
 } from '@mui/icons-material';
 import { getWeeklyExercises } from '../api';
 import { getActivityDetails, getActivityLabel } from '../shared/activities';
@@ -162,7 +162,7 @@ const Journal = ({ currentUser }) => {
             variant="contained"
             className="journal-track-activity"
           >
-            Track an activity
+            Log an activity
           </Button>
         </Paper>
       ) : (
@@ -230,11 +230,11 @@ const Journal = ({ currentUser }) => {
                   </IconButton>
 
                   <IconButton
-                  aria-label={`View ${label}`}
+                    aria-label={`Delete ${label}`}
                     disabled
-                  title="View functionality coming soon"
+                    title="Delete functionality coming soon"
                   >
-                    <VisibilityOutlined fontSize="small" />
+                    <DeleteOutlined fontSize="small" />
                   </IconButton>
                 </Box>
               </Paper>
