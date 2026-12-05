@@ -6,16 +6,13 @@ import {
   Box,
   Button,
   CircularProgress,
-  IconButton,
   Paper,
   Typography,
 } from '@mui/material';
 import {
   ChevronLeft,
   ChevronRight,
-  EditOutlined,
   MonitorHeart,
-  DeleteOutlined,
 } from '@mui/icons-material';
 import { getWeeklyExercises } from '../api';
 import { getActivityDetails, getActivityLabel } from '../shared/activities';
@@ -108,7 +105,7 @@ const Journal = ({ currentUser }) => {
           Weekly exercise journal
         </Typography>
         <Typography color="text.secondary">
-          View, edit or delete your workouts.
+          View your workouts
         </Typography>
       </Box>
 
@@ -219,23 +216,6 @@ const Journal = ({ currentUser }) => {
                   {formatDuration(exercise.totalDuration ?? exercise.duration ?? 0)}
                 </Typography>
 
-                <Box className="journal-exercise-actions">
-                  <IconButton
-                    aria-label={`Edit ${label}`}
-                    disabled
-                    title="Edit functionality coming soon"
-                  >
-                    <EditOutlined fontSize="small" />
-                  </IconButton>
-
-                  <IconButton
-                    aria-label={`Delete ${label}`}
-                    disabled
-                    title="Delete functionality coming soon"
-                  >
-                    <DeleteOutlined fontSize="small" />
-                  </IconButton>
-                </Box>
               </Paper>
             );
           })}

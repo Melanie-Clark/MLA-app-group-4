@@ -35,7 +35,6 @@ test('loads exercises for the selected week and displays their details', async (
   expect(await screen.findByText('Gym')).toBeInTheDocument();
   expect(screen.getByText('Lower body session')).toBeInTheDocument();
   expect(screen.getByText('45 mins')).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Delete Gym' })).toBeDisabled();
 
   const weekStart = moment().startOf('isoWeek');
   expect(getWeeklyExercises).toHaveBeenCalledWith(
