@@ -49,9 +49,7 @@ const activities = {
 };
 
 const Journal = ({ currentUser }) => {
-  const [startDate, setStartDate] = useState(
-    moment().startOf('isoWeek').toDate()
-  );
+  const [startDate, setStartDate] = useState(moment().startOf('isoWeek').toDate());
   const [exercises, setExercises] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');

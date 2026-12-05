@@ -49,9 +49,9 @@ test('shows the signed-in user recent activities and activity breakdown', async 
   getWeeklyExercises.mockResolvedValue({ data: [] });
   getActivityBreakdown.mockResolvedValue({
     data: [
-      { _id: 'Gym', count: 2, duration: 90 },
-      { _id: 'Running', count: 1, duration: 30 },
-      { _id: 'Yoga', count: 1, duration: 20 },
+      { _id: 'Gym', count: 2, duration: 90, duration: 90 },
+      { _id: 'Running', count: 1, duration: 30, duration: 30 },
+      { _id: 'Yoga', count: 1, duration: 45, duration: 20 },
     ],
   });
 
