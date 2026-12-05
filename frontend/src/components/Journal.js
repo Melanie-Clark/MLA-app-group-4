@@ -98,7 +98,7 @@ const Journal = ({ currentUser }) => {
   };
 
   const sortedExercises = [...exercises].sort((a, b) =>
-    moment(a.date).valueOf() - moment(b.date).valueOf()
+    moment(b.date).valueOf() - moment(a.date).valueOf()
   );
 
   return (

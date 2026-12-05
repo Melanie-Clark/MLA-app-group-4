@@ -61,6 +61,41 @@ test('formats journal exercise durations in hours and minutes when appropriate',
   expect(screen.getByText('1 hour 0 mins')).toBeInTheDocument();
 });
 
+test('displays the most recent journal activity first', async () => {
+  const weekStart = moment().startOf('isoWeek');
+  getWeeklyExercises.mockResolvedValue({
+    data: [
+      {
+        _id: 'activity-oldest',
+        date: weekStart.clone().add(1, 'day').toISOString(),
+        exerciseType: 'Gym',
+        description: 'Oldest session',
+      },
+      {
+        _id: 'activity-newest',
+        date: weekStart.clone().add(4, 'days').toISOString(),
+        exerciseType: 'Gym',
+        description: 'Newest session',
+      },
+      {
+        _id: 'activity-middle',
+        date: weekStart.clone().add(2, 'days').toISOString(),
+        exerciseType: 'Gym',
+        description: 'Middle session',
+      },
+    ],
+  });
+
+  const { container } = renderJournal();
+
+  await screen.findByText('Newest session');
+  const activityCards = [...container.querySelectorAll('.journal-exercise-card')];
+  expect(activityCards).toHaveLength(3);
+  expect(activityCards[0]).toHaveTextContent('Newest session');
+  expect(activityCards[1]).toHaveTextContent('Middle session');
+  expect(activityCards[2]).toHaveTextContent('Oldest session');
+});
+
 test('shows an empty state with a link to log an activity', async () => {
   renderJournal();
 
