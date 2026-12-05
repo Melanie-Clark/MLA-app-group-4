@@ -301,8 +301,8 @@ const Dashboard = ({ currentUser, children }) => {
         <Box className="dashboard-content">
           {children || (
             <>
-              <Box className="dashboard-welcome" sx={{ alignItems: 'stretch' }}>
-                <Box>
+              <Box className="dashboard-welcome">
+                <Box className="dashboard-title">
                   <Typography
                     component="h1"
                     variant="h3"
@@ -315,21 +315,14 @@ const Dashboard = ({ currentUser, children }) => {
                     Here&apos;s your activity overview:
                   </Typography>
                 </Box>
-                <Box
-                  sx={{
-                    flex: 1,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    textAlign: 'center',
-                    height: '100%'
-                  }}
+                <Typography
+                  component="h2"
+                  variant="h3"
+                  fontWeight={600}
+                  className="dashboard-heading dashboard-greeting"
                 >
-                  <Typography component="h1" variant="h3">
-                    {getGreeting()}, {currentUser}
-                  </Typography>
-                </Box>
+                  {getGreeting()}, {currentUser}
+                </Typography>
                 <Paper className="dashboard-date" elevation={0} sx={{ alignSelf: 'flex-start' }}>
                   <Typography variant="caption" color="text.secondary">Today</Typography>
                   <Typography variant="body2" fontWeight={600}>{today}</Typography>
@@ -337,83 +330,85 @@ const Dashboard = ({ currentUser, children }) => {
               </Box>
 
               {/* Summary statistics */}
-              <Box className="dashboard-summary-statistics">
-                <SummaryCard
-                  value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : weeklySummary.workoutCount}
-                  icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
-                  supportingText="Workouts this week"
-                  supportingTextAction={
-                    <Tooltip
-                      title="Workouts this week (Sunday - Saturday)"
-                      arrow
-                      placement="top"
-                    >
-                      <IconButton aria-label="Weekly workout information"
-                        sx={{
-                          p: 0,
-                          top: '-3px',
-                        }}>
-                        <InfoOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  }
-                />
-              </Box>
+              <Box className="dashboard-summary-grid">
+                <Box className="dashboard-summary-statistics dashboard-workouts-summary">
+                  <SummaryCard
+                    value={isLoadingWeeklySummary ? '...' : weeklySummaryError ? '—' : weeklySummary.workoutCount}
+                    icon={<FitnessCenter aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
+                    supportingText="Workouts this week"
+                    supportingTextAction={
+                      <Tooltip
+                        title="Workouts this week (Sunday - Saturday)"
+                        arrow
+                        placement="top"
+                      >
+                        <IconButton aria-label="Weekly workout information"
+                          sx={{
+                            p: 0,
+                            top: '-3px',
+                          }}>
+                          <InfoOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    }
+                  />
+                </Box>
 
-              <Box className="dashboard-summary-statistics">
-                <SummaryCard
-                  value={
-                    isLoadingWeeklySummary
+                <Box className="dashboard-summary-statistics dashboard-duration-summary">
+                  <SummaryCard
+                    value={
+                      isLoadingWeeklySummary
+                        ? '...'
+                        : weeklySummaryError
+                          ? '—'
+                          : formatWeeklyDuration(weeklySummary.totalDuration)
+                    }
+                    icon={<AccessTime aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
+                    supportingText="Total exercise time this week"
+                    supportingTextAction={
+                      <Tooltip
+                        title="Total exercise time this week (Sunday - Saturday)"
+                        arrow
+                        placement="top"
+                      >
+                        <IconButton aria-label="Weekly exercise time information"
+                          sx={{
+                            p: 0,
+                            top: '-3px',
+                          }}>
+                          <InfoOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    }
+                  />
+                </Box>
+
+                <Box className="dashboard-summary-statistics dashboard-streak-summary">
+                  <SummaryCard
+                    value={isLoadingWeeklySummary
                       ? '...'
                       : weeklySummaryError
                         ? '—'
-                        : formatWeeklyDuration(weeklySummary.totalDuration)
-                  }
-                  icon={<AccessTime aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
-                  supportingText="Total exercise time this week"
-                  supportingTextAction={
-                    <Tooltip
-                      title="Total exercise time this week (Sunday - Saturday)"
-                      arrow
-                      placement="top"
-                    >
-                      <IconButton aria-label="Weekly exercise time information"
-                        sx={{
-                          p: 0,
-                          top: '-3px',
-                        }}>
-                        <InfoOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  }
-                />
-              </Box>
-
-              <Box className="dashboard-summary-statistics">
-                <SummaryCard
-                  value={isLoadingWeeklySummary
-                    ? '...'
-                    : weeklySummaryError
-                      ? '—'
-                      : `${weeklySummary.dayStreak} ${weeklySummary.dayStreak === 1 ? 'day' : 'days'}`}
-                  icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
-                  supportingText="Day streak this week"
-                  supportingTextAction={
-                    <Tooltip
-                      title="Consecutive days of activity this week (Sunday - Saturday)"
-                      arrow
-                      placement="top"
-                    >
-                      <IconButton aria-label="Day streak information"
-                        sx={{
-                          p: 0,
-                          top: '-3px',
-                        }}>
-                        <InfoOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  }
-                />
+                        : `${weeklySummary.dayStreak} ${weeklySummary.dayStreak === 1 ? 'day' : 'days'}`}
+                    icon={<LocalFireDepartment aria-hidden="true" sx={{ fontSize: summaryCardIconFontSize }} />}
+                    supportingText="Day streak this week"
+                    supportingTextAction={
+                      <Tooltip
+                        title="Consecutive days of activity this week (Sunday - Saturday)"
+                        arrow
+                        placement="top"
+                      >
+                        <IconButton aria-label="Day streak information"
+                          sx={{
+                            p: 0,
+                            top: '-3px',
+                          }}>
+                          <InfoOutlinedIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    }
+                  />
+                </Box>
               </Box>
               {weeklySummaryError && (
                 <Alert severity="error" sx={{ gridColumn: '1 / -1', mt: 1 }}>
