@@ -119,6 +119,23 @@ test('shows a shared placeholder when a recent activity has no description', asy
   expect(within(recentActivities).getByText('-')).toBeInTheDocument();
 });
 
+test('shows an explanation tooltip for recent activity', async () => {
+  getRecentExercises.mockResolvedValue({ data: [] });
+  getWeeklyExercises.mockResolvedValue({ data: [] });
+  getActivityBreakdown.mockResolvedValue({ data: [] });
+
+  render(
+    <MemoryRouter>
+      <Dashboard currentUser="Ada" onLogout={jest.fn()} />
+    </MemoryRouter>
+  );
+
+  fireEvent.mouseOver(screen.getByRole('button', { name: 'Recent activity information' }));
+
+  expect(await screen.findByRole('tooltip'))
+    .toHaveTextContent('Last 3 activities');
+});
+
 test('populates summary cards using only activities from the current week', async () => {
   const today = new Date();
   const isoWeekday = moment(today).isoWeekday();

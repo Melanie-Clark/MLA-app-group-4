@@ -114,6 +114,17 @@
   gap: 12px;
 }
 
+.dashboard-recent-title-group {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard-recent-info-button.MuiIconButton-root {
+  padding: 2px;
+}
+
 .dashboard-view-journal-link {
   color: #e9459b;
   font-size: 0.875rem;
@@ -130,12 +141,13 @@
 
 .dashboard-recent-empty {
   display: flex;
-  min-height: 220px;
+  min-height: 240px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 24px 12px 8px;
+  padding: 48px 12px 8px;
+  box-sizing: border-box;
   text-align: center;
 }
 
