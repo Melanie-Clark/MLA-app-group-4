@@ -6,16 +6,16 @@ import {
   Box,
   Button,
   CircularProgress,
-  IconButton,
+  IconButton, // placeholder for future edit/delete functionality
   Paper,
   Typography,
 } from '@mui/material';
 import {
   ChevronLeft,
   ChevronRight,
-  EditOutlined,
+  EditOutlined, //placeholder for future edit functionality
   MonitorHeart,
-  DeleteOutlined,
+  DeleteOutlined, // placeholder for future delete functionality
 } from '@mui/icons-material';
 import { getWeeklyExercises } from '../api';
 import { getActivityDetails, getActivityLabel } from '../shared/activities';
@@ -218,6 +218,7 @@ const Journal = ({ currentUser }) => {
                   {exercise.totalDuration ?? exercise.duration ?? 0} mins
                 </Typography>
 
+                {/* Placeholder edit & delete buttons for future functionality
                 <Box className="journal-exercise-actions">
                   <IconButton
                     aria-label={`Edit ${label}`}
@@ -235,6 +236,7 @@ const Journal = ({ currentUser }) => {
                     <DeleteOutlined fontSize="small" />
                   </IconButton>
                 </Box>
+                */}
               </Paper>
             );
           })}
