@@ -25,6 +25,7 @@ import {
 } from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
 import formatDuration from '../shared/formatDuration';
+import { getIsoWeekRange } from '../shared/isoWeek';
 import SummaryCard from './SummaryCard';
 import './Dashboard.css';
 
@@ -49,19 +50,11 @@ const formatActivityDate = (date) => {
   };
 };
 
-const getCurrentWeekRange = (date = new Date()) => {
-  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  start.setDate(start.getDate() - start.getDay());
-  const end = new Date(start);
-  end.setDate(end.getDate() + 7);
-  return { start, end };
-};
-
 const createWeeklySummary = (exercises, date = new Date()) => {
-  const { start, end } = getCurrentWeekRange(date);
+  const { start, endExclusive } = getIsoWeekRange(date);
   const currentWeekExercises = exercises.filter(({ date: exerciseDate }) => {
     const parsedDate = new Date(exerciseDate);
-    return parsedDate >= start && parsedDate < end;
+    return parsedDate >= start && parsedDate < endExclusive;
   });
   const activeDays = new Set(
     currentWeekExercises.map(({ date: exerciseDate }) => new Date(exerciseDate).toDateString())
@@ -256,9 +249,13 @@ const Dashboard = ({ currentUser, children }) => {
     };
 
     const loadWeeklySummary = async () => {
-      const { start, end } = getCurrentWeekRange();
+      const { start, endExclusive } = getIsoWeekRange();
       try {
-        const response = await getWeeklyExercises(currentUser, start.toISOString(), end.toISOString());
+        const response = await getWeeklyExercises(
+          currentUser,
+          start.toISOString(),
+          endExclusive.toISOString()
+        );
         if (isMounted) {
           setWeeklyExercises(response.data);
         }
@@ -325,7 +322,7 @@ const Dashboard = ({ currentUser, children }) => {
                     supportingText="Workouts this week"
                     supportingTextAction={
                       <Tooltip
-                        title="Workouts this week (Sunday - Saturday)"
+                        title="Workouts this week (Monday - Sunday)"
                         arrow
                         placement="top"
                       >
@@ -354,7 +351,7 @@ const Dashboard = ({ currentUser, children }) => {
                     supportingText="Total exercise time this week"
                     supportingTextAction={
                       <Tooltip
-                        title="Total exercise time this week (Sunday - Saturday)"
+                        title="Total exercise time this week (Monday - Sunday)"
                         arrow
                         placement="top"
                       >
@@ -381,7 +378,7 @@ const Dashboard = ({ currentUser, children }) => {
                     supportingText="Day streak this week"
                     supportingTextAction={
                       <Tooltip
-                        title="Consecutive days of activity this week (Sunday - Saturday)"
+                        title="Consecutive days of activity this week (Monday - Sunday)"
                         arrow
                         placement="top"
                       >
