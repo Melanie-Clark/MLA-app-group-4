@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import moment from 'moment';
 import { MemoryRouter } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
 import Dashboard from './Dashboard';
@@ -120,9 +121,9 @@ test('shows a shared placeholder when a recent activity has no description', asy
 
 test('populates summary cards using only activities from the current week', async () => {
   const today = new Date();
-  const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay());
-  const nextWeekStart = new Date(weekStart);
-  nextWeekStart.setDate(nextWeekStart.getDate() + 7);
+  const isoWeekday = moment(today).isoWeekday();
+  const weekStart = moment(today).startOf('isoWeek').toDate();
+  const nextWeekStart = moment(weekStart).add(1, 'week').toDate();
   const minutesPerActivity = 15;
   const expectedDurationByDayCount = [
     '15 mins',
@@ -133,7 +134,7 @@ test('populates summary cards using only activities from the current week', asyn
     '1 hour 30 mins',
     '1 hour 45 mins',
   ];
-  const weeklyActivities = Array.from({ length: today.getDay() + 1 }, (_, index) => {
+  const weeklyActivities = Array.from({ length: isoWeekday }, (_, index) => {
     const date = new Date(weekStart);
     date.setDate(date.getDate() + index);
     return { date: date.toISOString(), duration: minutesPerActivity };
@@ -154,13 +155,13 @@ test('populates summary cards using only activities from the current week', asyn
 
   expect(
     await screen.findByText(
-      expectedDurationByDayCount[today.getDay()],
+      expectedDurationByDayCount[isoWeekday - 1],
       {},
       { timeout: 5000 }
     )
   ).toBeInTheDocument();
   expect(
-    screen.getByText(`${today.getDay() + 1} ${today.getDay() + 1 === 1 ? 'day' : 'days'}`)
+    screen.getByText(`${isoWeekday} ${isoWeekday === 1 ? 'day' : 'days'}`)
   ).toBeInTheDocument();
   expect(getWeeklyExercises).toHaveBeenCalledWith(
     'Ada',

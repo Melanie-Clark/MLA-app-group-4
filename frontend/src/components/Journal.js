@@ -18,10 +18,11 @@ import { getWeeklyExercises } from '../api';
 import { getActivityDetails, getActivityLabel } from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
 import formatDuration from '../shared/formatDuration';
+import { getIsoWeekRange } from '../shared/isoWeek';
 import './Journal.css';
 
 const Journal = ({ currentUser }) => {
-  const [startDate, setStartDate] = useState(moment().startOf('isoWeek').toDate());
+  const [startDate, setStartDate] = useState(() => getIsoWeekRange().start);
   const [exercises, setExercises] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
@@ -37,8 +38,7 @@ const Journal = ({ currentUser }) => {
       setExercises([]);
 
       try {
-        const weekStart = moment(startDate).startOf('isoWeek');
-        const weekEnd = weekStart.clone().add(1, 'week');
+        const { start: weekStart, endExclusive: weekEnd } = getIsoWeekRange(startDate);
         const response = await getWeeklyExercises(
           currentUser,
           weekStart.toISOString(),
@@ -76,10 +76,9 @@ const Journal = ({ currentUser }) => {
 
   const changeWeek = (direction) => {
     setStartDate((previousDate) =>
-      moment(previousDate)
-        .add(direction, 'weeks')
-        .startOf('isoWeek')
-        .toDate()
+      getIsoWeekRange(
+        moment(previousDate).add(direction, 'weeks').toDate()
+      ).start
     );
   };
 

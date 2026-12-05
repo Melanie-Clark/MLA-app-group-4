@@ -37,6 +37,11 @@ test('loads exercises for the selected week and displays their details', async (
   expect(screen.getByText('45 mins')).toBeInTheDocument();
 
   const weekStart = moment().startOf('isoWeek');
+  const weekEnd = weekStart.clone().endOf('isoWeek');
+  const expectedDateRange = weekStart.isSame(weekEnd, 'month')
+    ? `${weekStart.format('D')} – ${weekEnd.format('D MMM YYYY')}`
+    : `${weekStart.format('D MMM')} – ${weekEnd.format('D MMM YYYY')}`;
+  expect(screen.getByText(expectedDateRange)).toBeInTheDocument();
   expect(getWeeklyExercises).toHaveBeenCalledWith(
     'Ada',
     weekStart.toISOString(),
