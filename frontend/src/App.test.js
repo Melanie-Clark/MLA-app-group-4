@@ -3,16 +3,18 @@ import axios from 'axios';
 import { getActivityBreakdown, getRecentExercises } from './api';
 import App from './App';
 
-const EMPTY_ACTIVITIES_MESSAGE =
-  'No activities yet. Log your first activity to see it here.';
-
 const signInSession = (username) => {
   sessionStorage.setItem('isLoggedIn', 'true');
   sessionStorage.setItem('currentUser', username);
 };
 
 const expectEmptyActivities = async () => {
-  expect(await screen.findByText(EMPTY_ACTIVITIES_MESSAGE)).toBeInTheDocument();
+  expect(await screen.findByRole('heading', {
+    name: 'Your fitness journey starts here!',
+  })).toBeInTheDocument();
+  expect(screen.getByText('Log your first workout to track your progress.')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Log your first workout' }))
+    .toHaveAttribute('href', '/logActivity');
 };
 
 beforeEach(() => {

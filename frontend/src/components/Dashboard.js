@@ -426,11 +426,28 @@ const Dashboard = ({ currentUser, children }) => {
                   )}
                   {!recentExercisesError && !isLoadingRecentExercises && recentExercises.length === 0 && (
                     <Box className="dashboard-recent-empty">
-                      <Typography color="text.secondary">
-                        No activities yet. Log your first activity to see it here.
-                      </Typography>
-                      <Button component={NavLink} to="/logActivity" variant="contained" sx={{ mt: 2 }}>
-                        Log an activity
+                      <Box className="dashboard-recent-empty-icon">
+                        <FitnessCenter aria-hidden="true" />
+                      </Box>
+                      <Box className="dashboard-recent-empty-copy">
+                        <Typography
+                          component="h3"
+                          variant="subtitle1"
+                          className="dashboard-recent-empty-title"
+                        >
+                          Your fitness journey starts here!
+                        </Typography>
+                        <Typography color="text.secondary" variant="body2">
+                          Log your first workout to track your progress.
+                        </Typography>
+                      </Box>
+                      <Button
+                        component={NavLink}
+                        to="/logActivity"
+                        variant="contained"
+                        className="dashboard-first-workout-button"
+                      >
+                        Log your first workout
                       </Button>
                     </Box>
                   )}

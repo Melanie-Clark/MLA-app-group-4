@@ -129,7 +129,44 @@
 }
 
 .dashboard-recent-empty {
-  padding: 24px 0 8px;
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 12px 8px;
+  text-align: center;
+}
+
+.dashboard-recent-empty-icon {
+  display: flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #fce8f2;
+  color: #e9459b;
+}
+
+.dashboard-recent-empty-icon svg {
+  font-size: 28px;
+}
+
+.dashboard-recent-empty-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.dashboard-recent-empty-title {
+  font-weight: 600 !important;
+}
+
+.dashboard-first-workout-button.MuiButton-root {
+  margin-top: 4px;
+  text-transform: none;
+  font-weight: 600;
 }
 
 .dashboard-activity-list {

@@ -38,6 +38,12 @@
   background-color: #d72f89;
 }
 
+.journal-navigation .MuiButton-root.Mui-disabled,
+.journal-navigation .MuiButton-root.Mui-disabled:hover {
+  background-color: #e0e0e0;
+  color: #757575;
+}
+
 .journal-date-range {
   text-align: center;
   font-size: 14px;

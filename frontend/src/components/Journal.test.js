@@ -1,15 +1,17 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import moment from 'moment';
 import { MemoryRouter } from 'react-router-dom';
-import { getWeeklyExercises } from '../api';
+import { getRecentExercises, getWeeklyExercises } from '../api';
 import Journal from './Journal';
 
 jest.mock('../api', () => ({
+  getRecentExercises: jest.fn(),
   getWeeklyExercises: jest.fn(),
 }));
 
 beforeEach(() => {
   jest.clearAllMocks();
+  getRecentExercises.mockResolvedValue({ data: [] });
   getWeeklyExercises.mockResolvedValue({ data: [] });
 });
 
@@ -104,17 +106,65 @@ test('shows an empty state with a link to log an activity', async () => {
   renderJournal();
 
   expect(await screen.findByRole('heading', {
-    name: 'No workouts recorded this week',
+    name: 'Your fitness journey starts here!',
   })).toBeInTheDocument();
-  expect(screen.getByText('Log your first workout to start tracking your progress.'))
+  expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
+  expect(screen.getByText('Log your first workout to track your progress'))
     .toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Log an activity' }))
     .toHaveAttribute('href', '/logActivity');
 });
 
+test('shows encouraging copy for an empty week when activities exist', async () => {
+  getRecentExercises.mockResolvedValue({
+    data: [{ _id: 'activity-1', exerciseType: 'Gym' }],
+  });
+
+  renderJournal();
+
+  expect(await screen.findByRole('heading', { name: 'Ready to get moving?' }))
+    .toBeInTheDocument();
+  expect(screen.getByText('Your next workout starts whenever you are.'))
+    .toBeInTheDocument();
+  expect(screen.queryByText('Log your first workout to track your progress'))
+    .not.toBeInTheDocument();
+});
+
+test('uses encouraging copy for an empty previous week', async () => {
+  getRecentExercises.mockResolvedValue({
+    data: [{ _id: 'activity-1', exerciseType: 'Gym' }],
+  });
+
+  renderJournal();
+
+  await screen.findByRole('heading', { name: 'Ready to get moving?' });
+  fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
+
+  expect(await screen.findByRole('heading', { name: 'Ready to get moving?' }))
+    .toBeInTheDocument();
+  expect(screen.getByText('Your next workout starts whenever you are.'))
+    .toBeInTheDocument();
+});
+
+test('enables Next for past weeks and disables it again on the current week', async () => {
+  renderJournal();
+  await screen.findByRole('heading', { name: 'Your fitness journey starts here!' });
+
+  const nextButton = screen.getByRole('button', { name: 'Next' });
+  expect(nextButton).toBeDisabled();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
+  await waitFor(() => expect(getWeeklyExercises).toHaveBeenCalledTimes(2));
+  await waitFor(() => expect(nextButton).toBeEnabled());
+
+  fireEvent.click(nextButton);
+  await waitFor(() => expect(getWeeklyExercises).toHaveBeenCalledTimes(3));
+  await waitFor(() => expect(nextButton).toBeDisabled());
+});
+
 test('requests exercises again when navigating to another week', async () => {
   renderJournal();
-  await screen.findByRole('heading', { name: 'No workouts recorded this week' });
+  await screen.findByRole('heading', { name: 'Your fitness journey starts here!' });
 
   fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
 
