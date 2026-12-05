@@ -14,7 +14,7 @@ import {
   ChevronRight,
   MonitorHeart,
 } from '@mui/icons-material';
-import { getWeeklyExercises } from '../api';
+import { getRecentExercises, getWeeklyExercises } from '../api';
 import { getActivityDetails, getActivityLabel } from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
 import formatDuration from '../shared/formatDuration';
@@ -24,6 +24,7 @@ import './Journal.css';
 const Journal = ({ currentUser }) => {
   const [startDate, setStartDate] = useState(() => getIsoWeekRange().start);
   const [exercises, setExercises] = useState([]);
+  const [hasRecordedActivities, setHasRecordedActivities] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -39,16 +40,16 @@ const Journal = ({ currentUser }) => {
 
       try {
         const { start: weekStart, endExclusive: weekEnd } = getIsoWeekRange(startDate);
-        const response = await getWeeklyExercises(
-          currentUser,
-          weekStart.toISOString(),
-          weekEnd.toISOString()
-        );
+        const [weeklyResponse, recentResponse] = await Promise.all([
+          getWeeklyExercises(currentUser, weekStart.toISOString(), weekEnd.toISOString()),
+          getRecentExercises(currentUser),
+        ]);
 
         if (!isActive) return;
 
-        if (Array.isArray(response.data)) {
-          setExercises(response.data);
+        if (Array.isArray(weeklyResponse.data) && Array.isArray(recentResponse.data)) {
+          setExercises(weeklyResponse.data);
+          setHasRecordedActivities(recentResponse.data.length > 0);
         } else {
           setErrorMessage('Unable to load journal entries.');
         }
@@ -96,12 +97,21 @@ const Journal = ({ currentUser }) => {
   const sortedExercises = [...exercises].sort((a, b) =>
     moment(b.date).valueOf() - moment(a.date).valueOf()
   );
+  const selectedWeekStart = moment(startDate);
+  const currentWeekStart = moment().startOf('isoWeek');
+  const isCurrentWeek = selectedWeekStart.isSame(currentWeekStart, 'day');
+  const emptyStateTitle = !hasRecordedActivities
+    ? 'Your fitness journey starts here!'
+    : 'Ready to get moving?';
+  const emptyStateMessage = !hasRecordedActivities
+    ? 'Log your first workout to track your progress'
+    : 'Your next workout starts whenever you are.';
 
   return (
     <Box className="journal-page">
       <Box className="journal-heading">
         <Typography component="h1" variant="h3" fontWeight={600}>
-          Weekly exercise journal
+          Weekly Exercise Journal
         </Typography>
         <Typography color="text.secondary">
           View your workouts
@@ -128,6 +138,7 @@ const Journal = ({ currentUser }) => {
           variant="contained"
           endIcon={<ChevronRight />}
           onClick={() => changeWeek(1)}
+          disabled={isCurrentWeek}
         >
           Next
         </Button>
@@ -146,10 +157,10 @@ const Journal = ({ currentUser }) => {
             <MonitorHeart aria-hidden="true" />
           </Box>
           <Typography component="h2" variant="h5" fontWeight={600}>
-            No workouts recorded this week
+            {emptyStateTitle}
           </Typography>
           <Typography color="text.secondary">
-            Log your first workout to start tracking your progress.
+            {emptyStateMessage}
           </Typography>
           <Button
             component={NavLink}
