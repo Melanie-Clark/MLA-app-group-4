@@ -56,6 +56,7 @@
   padding: 16px;
   border-radius: 10px !important;
   background-color: #fff;
+  border: 1px solid #eef0f4;
   min-height: 72px;
   box-sizing: border-box;
 }
@@ -106,10 +107,47 @@
 }
 
 .journal-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 420px;
   padding: 40px 24px;
-  text-align: center;
   border-radius: 10px !important;
   background-color: #fff;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.journal-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background-color: #fce8f2;
+  color: #e9459b;
+}
+
+.journal-empty-icon svg {
+  font-size: 56px;
+}
+
+.journal-track-activity.MuiButton-root {
+  margin-top: 16px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  background-color: #e9459b;
+  color: #fff;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.journal-track-activity.MuiButton-root:hover {
+  background-color: #d72f89;
 }
 
 .journal-feedback {
