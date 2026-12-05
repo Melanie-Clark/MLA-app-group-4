@@ -24,6 +24,7 @@ import {
   getActivityLabel,
 } from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
+import formatDuration from '../shared/formatDuration';
 import SummaryCard from './SummaryCard';
 import './Dashboard.css';
 
@@ -164,20 +165,6 @@ const createBreakdown = (activities, chartView) => {
       )).join(', ')})`
       : '#e8e8e8',
   };
-};
-
-const formatDuration = (totalMinutes) => {
-  if (!totalMinutes || totalMinutes <= 0) return '0 mins';
-
-  const hours = Math.floor(totalMinutes / 60);
-  const mins = totalMinutes % 60;
-
-  if (hours === 0) {
-    return `${mins} mins`;
-  }
-
-  const hourLabel = hours === 1 ? 'hour' : 'hours';
-  return `${hours} ${hourLabel} ${mins} mins`;
 };
 
 const Dashboard = ({ currentUser, children }) => {
