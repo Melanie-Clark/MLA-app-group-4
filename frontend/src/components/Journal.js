@@ -219,25 +219,6 @@ const Journal = ({ currentUser }) => {
                   {formatDuration(exercise.totalDuration ?? exercise.duration ?? 0)}
                 </Typography>
 
-                {/* Placeholder edit & delete buttons for future functionality
-                <Box className="journal-exercise-actions">
-                  <IconButton
-                    aria-label={`Edit ${label}`}
-                    disabled
-                    title="Edit functionality coming soon"
-                  >
-                    <EditOutlined fontSize="small" />
-                  </IconButton>
-
-                  <IconButton
-                    aria-label={`Delete ${label}`}
-                    disabled
-                    title="Delete functionality coming soon"
-                  >
-                    <DeleteOutlined fontSize="small" />
-                  </IconButton>
-                </Box>
-                */}
               </Paper>
             );
           })}
