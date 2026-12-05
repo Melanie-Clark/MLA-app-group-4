@@ -13,11 +13,10 @@ import {
 import {
   ChevronLeft,
   ChevronRight,
-  MoreHoriz,
   EditOutlined,
   DeleteOutlined,
 } from '@mui/icons-material';
-import { ACTIVITY_ICONS, getActivityLabel } from '../shared/activities';
+import { getActivityDetails, getActivityLabel } from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
 import './Journal.css';
 
@@ -152,10 +151,7 @@ const Journal = ({ currentUser }) => {
       ) : (
         <Box className="journal-exercise-list">
           {sortedExercises.map((exercise, index) => {
-            const { Icon, color } = ACTIVITY_ICONS[exercise.exerciseType] || {
-              Icon: MoreHoriz,
-              color: '#757575',
-            };
+            const { Icon, color } = getActivityDetails(exercise.exerciseType);
             const label = getActivityLabel(exercise.exerciseType);
 
             return (

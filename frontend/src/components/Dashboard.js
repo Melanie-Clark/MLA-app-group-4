@@ -11,7 +11,6 @@ import {
 } from '@mui/material';
 import {
   FitnessCenter,
-  Grain,
   AccessTime,
   LocalFireDepartment,
 } from '@mui/icons-material';
@@ -19,7 +18,11 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { getActivityBreakdown, getRecentExercises, getWeeklyExercises } from '../api';
-import { ACTIVITY_ICONS, getActivityLabel } from '../shared/activities';
+import {
+  ACTIVITY_ICONS,
+  getActivityDetails,
+  getActivityLabel,
+} from '../shared/activities';
 import { MISSING_DESCRIPTION } from '../shared/constants';
 import SummaryCard from './SummaryCard';
 import './Dashboard.css';
@@ -36,10 +39,6 @@ const activityBreakdownTypes = Object.entries(ACTIVITY_ICONS).map(
 );
 
 const summaryCardIconFontSize = 32;
-
-const getActivityIcon = (exerciseType) => {
-  return ACTIVITY_ICONS[exerciseType] || { Icon: Grain, color: '#757575' };
-};
 
 const formatActivityDate = (date) => {
   const parsedDate = new Date(date);
@@ -135,7 +134,9 @@ const createBreakdown = (activities, chartView) => {
   const total = chartView === 'time' ? totalDuration : totalSessions;
   const types = [
     ...activityBreakdownTypes,
-    ...(otherCount > 0 ? [{ value: 'Other', label: 'Other', color: '#757575' }] : []),
+    ...(otherCount > 0
+      ? [{ value: 'Other', label: 'Other', color: getActivityDetails('Other').color }]
+      : []),
   ];
   let cumulativePercentage = 0;
   const segments = types.map((type) => {
@@ -458,7 +459,7 @@ const Dashboard = ({ currentUser, children }) => {
                     <Box component="ul" className="dashboard-activity-list" aria-label="Recent activities">
                       {recentExercises.map((exercise) => {
                         const { weekday, date } = formatActivityDate(exercise.date);
-                        const { Icon: ActivityIcon, color } = getActivityIcon(exercise.exerciseType);
+                        const { Icon: ActivityIcon, color } = getActivityDetails(exercise.exerciseType);
                         const activityName = getActivityLabel(exercise.exerciseType);
                         return (
                           <Box component="li" key={exercise._id} className="dashboard-activity-row">

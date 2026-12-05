@@ -12,15 +12,12 @@ import {
   Typography,
   IconButton,
 } from '@mui/material';
-import {
-  CalendarToday,
-  Grain,
-} from '@mui/icons-material';
+import { CalendarToday } from '@mui/icons-material';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import {
-  ACTIVITY_ICONS,
   ACTIVITY_TYPES,
+  getActivityDetails,
   getActivityLabel,
 } from '../shared/activities';
 import './LogActivity.css';
@@ -149,9 +146,7 @@ const LogActivity = ({ currentUser }) => {
 
           <Box className="log-activity-activities" role="group" aria-label="Select activity">
             {activities.map((activityType) => {
-              const activity = ACTIVITY_ICONS[activityType];
-              const Icon = activity ? activity.Icon : Grain;
-              const color = activity ? activity.color : '#757575';
+              const { Icon, color } = getActivityDetails(activityType);
               const label = getActivityLabel(activityType);
               const isSelected = state.exerciseType === activityType;
               return (
