@@ -17,15 +17,19 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import {
   ACTIVITY_TYPES,
+  OTHER_ACTIVITY_TYPE,
   getActivityDetails,
   getActivityLabel,
 } from '../shared/activities';
 import './LogActivity.css';
 
-const activities = [...ACTIVITY_TYPES, 'Other'];
-
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-const MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
+const HOURS_PER_DAY = 24;
+const MINUTES_PER_HOUR = 60;
+const MAX_CUSTOM_ACTIVITY_TYPE_LENGTH = 50;
+const MAX_DESCRIPTION_LENGTH = 200;
+const activities = [...ACTIVITY_TYPES, OTHER_ACTIVITY_TYPE];
+const HOURS = Array.from({ length: HOURS_PER_DAY }, (_, hour) => hour);
+const MINUTES = Array.from({ length: MINUTES_PER_HOUR }, (_, minute) => minute);
 
 const LogActivity = ({ currentUser }) => {
   const [state, setState] = useState({
@@ -41,7 +45,7 @@ const LogActivity = ({ currentUser }) => {
   const [minutes, setMinutes] = useState(0);
 
   const datePickerRef = useRef(null);
-  const totalDuration = (hours * 60) + minutes;
+  const totalDuration = (hours * MINUTES_PER_HOUR) + minutes;
 
   const clearFeedback = () => {
     setMessage('');
@@ -50,7 +54,7 @@ const LogActivity = ({ currentUser }) => {
 
   const selectExerciseType = (type) => {
     setState((previousState) => ({ ...previousState, exerciseType: type }));
-    if (type !== 'Other') {
+    if (type !== OTHER_ACTIVITY_TYPE) {
       setCustomActivityType('');
     }
     clearFeedback();
@@ -67,7 +71,7 @@ const LogActivity = ({ currentUser }) => {
       return;
     }
 
-    const exerciseType = state.exerciseType === 'Other'
+    const exerciseType = state.exerciseType === OTHER_ACTIVITY_TYPE
       ? customActivityType.trim()
       : state.exerciseType;
     if (!exerciseType) {
@@ -166,7 +170,7 @@ const LogActivity = ({ currentUser }) => {
             })}
           </Box>
 
-          <Collapse in={state.exerciseType === 'Other'} unmountOnExit>
+          <Collapse in={state.exerciseType === OTHER_ACTIVITY_TYPE} unmountOnExit>
             <TextField
               fullWidth
               label="Custom activity type"
@@ -176,7 +180,7 @@ const LogActivity = ({ currentUser }) => {
                 setCustomActivityType(event.target.value);
                 clearFeedback();
               }}
-              slotProps={{ htmlInput: { maxLength: 50 } }}
+              slotProps={{ htmlInput: { maxLength: MAX_CUSTOM_ACTIVITY_TYPE_LENGTH } }}
               sx={{ mb: 2 }}
             />
           </Collapse>
@@ -244,7 +248,7 @@ const LogActivity = ({ currentUser }) => {
                   }));
                   clearFeedback();
                 }}
-                slotProps={{ htmlInput: { maxLength: 200 } }}
+                slotProps={{ htmlInput: { maxLength: MAX_DESCRIPTION_LENGTH } }}
               />
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
@@ -253,7 +257,7 @@ const LogActivity = ({ currentUser }) => {
                 label="Duration (hours)"
                 select
                 value={hours}
-                onChange={(event) => setDuration(setHours, event.target.value, 23)}
+                onChange={(event) => setDuration(setHours, event.target.value, HOURS_PER_DAY - 1)}
                 slotProps={{ select: { native: true } }}
               >
                 {HOURS.map((hour) => (
@@ -267,7 +271,7 @@ const LogActivity = ({ currentUser }) => {
                 label="Duration (minutes)"
                 select
                 value={minutes}
-                onChange={(event) => setDuration(setMinutes, event.target.value, 59)}
+                onChange={(event) => setDuration(setMinutes, event.target.value, MINUTES_PER_HOUR - 1)}
                 slotProps={{ select: { native: true } }}
               >
                 {MINUTES.map((minute) => (

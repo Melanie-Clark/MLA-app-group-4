@@ -14,6 +14,7 @@ export const ACTIVITY_ICONS = {
 };
 
 export const ACTIVITY_TYPES = Object.keys(ACTIVITY_ICONS);
+export const OTHER_ACTIVITY_TYPE = 'Other';
 
 const DEFAULT_ACTIVITY = { Icon: Grain, color: '#757575' };
 
@@ -23,5 +24,5 @@ export const getActivityDetails = (activityType) => {
 
 export const getActivityLabel = (activityType) => {
   const activity = ACTIVITY_ICONS[activityType];
-  return activity ? activity.label : activityType || 'Other';
+  return activity ? activity.label : activityType || OTHER_ACTIVITY_TYPE;
 };
