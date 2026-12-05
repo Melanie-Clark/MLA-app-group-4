@@ -322,7 +322,7 @@ const Dashboard = ({ currentUser, children }) => {
                     supportingText="Workouts this week"
                     supportingTextAction={
                       <Tooltip
-                        title="Workouts this week (Sunday - Saturday)"
+                        title="Workouts this week (Monday - Sunday)"
                         arrow
                         placement="top"
                       >
@@ -351,7 +351,7 @@ const Dashboard = ({ currentUser, children }) => {
                     supportingText="Total exercise time this week"
                     supportingTextAction={
                       <Tooltip
-                        title="Total exercise time this week (Sunday - Saturday)"
+                        title="Total exercise time this week (Monday - Sunday)"
                         arrow
                         placement="top"
                       >
@@ -378,7 +378,7 @@ const Dashboard = ({ currentUser, children }) => {
                     supportingText="Day streak this week"
                     supportingTextAction={
                       <Tooltip
-                        title="Consecutive days of activity this week (Sunday - Saturday)"
+                        title="Consecutive days of activity this week (Monday - Sunday)"
                         arrow
                         placement="top"
                       >
