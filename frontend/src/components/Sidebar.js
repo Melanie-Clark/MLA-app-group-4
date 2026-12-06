@@ -1,6 +1,5 @@
 import { Box, Button, Stack } from '@mui/material';
 import {
-  BarChartOutlined,
   DashboardOutlined,
   DirectionsRun,
   MenuBookOutlined,
