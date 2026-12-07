@@ -213,6 +213,9 @@
 | 2/12/26 | Coding - updating dashboard page adding summary stats to dashboard cards  | 30mins |   Roksana | Y | |
 | 3/12/26 | lightning talk prep and coding - centering and adding journal placeholder page  | 60mins |   Roksana | Y | |
 | 3/12/26 | Team meeting and fix CICD pipelines  | 60mins |   Roksana (Meeting: Mel & Maryann) | Y | |
+| 4/12/26 | Coding - last min CHECK PRs  | 60mins |   Roksana  | Y | |
+| 7/12/26 | Team meeting prep for Sprint 2 demo  | 45mins |   Roksana, Aysha, Mel, Ana, Lolu  | Y | |
+
 
 
 
