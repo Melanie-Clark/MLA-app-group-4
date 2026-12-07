@@ -233,6 +233,7 @@
 | 05/12/26 | PR review and merge conflicts. Final tickets, DMs (Roksana), development closure/team updates | 210 | Mel (Roksana) | Y | |
 | 06/12/26 | Removal of redundant lines, group update. Demo prep | 120 | Mel | Y | |
 | 07/12/26 | Project log update and demo/retro prep | 60 | Mel | Y | |
+| 07/12/26 | Demo pre-meet | 30 | Ana, Aysha, Lolu, Mel, Roksana | Y | |
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
