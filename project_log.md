@@ -97,6 +97,7 @@
 | 26/10/2026 | Researched component UI package to import into project and use for our rebranding/UI updates. Began designing a rough idea for the UI changes. Decided to proceed with MaterialUI and confirmed this with group via slack | 1 hour | Myself | Y | N | 
 | 29/10/2026 | Built full wireframes for desktop pages of app on Figma - interactive and state managed designs including modals & success pages. Confirmed pages with team throughout via slack | 3 hours | Myself | Y | N |
 | 29/10/2026 | Spent time reviewing the existing codebase and creating detailed Trello tickets for the UI redesign, authentication and analytics services. Included implementation guidance, documentation references, acceptance criteria and Figma designs to support development. | 1 hour | Myself | Y | N |
+| 03/11/2026 | Completed UI-001 updating our UI package for consistency across ap | 2 hours | Myself | Y | N |
 
 ### 👤 Individual 2: [Name]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
@@ -154,6 +155,10 @@
 | 3/11/26 | Team meeting| 30mins |  Roksana, Mel, Lolu| Y | Discussed remaining sprint 2 tasks, backend work delegation and upcoming meetings before sprint 2 demo |
 | 8/11/26 | Dev work| 60mins |  Roksana| Y | Added dashboard page to app, incorporating Figma MUI styling and Jest tests for new pages |
 | 9/11/26 | Team meeting| 30mins |  Roksana, Alice, Lolu, Ana| Y | Discussed  who will present what for sprint 2 demo |
+|12/11/26 | Team retro| 30mins |  Roksana, Mel, Lolu, Ana, Aysha, Maryann| Y | Initiated team retro, discussed sprint 2 presentation feedback and filled out sprint retro &  report doc |
+|15/11/26 | Complete Sprint 2 retro doc| 30mins |  Roksana, Mel| Y | Read through and completed sprint 2 retro document ready for submission |
+|16/11/26 | Dev work| 60mins |  Roksana| Y | Worked on dashboard component adding recent activity and activity breakdown chart |
+
 
 ---
 
@@ -170,13 +175,18 @@
 | | | | | | |
 
 ### 👤 Individual 2: [Ana]
-| Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| Date     | Specific Activity / Task Completed                                              | Time Spent | Team Members Involved                    | Completed? (Y/N) | Notes / Next Steps |
+|:---------|:--------------------------------------------------------------------------------|:-----------|:-----------------------------------------|:-----------------| :--- |
+| 17/11/26 | Team meeting and minutes                                                        | 45 min     | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y                | |
+| 29/11/26 | ANALYTICS-004 — Secure analytics endpoints and enforce user-level authorisation | 3 hours    | Myself                                   | Y                |  |
+| 30/11/26 | PR reviews and testing functionality                                            | 1 hour     | Myself                                   | Y                | |
 
 ### 👤 Individual 3: [Aysha]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 23/11/26 | JOURNAL-001 began and almost complete UI update of journal and update App.js to remove duplicate navbar | 2 hours | Myself | N | Complete JOURNAL-003 & -004 for edit and complete components and add to main journal component |
+| 04/12/26 | Resolved conflicts and updated + pushed PR | 1 hour | Myself | N | Prioritise getting merged |
 | | | | | | |
 
 ### 👤 Individual 4: [Lolu]
@@ -187,7 +197,18 @@
 ### 👤 Individual 5: [Mary-Ann]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 17/11/26 | Team meeting and minutes | 45 mins | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 20/11/26 | Updated AuthControllerTest to meet the new 16 character minimum password rule and added email to the signup tests | 45 mins | Myself, Ana | Y | Issue flagged by Ana while fixing Forgot Password. PR approved, all CI checks passing |
+| 27/11/26 | Added backend username validation (3 to 30 characters) to signup, following the existing validatePassword pattern | 30 mins | Myself | Y |  |
+| 27/11/26 | Added additional backend test coverage | 30 mins | Myself | Y | |
+| 27/11/26 | Created new Trello tickets for the backend validation tests | 2 mins | Myself | Y | |
+| 28/11/26 | Reviewed PR | 10 mins | Myself | Y | |
+| 28/11/26 | Added test coverage | 1 hour 30 mins | Myself | Y | |
+| 01/12/26 | Group sprint meeting | 45 mins | Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 01/12/26 | Reviewed and merged PRs, including Ana's JWT authentication PR (#61), leaving feedback on error handling, response consistency and test coverage | 45 mins | Myself, Ana | Y |  |
+| 02/12/26 | Wrote boundary unit tests for signup validation: usernames of 2, 3, 30 and 31 characters, missing username, and passwords of 15 and 65 characters | 1 hour | Myself | Y | PR opened. Next: reset password tests |
+| 03/12/26 | Team meeting | 40 mins | Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 03/12/26 | Reviewed and approved PRs | 15 mins | Myself | Y | |
 
 ### 👤 Individual 6: [Melanie Clark]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |

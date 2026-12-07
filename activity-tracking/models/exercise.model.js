@@ -5,6 +5,7 @@ const { Schema } = mongoose;
 const USERNAME_MIN_LENGTH = 3;
 const USERNAME_MAX_LENGTH = 30;
 const DESCRIPTION_MAX_LENGTH = 200;
+const EXERCISE_TYPE_MAX_LENGTH = 50;
 
 const exerciseSchema = new Schema(
   {
@@ -18,10 +19,11 @@ const exerciseSchema = new Schema(
     exerciseType: {
       type: String,
       required: [true, 'Exercise type is required.'],
-      enum: {
-        values: ['Running', 'Cycling', 'Swimming', 'Gym', 'Other'],
-        message: '{VALUE} is not a valid exercise type.',
-      },
+      trim: true,
+      maxlength: [
+        EXERCISE_TYPE_MAX_LENGTH,
+        `Exercise type should not exceed ${EXERCISE_TYPE_MAX_LENGTH} characters.`,
+      ],
     },
     description: {
       type: String,

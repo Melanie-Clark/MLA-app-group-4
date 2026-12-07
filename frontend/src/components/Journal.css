@@ -1,0 +1,200 @@
+.journal-page {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  min-height: 100%;
+  background-color: #f5f5f7;
+}
+
+.journal-heading {
+  margin-bottom: 20px;
+}
+
+.journal-heading h1 {
+  font-size: 1.75rem;
+}
+
+.journal-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.journal-navigation .MuiButton-root {
+  background-color: #e9459b;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 20px;
+  text-transform: none;
+  font-weight: 600;
+  min-width: 112px;
+}
+
+.journal-navigation .MuiButton-root:hover {
+  background-color: #d72f89;
+}
+
+.journal-navigation .MuiButton-root.Mui-disabled,
+.journal-navigation .MuiButton-root.Mui-disabled:hover {
+  background-color: #e0e0e0;
+  color: #757575;
+}
+
+.journal-date-range {
+  text-align: center;
+  font-size: 14px;
+}
+
+.journal-exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-exercise-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 10px !important;
+  background-color: #fff;
+  border: 1px solid #eef0f4;
+  min-height: 72px;
+  box-sizing: border-box;
+}
+
+.journal-exercise-date {
+  display: flex;
+  flex-direction: column;
+  min-width: 64px;
+}
+
+.journal-exercise-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journal-exercise-icon svg {
+  font-size: 22px;
+}
+
+.journal-exercise-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.journal-exercise-duration {
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.journal-exercise-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.journal-exercise-actions .MuiIconButton-root {
+  background-color: #f5f5f7;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+}
+
+.journal-exercise-actions .MuiIconButton-root:hover {
+  background-color: #fce6f2;
+}
+
+.journal-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 420px;
+  padding: 40px 24px;
+  border-radius: 10px !important;
+  background-color: #fff;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.journal-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background-color: #fce8f2;
+  color: #e9459b;
+}
+
+.journal-empty-icon svg {
+  font-size: 56px;
+}
+
+.journal-track-activity.MuiButton-root {
+  margin-top: 16px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  background-color: #e9459b;
+  color: #fff;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.journal-track-activity.MuiButton-root:hover {
+  background-color: #d72f89;
+}
+
+.journal-feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 16px;
+}
+
+@media (max-width: 600px) {
+  .journal-page {
+    padding: 20px 16px;
+  }
+
+  .journal-heading h1 {
+    font-size: 24px;
+  }
+
+  .journal-navigation {
+    flex-wrap: wrap;
+  }
+
+  .journal-date-range {
+    order: -1;
+    width: 100%;
+  }
+
+  .journal-exercise-card {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .journal-exercise-details {
+    flex-basis: calc(100% - 120px);
+  }
+
+  .journal-exercise-duration {
+    margin-left: 0;
+  }
+
+  .journal-exercise-actions {
+    margin-left: auto;
+  }
+}
