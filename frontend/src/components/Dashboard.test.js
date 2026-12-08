@@ -254,7 +254,7 @@ test('keeps hours aligned and shows zero minutes in the activity breakdown legen
   expect(screen.getByText('1%')).toBeInTheDocument();
   expect(screen.getByText('0%')).toBeInTheDocument();
   const centeredTime = await within(chart).findByText('103h 32m');
-  expect(centeredTime).toHaveStyle({ fontSize: '1.25rem' });
+  expect(centeredTime).toHaveStyle({ fontSize: '1.125rem' });
   expect(centeredTime).toHaveStyle({ minHeight: '2rem' });
 
   const durationFor = (text) => screen.findByText(
