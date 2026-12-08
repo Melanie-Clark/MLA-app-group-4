@@ -139,7 +139,9 @@
 }
 
 .dashboard-recent-info-button.MuiIconButton-root {
-  padding: 2px;
+  padding: 0;
+  position: relative;
+  top: -3px;
 }
 
 .dashboard-view-journal-link {
