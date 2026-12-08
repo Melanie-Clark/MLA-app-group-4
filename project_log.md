@@ -215,7 +215,25 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
 | 18/11/26 | Dashboard, Track Exercise large PR review (includes numerous tickets) and overarching Trello project review and updates  | 180 | Mel | Y | Pending discussion with Aysha re: duration type. Ongoing review post-updates |
-| 19/11/26 | 2 PR reviews. Trello/Project review. Updated/created tickets to finalise UI for app consistency and other essential tickets for a fully functioning app. | 120 | - | Y | PR queries raised, pending review |
+| 19/11/26 | 2 PR reviews. Trello/Project review. Created JOURNAL and STATISTICS tickets and others and updated tickets to finalise UI for app consistency and other essential tickets for a fully functioning app. | 120 | - | Y | PR queries raised, pending review |
+| 21/11/26 | PR review and overarching project updates. Refactored Header into its own component | 150 | Mel | Y | |
+| 22/11/26 | PR review and overarching project review. Refactored Sidebar and AppLayout into its own component, Trello review and update, merge conflict resolution | 240 | Mel | Y | |
+| 23/11/26 | PR response and Sidebar tests added. Header tests moved into own file, PR rules reminder | 25 | Mel | Y | |
+| 24/11/26 | Team meeting - project review. Tickets updated/moved/created/descoped post meeting inc. user stories, acceptance criteria, DoR, DoD | 90 | Mel, (Meeting: Mel, Aysha, Roksana) | Y | |
+| 27/11/26 | Renamed Track and all occurrences to Log Activity | 45 | Mel | Y | |
+| 28/11/26 | Renamed Home and all occurrences to Dashboard & project review/DMs re-thinking edit/delete usability | 90 | Mel (Roksana)| Y | |
+| 29/11/26 | Logo navigation, app usability review leading to new tickets/updates | 120 | Mel | Y | |
+| 30/11/26 | Refactored logout and added to sidebar. Meeting with Roksana. Trello/Project review and code review | 270 | Mel (Roksana) | Y | |
+| 01/12/26 | Refactoring filenames for consistency. Summary card templates added to dashboard. Success message update. Updated dashboard activity tickets, team communication (DM's/Group). Team meeting for final project deadlines/descoping. Meeting minutes | 315 | Mel (Meeting: Mel, Roksana, Mary-Ann, Lolu) | Y | |
+| 02/12/26 | PR reviews/DMs, removed Statistics. Journal options | 50 | Mel (Roksana) | Y | |
+| 03/12/26 | PR reviews, updated exercise types. Coming soon DM | 70 | Mel (Roksana)| Y | |
+| 03/12/26 | Team meeting (Journal options/deadline discussions) & mins | 60 | Mel, Mary-Ann, Roksana | Y | Roksana to review Journal PR & any  bugs if submitted before 5pm Friday |
+| 04/12/26 | Journal & pipeline review | 75 | Mel, Roksana | Y | |
+| 04/12/26 | Tooltips, pipeline fix, code reviews, bugfixes, code updates/shared modules, product review & management. Team updates | 450 | Mel | Y | |
+| 05/12/26 | PR review and merge conflicts. Final tickets, DMs (Roksana), development closure/team updates | 210 | Mel (Roksana) | Y | |
+| 06/12/26 | Removal of redundant lines, group update. Demo prep | 120 | Mel | Y | |
+| 07/12/26 | Project log update and demo/retro prep | 60 | Mel | Y | |
+| 07/12/26 | Demo pre-meet | 30 | Ana, Aysha, Lolu, Mel, Roksana | Y | |
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |

@@ -96,9 +96,8 @@ const getDoughnutTotalFontSize = (value) => {
   // Adjusts the total font size to fit inside the doughnut chart
   const characterCount = String(value).length;
 
-  if (characterCount >= 11) return '0.75rem';
-  if (characterCount >= 9) return '0.875rem';
-  if (characterCount >= 7) return '1.25rem';
+  if (characterCount >= 11) return '0.875rem';
+  if (characterCount >= 7) return '1.125rem';
   return undefined;
 };
 
@@ -627,7 +626,7 @@ const Dashboard = ({ currentUser, children }) => {
                             minHeight: '2rem',
                             textAlign: 'center',
                             whiteSpace: 'nowrap',
-                            fontSize: breakdownTotalFontSize || { xs: '1.5rem', sm: '2rem' },
+                            fontSize: breakdownTotalFontSize || { xs: '1.65rem', sm: '1.7rem' },
                           }}
                         >
                             {chartView === 'sessions' 
