@@ -71,10 +71,10 @@ export default function AuthLayout({ title, subtitle, children }) {
 
             <Stack spacing={2.5}>
               {[
-                [FitnessCenter, 'Track your activity'],
-                [BarChart, 'See your progress'],
-                [CalendarMonth, 'Build healthy habits'],
+                [FitnessCenter, 'Log your activity'],
                 [Bolt, 'Train with purpose'],
+                [BarChart, 'Track your progress'],
+                [CalendarMonth, 'Build healthy habits'],
               ].map(([Icon, text]) => (
                 <Stack
                   key={text}

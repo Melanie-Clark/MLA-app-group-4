@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { trackExercise } from '../api';
+import { useState, useRef } from 'react';
+import { logActivity } from '../api';
 import {
   Alert,
   Box,
@@ -10,32 +10,28 @@ import {
   Paper,
   TextField,
   Typography,
+  IconButton,
 } from '@mui/material';
-import {
-  CalendarToday,
-  DirectionsRun,
-  DirectionsBike,
-  Pool,
-  FitnessCenter,
-  MoreHoriz,
-} from '@mui/icons-material';
+import { CalendarToday } from '@mui/icons-material';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import Dashboard from './dashboard';
-import './trackExercise.css';
+import {
+  ACTIVITY_TYPES,
+  OTHER_ACTIVITY_TYPE,
+  getActivityDetails,
+  getActivityLabel,
+} from '../shared/activities';
+import './LogActivity.css';
 
-const activities = [
-  { value: 'Gym', label: 'Strength', detail: 'Weightlifting', Icon: FitnessCenter, color: '#e9459b' },
-  { value: 'Running', label: 'Running', detail: 'Outdoor', Icon: DirectionsRun, color: '#4285f4' },
-  { value: 'Cycling', label: 'Cycling', detail: 'Road bike', Icon: DirectionsBike, color: '#00a878' },
-  { value: 'Swimming', label: 'Swimming', detail: 'Laps', Icon: Pool, color: '#ff9800' },
-  { value: 'Other', label: 'Other', detail: 'Custom', Icon: MoreHoriz, color: '#757575' },
-];
+const HOURS_PER_DAY = 24;
+const MINUTES_PER_HOUR = 60;
+const MAX_CUSTOM_ACTIVITY_TYPE_LENGTH = 50;
+const MAX_DESCRIPTION_LENGTH = 200;
+const activities = [...ACTIVITY_TYPES, OTHER_ACTIVITY_TYPE];
+const HOURS = Array.from({ length: HOURS_PER_DAY }, (_, hour) => hour);
+const MINUTES = Array.from({ length: MINUTES_PER_HOUR }, (_, minute) => minute);
 
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
-const MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
-
-const TrackExercise = ({ currentUser }) => {
+const LogActivity = ({ currentUser }) => {
   const [state, setState] = useState({
     exerciseType: '',
     description: '',
@@ -48,7 +44,8 @@ const TrackExercise = ({ currentUser }) => {
   const [hours, setHours] = useState(0);
   const [minutes, setMinutes] = useState(0);
 
-  const totalDuration = (hours * 60) + minutes;
+  const datePickerRef = useRef(null);
+  const totalDuration = (hours * MINUTES_PER_HOUR) + minutes;
 
   const clearFeedback = () => {
     setMessage('');
@@ -57,7 +54,7 @@ const TrackExercise = ({ currentUser }) => {
 
   const selectExerciseType = (type) => {
     setState((previousState) => ({ ...previousState, exerciseType: type }));
-    if (type !== 'Other') {
+    if (type !== OTHER_ACTIVITY_TYPE) {
       setCustomActivityType('');
     }
     clearFeedback();
@@ -74,7 +71,7 @@ const TrackExercise = ({ currentUser }) => {
       return;
     }
 
-    const exerciseType = state.exerciseType === 'Other'
+    const exerciseType = state.exerciseType === OTHER_ACTIVITY_TYPE
       ? customActivityType.trim()
       : state.exerciseType;
     if (!exerciseType) {
@@ -100,7 +97,7 @@ const TrackExercise = ({ currentUser }) => {
     };
 
     try {
-      await trackExercise(dataToSubmit);
+      await logActivity(dataToSubmit);
       setState({
         exerciseType: '',
         description: '',
@@ -109,7 +106,14 @@ const TrackExercise = ({ currentUser }) => {
       setHours(0);
       setMinutes(0);
       setCustomActivityType('');
-      setMessage('Activity logged successfully! Well done!');
+      setMessage(
+        <>
+          <strong>Activity saved successfully! Well done!</strong>
+          <br />
+          Your {exerciseType} workout has been added to your journal.
+          <br />
+        </>
+      );
     } catch (error) {
       console.error('There was an error logging your activity!', error);
       setErrorMessage(
@@ -128,46 +132,45 @@ const TrackExercise = ({ currentUser }) => {
   };
 
   return (
-    <Dashboard>
-      <Box className="track-exercise-page">
-        <Box className="track-exercise-heading">
+    <>
+      <Box className="log-activity-page">
+        <Box className="log-activity-heading">
           <Typography component="h1" variant="h3" fontWeight={600}>
-            Track Exercise
+            Log Activity
           </Typography>
           <Typography color="text.secondary">
-            Log your daily activities and track your progress.
+            Log your daily activities and track your progress
           </Typography>
         </Box>
 
-        <Paper component="form" onSubmit={onSubmit} className="track-exercise-form" elevation={0}>
-          <Typography component="h2" variant="h6" fontWeight={600} className="track-exercise-section-title">
+        <Paper component="form" onSubmit={onSubmit} className="log-activity-form" elevation={0}>
+          <Typography component="h2" variant="h6" fontWeight={600} className="log-activity-section-title">
             Select Activity
           </Typography>
 
-          <Box className="track-exercise-activities" role="group" aria-label="Select activity">
-            {activities.map(({ value, label, detail, Icon, color }) => {
-              const isSelected = state.exerciseType === value;
+          <Box className="log-activity-activities" role="group" aria-label="Select activity">
+            {activities.map((activityType) => {
+              const { Icon, color } = getActivityDetails(activityType);
+              const label = getActivityLabel(activityType);
+              const isSelected = state.exerciseType === activityType;
               return (
                 <Button
-                  key={value}
+                  key={activityType}
                   type="button"
                   aria-pressed={isSelected}
-                  aria-label={`${label} ${detail}`}
-                  onClick={() => selectExerciseType(value)}
-                  className={`track-exercise-activity${isSelected ? ' selected' : ''}`}
+                  aria-label={label}
+                  onClick={() => selectExerciseType(activityType)}
+                  className={`log-activity${isSelected ? ' selected' : ''}`}
                   sx={{ '--activity-color': color }}
                 >
-                  <Icon className="track-exercise-activity-icon" />
+                  <Icon className="log-activity-icon" />
                   <Typography component="span" fontWeight={600}>{label}</Typography>
-                  <Typography component="span" variant="body2" color="text.secondary">
-                    {detail}
-                  </Typography>
                 </Button>
               );
             })}
           </Box>
 
-          <Collapse in={state.exerciseType === 'Other'} unmountOnExit>
+          <Collapse in={state.exerciseType === OTHER_ACTIVITY_TYPE} unmountOnExit>
             <TextField
               fullWidth
               label="Custom activity type"
@@ -177,12 +180,12 @@ const TrackExercise = ({ currentUser }) => {
                 setCustomActivityType(event.target.value);
                 clearFeedback();
               }}
-              slotProps={{ htmlInput: { maxLength: 50 } }}
+              slotProps={{ htmlInput: { maxLength: MAX_CUSTOM_ACTIVITY_TYPE_LENGTH } }}
               sx={{ mb: 2 }}
             />
           </Collapse>
 
-          <Grid container spacing={2} className="track-exercise-fields">
+          <Grid container spacing={2} className="log-activity-fields">
             <Grid size={{ xs: 12, md: 6 }}>
               <DatePicker
                 selected={state.date}
@@ -192,19 +195,38 @@ const TrackExercise = ({ currentUser }) => {
                 }}
                 dateFormat="EEE dd MMM yyyy"
                 maxDate={new Date()}
+                onChangeRaw={(e) => e.preventDefault()} 
                 customInput={
                   <TextField
                     fullWidth
                     label="Date"
+                     sx={{
+                      '& .MuiInputBase-input': {
+                        cursor: 'pointer',
+                        color: '#333',
+                        caretColor: 'transparent',
+                      },
+                    }}
                     slotProps={{
                       input: {
+                        readOnly: true,
+                        tabIndex: -1,
                         endAdornment: (
                           <InputAdornment position="end">
+                            <IconButton
+                              onClick={() => datePickerRef.current?.setOpen(true)}
+                              size="small"
+                              sx={{
+                                '&:hover': { backgroundColor: '#F8BBD0' },
+                                '&:focus': { backgroundColor: '#F8BBD0' },
+                              }}
+                            >
                             <CalendarToday
-                              className="track-exercise-date-icon"
+                              className="log-activity-date-icon"
                               fontSize="small"
                               aria-hidden="true"
                             />
+                            </IconButton>
                           </InputAdornment>
                         ),
                       },
@@ -226,7 +248,7 @@ const TrackExercise = ({ currentUser }) => {
                   }));
                   clearFeedback();
                 }}
-                slotProps={{ htmlInput: { maxLength: 200 } }}
+                slotProps={{ htmlInput: { maxLength: MAX_DESCRIPTION_LENGTH } }}
               />
             </Grid>
             <Grid size={{ xs: 12, md: 6 }}>
@@ -235,7 +257,7 @@ const TrackExercise = ({ currentUser }) => {
                 label="Duration (hours)"
                 select
                 value={hours}
-                onChange={(event) => setDuration(setHours, event.target.value, 23)}
+                onChange={(event) => setDuration(setHours, event.target.value, HOURS_PER_DAY - 1)}
                 slotProps={{ select: { native: true } }}
               >
                 {HOURS.map((hour) => (
@@ -249,7 +271,7 @@ const TrackExercise = ({ currentUser }) => {
                 label="Duration (minutes)"
                 select
                 value={minutes}
-                onChange={(event) => setDuration(setMinutes, event.target.value, 59)}
+                onChange={(event) => setDuration(setMinutes, event.target.value, MINUTES_PER_HOUR - 1)}
                 slotProps={{ select: { native: true } }}
               >
                 {MINUTES.map((minute) => (
@@ -259,23 +281,29 @@ const TrackExercise = ({ currentUser }) => {
             </Grid>
           </Grid>
 
-          {message && <Alert severity="success" sx={{ mt: 2 }}>{message}</Alert>}
+          {message && (
+            <Alert severity="success" sx={{ mt: 2 }}>
+              {message}
+              <a href="/journal">View in journal</a>
+            </Alert>
+          )}
+
           {errorMessage && <Alert severity="error" sx={{ mt: 2 }}>{errorMessage}</Alert>}
 
-          <Box className="track-exercise-actions">
+          <Box className="log-activity-actions">
             <Button
               type="submit"
               variant="contained"
               disabled={isSubmitting}
-              className="track-exercise-save"
+              className="log-activity-save"
             >
               {isSubmitting ? 'Saving...' : 'Save Activity'}
             </Button>
           </Box>
         </Paper>
       </Box>
-    </Dashboard>
+    </>
   );
 };
 
-export default TrackExercise;
+export default LogActivity;

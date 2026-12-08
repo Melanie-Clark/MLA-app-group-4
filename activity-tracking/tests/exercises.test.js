@@ -48,10 +48,48 @@ describe('GET /exercises', () => {
     expect(limit).toHaveBeenCalledWith(3);
   });
 
-  test('returns activity type counts for the requested user', async () => {
+  test('returns only the requested user’s exercises within the supplied week', async () => {
+    const start = '2026-11-29T00:00:00.000Z';
+    const end = '2026-12-06T00:00:00.000Z';
+    const exercises = [
+      {
+        _id: 'activity-1',
+        date: new Date('2026-12-02T12:00:00.000Z'),
+        duration: 45,
+        exerciseType: 'Gym',
+        description: 'Lower body session',
+      },
+    ];
+    Exercise.find.mockResolvedValue(exercises);
+
+    const response = await request(app)
+      .get(`/exercises/weekly?username=Ada&start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual([{
+      _id: 'activity-1',
+      date: '2026-12-02T12:00:00.000Z',
+      duration: 45,
+      exerciseType: 'Gym',
+      description: 'Lower body session',
+    }]);
+    expect(Exercise.find).toHaveBeenCalledWith({
+      username: 'Ada',
+      date: { $gte: new Date(start), $lt: new Date(end) },
+    });
+  });
+
+  test('requires a valid user and date range for weekly exercises', async () => {
+    const response = await request(app).get('/exercises/weekly?username=Ada&start=nope&end=also-nope');
+
+    expect(response.status).toBe(400);
+    expect(Exercise.find).not.toHaveBeenCalled();
+  });
+
+  test('returns activity type counts and durations for the requested user', async () => {
     const breakdown = [
-      { _id: 'Gym', count: 2 },
-      { _id: 'Yoga', count: 1 },
+      { _id: 'Gym', count: 2, duration: 90 },
+      { _id: 'Yoga', count: 1, duration: 30 },
     ];
     Exercise.aggregate.mockResolvedValue(breakdown);
 
@@ -61,7 +99,13 @@ describe('GET /exercises', () => {
     expect(response.body).toEqual(breakdown);
     expect(Exercise.aggregate).toHaveBeenCalledWith([
       { $match: { username: 'Ada' } },
-      { $group: { _id: '$exerciseType', count: { $sum: 1 } } },
+      {
+        $group: {
+          _id: '$exerciseType',
+          count: { $sum: 1 },
+          duration: { $sum: '$duration' },
+        },
+      },
     ]);
   });
 
@@ -72,25 +116,25 @@ describe('GET /exercises', () => {
     expect(Exercise.aggregate).not.toHaveBeenCalled();
   });
 
-// Test POST: Add a new exercise
-//   test('POST /exercises/add should create a new exercise', async () => {
-//     const newExerciseData = {
-//       username: 'jane_doe',
-//       exerciseType: 'Cycling',
-//       description: 'Evening ride',
-//       duration: '45',
-//       date: '2026-06-01'
-//     };
+  // Test POST: Add a new exercise
+  //   test('POST /exercises/add should create a new exercise', async () => {
+  //     const newExerciseData = {
+  //       username: 'jane_doe',
+  //       exerciseType: 'Cycling',
+  //       description: 'Evening ride',
+  //       duration: '45',
+  //       date: '2026-06-01'
+  //     };
 
-//     // Mock the .save() method on the Mongoose model instance
-//     Exercise.prototype.save = jest.fn().mockResolvedValue(true);
+  //     // Mock the .save() method on the Mongoose model instance
+  //     Exercise.prototype.save = jest.fn().mockResolvedValue(true);
 
-//     const response = await request(app)
-//       .post('/exercises/add')
-//       .send(newExerciseData);
+  //     const response = await request(app)
+  //       .post('/exercises/add')
+  //       .send(newExerciseData);
 
-//     expect(response.status).toBe(200);
-//     expect(response.body).toEqual({ message: 'Exercise added!' });
-//   });
+  //     expect(response.status).toBe(200);
+  //     expect(response.body).toEqual({ message: 'Exercise added!' });
+  //   });
 
 });

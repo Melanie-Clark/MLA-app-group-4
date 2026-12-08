@@ -15,7 +15,7 @@ import {
   USERNAME_MIN_LENGTH, 
   USERNAME_MAX_LENGTH, 
   PASSWORD_MIN_LENGTH, 
-  PASSWORD_MAX_LENGTH } from '../constants/validations';
+  PASSWORD_MAX_LENGTH } from '../shared/validations';
 
 export default function Signup({ open, onClose, onSignup }) {
   const [formData, setFormData] = useState({
@@ -43,7 +43,12 @@ export default function Signup({ open, onClose, onSignup }) {
       );
 
       if (response.data === 'User registered successfully!') {
-        onSignup(formData.username);
+        // Signup doesn't issue a token, so log in straight away to get one for the analytics API
+        const loginResponse = await axios.post('http://localhost:8080/api/auth/login', {
+          username: formData.username,
+          password: formData.password,
+        });
+        onSignup(loginResponse.data?.username || formData.username, loginResponse.data?.token);
       } else {
         setError(
           typeof response.data === 'string'

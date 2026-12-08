@@ -10,10 +10,10 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './authLayout';
+import AuthLayout, { inputStyles, submitButtonStyles, linkStyles } from './AuthLayout';
 import {
   PASSWORD_MIN_LENGTH,
-  PASSWORD_MAX_LENGTH } from '../constants/validations';
+  PASSWORD_MAX_LENGTH } from '../shared/validations';
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
