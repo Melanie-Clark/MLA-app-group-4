@@ -4,7 +4,11 @@ A simple and interactive fitness tracking application built with multiple micros
 
 The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, React, Node.js), the Analytics service uses Python/Flask and the Authentication Microservice using Java.
 
-![Screenshot](screenshots/frontpage.png)  
+### MLA Fitness App Demo
+
+<video src="screenshots/Appdemo3.mp4" controls muted width="100%">
+  Your browser does not support embedded video. <a href="screenshots/Appdemo3.mp4">Download or open the app demo</a>.
+</video>
 
 ### Project Setup Instructions
 
@@ -29,7 +33,7 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 - Java 8
 (all already installed in the devcontainer)
 
-## Development in Github Codespaces
+## Development in GitHub Codespaces
 
 #### Starting a new Devcontainer
 
@@ -43,7 +47,7 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 <img src="screenshots/codespaces2.png" width="300"/>
 
 
-Walktrough:
+Walkthrough:
 
 https://docs.github.com/en/codespaces/developing-in-a-codespace/using-github-codespaces-in-visual-studio-code
 
