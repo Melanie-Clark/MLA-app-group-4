@@ -6,8 +6,9 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 
 ### MLA Fitness App Demo
 
-<video width="100%" controls muted preload="metadata">
-  <source src="https://raw.githubusercontent.com/AliceFrost22/MLA-app-group-4/main/media/demos/appDemo.mp4" type="video/mp4">
+<video controls muted width="100%">
+  <source src="https://github.com/user-attachments/assets/f49a54bd-a318-4d36-b0e1-a9d35800446c" type="video/mp4">
+  <source src="media/demos/appDemo.mp4" type="video/mp4">
 </video>
 
 ### Project Setup Instructions
