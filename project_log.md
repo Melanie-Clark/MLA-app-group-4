@@ -234,6 +234,8 @@
 | 06/12/26 | Removal of redundant lines, group update. Demo prep | 120 | Mel | Y | |
 | 07/12/26 | Project log update and demo/retro prep | 60 | Mel | Y | |
 | 07/12/26 | Demo pre-meet | 30 | Ana, Aysha, Lolu, Mel, Roksana | Y | |
+| 10/12/26 | Retro meeting & update | 40 | Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 11/12/26 | Readme demo/screenshots update and PR review | 30 | Mel | Y | |
 
 ### 👤 Individual 7: [Roksana]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
