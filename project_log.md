@@ -191,8 +191,16 @@
 
 ### 👤 Individual 4: [Lolu]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| | | | | | |
+| 17/11/26 | Team meeting and minutes | 45 | Ana, Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 25/11/26| Started review for Mel's PR | 10 | Myself | N | |
+| 29/11/26 | Fixed Log Activity date picker bug | 90 | Myself | Y | Made date field read only, added clickable calendar icon with hover state, added from validation 
+| 1/12/26 | Update backend aggregation to return duration data for activity breakdown | 60 | Myself | Y | Added $sum: '$duration' to breakdown endpoint in activity-tracking service
+| 01/12/26 | Group sprint meeting | 45 mins | Lolu, Mary-Ann, Mel, Roksana | Y | |
+| 2/12/26 | Built Sessions/Time toggle for Dashboard Activity Breakdown chart | 120 | Myself | Y | Added MUI ToggleButtonGroup, dynamic centre total, legend totals column
+| 3/12/26 | Added formatDuration utility and applied to Recent Activity and legend | 45 | Myself | Y | Formats minutes as "1 hour 5 mins" with tabular nums alignment
+| 3/12/26| Dashboard UI polish (greeting alignment, legend spacing, tooltip for all-time data) | 45 | Myself | Y | Aligned greeting vertically, added info tooltip, adjusted legend column spacing
+| 07/12/26 | Demo pre-meet | 30 | Ana, Aysha, Lolu, Mel, Roksana | Y | |
+| 10/12/26 | Retro meeting & update | 40 | Aysha, Lolu, Mary-Ann, Mel, Roksana | Y | |
 
 ### 👤 Individual 5: [Mary-Ann]
 | Date | Specific Activity / Task Completed | Time Spent | Team Members Involved | Completed? (Y/N) | Notes / Next Steps |
