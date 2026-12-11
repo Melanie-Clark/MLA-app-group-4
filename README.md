@@ -6,8 +6,8 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 
 ### MLA Fitness App Demo
 
-<video src="screenshots/Appdemo3.mp4" controls muted width="100%">
-  Your browser does not support embedded video. <a href="screenshots/Appdemo3.mp4">Download or open the app demo</a>.
+<video width="100%" controls muted preload="metadata">
+  <source src="https://raw.githubusercontent.com/AliceFrost22/MLA-app-group-4/main/media/demos/appDemo.mp4" type="video/mp4">
 </video>
 
 ### Project Setup Instructions
@@ -40,11 +40,11 @@ The Activity Tracking functionality uses the MERN stack (MongoDB, Express.js, Re
 1. Click on "Code"
 2. Switch to the "Codespaces" tab
 3. Create new Codespace from main
-<img src="screenshots/codespaces.png" width="300"/>
+<img src="media/screenshots/codespaces.png" width="300"/>
 
 
 4. Open Codespace in VS code for best experience:
-<img src="screenshots/codespaces2.png" width="300"/>
+<img src="media/screenshots/codespaces2.png" width="300"/>
 
 
 Walkthrough:
@@ -101,7 +101,7 @@ docker-compose up [servicename]
 docker-compose down [servicename]
 ```
 
-#### RN's frontend Dockerfile
+### Alternative Dockerfile
 ```
 FROM node:18-alpine
 WORKDIR /app
