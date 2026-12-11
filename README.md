@@ -101,7 +101,35 @@ docker-compose up [servicename]
 docker-compose down [servicename]
 ```
 
+#### RN's frontend Dockerfile
+```
+FROM node:18-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --legacy-peer-deps
+COPY . .
+EXPOSE 3000
+CMD ["npm", "start"]
+```
 
+and docker-compose-override.yml
+```
+services:
+  mongodb:
+    image: mongo:8.3.8
+
+  frontend:
+    ports: !override
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      HOST: 0.0.0.0
+      CHOKIDAR_USEPOLLING: "true" #For hot-reload
+      BROWSER: "none"
+      REACT_APP_GIT_BRANCH: "${GIT_BRANCH:-}"
+```
 ## Development without using Docker-Compose
 
 #### Running Node.js Activity Tracker
